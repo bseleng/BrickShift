@@ -58,7 +58,9 @@ internal class Window : Form {
         install.Font=new Font("Segoe UI",11,FontStyle.Bold);install.Click+=delegate {if(!busy)Run(1);};
         Box(install,28,406,379,48);
         ButtonAt("Только образ…",418,409,204,()=>Run(2));
-        TextAt("Перенос данных  ·  по желанию",487,11,mint);
+        TextAt("Данные на карте",487,11,mint);
+        Controls[Controls.Count-1].Width=280;
+        ButtonAt("BIOS и обложки…",324,475,298,()=>Run(6),true);
         ButtonAt("Копия TortOS на ПК",28,527,284,()=>Run(4));
         ButtonAt("Вернуть данные из копии",324,527,298,()=>Run(5));
         TextAt("BIOS, игры и сохранения остаются на месте при обновлении.",587,9,Color.Silver);
@@ -136,6 +138,13 @@ internal class Window : Form {
                     Hint();return;
                 }
                 var m=CardSlot;
+                if(mode==6){
+                    if(m!=null && (String.IsNullOrEmpty(m.volume) || !m.Update))
+                        throw new IOException("Укажите карту с установленной системой.");
+                    using(var dialog=new BiosDialog(m==null?null:m.volume,async ()=>Array.Exists(await fw.List(),d=>d.token==m.token)))
+                        dialog.ShowDialog(this);
+                    return;
+                }
                 if(mode!=2 && m==null)throw new IOException("Выберите карту.");
                 if(mode==4 || mode==5){
                     if(String.IsNullOrEmpty(m.volume)) throw new IOException("Не найден раздел с играми.");

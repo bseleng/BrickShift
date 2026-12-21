@@ -1,12 +1,22 @@
-# BrickShift 0.3.0 beta 1
+# BrickShift 0.4.0 · сборка из исходников
 
-**TrimUI Brick TG3040 · Windows 10/11 x64 · .NET Framework 4.8**
+**TrimUI Brick TG3040 · Windows x64 · .NET Framework 4.8**
 
-[Скачать установщик](https://github.com/bseleng/BrickShift/releases/download/brickshift-v0.3.0-beta.1/BrickShift-0.3.0-beta.1-Windows.exe) · [Релиз и SHA-256](https://github.com/bseleng/BrickShift/releases/tag/brickshift-v0.3.0-beta.1)
+[Рабочий установщик 0.3.1 с импортом BIOS](https://github.com/bseleng/BrickShift/releases/tag/brickshift-v0.3.1-beta.1) · [Сборки 0.4](https://github.com/bseleng/BrickShift/actions/workflows/brickshift.yml)
 
-Независимый форк на базе ZyperOS 1.1.2. Один EXE скачивает компоненты, проверяет SHA-256, собирает Linux SquashFS с выбранной конфигурацией Dreamcast, добавляет драйверы и проверяет запись чтением. Интерфейс консоли сохраняет оформление исходной системы. Дополнительных фоновых служб на консоли нет. Для установки нужен интернет и около 4 ГБ свободного места на ПК.
+Ветка разработки независимой сборки на базе ZyperOS. Здесь собираются загрузчик, ядро Linux, Buildroot, оболочка, Diatom и Flycastrophe. Зависимости других эмуляторов берутся из проверенного выпуска 1.1.2. Прошивка 0.4 включает своё оформление, статичный экран загрузки и русский язык в настройках. Часть русского текста переведена автоматически и требует вычитки. Проверка на физической консоли ещё нужна.
 
-**Экспериментальная сборка.** Используйте запасную карту и сохраните резервную копию. EXE без цифровой подписи. Запуск на консоли, время холодной загрузки, FPS и совместимость игр пока не проверены.
+Установщик 0.4 содержит сжатый системный образ. При первом запуске нужны интернет для драйверов и около 5 ГБ свободного места на ПК. Все BIOS остаются локальными. Сборка для разработчиков, используйте запасную карту. Наличие релиза 0.3.1 не означает, что на карте уже установлена 0.4.
+
+## Импорт BIOS и обложек
+
+Кнопка «BIOS и обложки…» работает независимо от записи системы. При подключённой карте выберите её в основном окне. Без карты доступен предварительный просмотр.
+
+1. Укажите общую папку с распакованными BIOS. Приложение рекурсивно ищет 24 известных файла для 17 платформ по размеру и MD5. Имя файла и уровень вложенности могут отличаться. Архивы отдельных аркадных BIOS копируются как ZIP. Общий архив коллекции нужно распаковать.
+2. Проверьте список, снимите лишние отметки. Для Dreamcast нужен файл `Bios/dc/dc_boot.bin`. Поддерживается также `Bios/dc/dc_flash.bin`. Существующие файлы сохраняются, включая файлы другой версии. Неизвестные контрольные суммы пропускаются.
+3. При желании отметьте обложки Dreamcast и нажмите «Добавить на карту». Программа получает [каталог Libretro](https://github.com/libretro-thumbnails/Sega_-_Dreamcast), запрашивает совпавшие PNG и сохраняет их в `Roms/Dreamcast/.media`. Для этого требуется сеть. Поддержаны файлы игр в самой папке Dreamcast. BIOS обрабатываются локально, в комплект они не входят.
+
+После записи безопасно извлеките карту. Переустанавливать систему ради импорта не нужно.
 
 ## Установка
 
@@ -27,18 +37,24 @@
 | Выбор на консоли | Flycastrophe | Flycast2021 через Core для игры |
 | Совместимость | Flycast2021 | — |
 
-Flycast2021 также используется для NAOMI и Atomiswave. В профиле скорости оно исключено из списка Dreamcast. Мастер проверяет [каталог версий](brickshift/cores.txt) перед сборкой с Flycastrophe. Для смены профиля или обновления ядра повторите обновление системы в BrickShift. Сборка по умолчанию использует Flycastrophe из plorpOS 2.0.2. Сравнивайте ядра на одной игре, с одинаковыми настройками и обычным игровым сохранением.
+Flycast2021 также используется для NAOMI и Atomiswave. В профиле скорости оно исключено из списка Dreamcast. Для смены профиля или обновления ядра используйте единый установщик с новой сборкой. Flycastrophe 0.4.0 закреплён на ревизии 6199394 проекта [Helaas/Flycastrophe](https://github.com/Helaas/Flycastrophe), с патчами VMU и кэша из [plorpOS 2.0.2](https://github.com/thwonp/plorpOS/tree/plorpos-v2.0.2/mk). Настройки обновления ZyperOS удалены из новой сборки.
 
-## Сборка и проверки
+## Сборка
 
-На Windows x64 установите Rust с Cargo и компилятор .NET Framework 4.8. Из корня репозитория запустите PowerShell.
+На Linux ARM64 нужны Docker, make, Python 3 с Pillow, Git, curl, binutils, squashfs-tools и xz. Используйте отдельную рабочую копию без локальных данных. Полная сборка Buildroot занимает значительное время. GitHub Actions дополнительно генерирует строки заставки в Ubuntu 22.04 с Pillow 9.0.1.
+
+```sh
+bash brickshift/build-source.sh
+```
+
+Перенесите `plastron/out/brick-sdcard.img.xz` на Windows с Rust и .NET Framework 4.8. Из корня этой же версии репозитория запустите PowerShell.
 
 ```powershell
-./brickshift/build.ps1 -Tests
+./brickshift/build.ps1 -SourceImage ./brick-sdcard.img.xz -Tests
 ./brickshift/bin/BrickShift.exe
 ```
 
-Для тестов без физической записи создайте образ через «Только образ…». Передайте путь к новому тестовому файлу и для проверки компактного режима отдельный снимок первых 340 МиБ собственной совместимой карты и новую папку.
+Для проверки без физической записи выберите «Только образ…». Для компактного режима передайте снимок первых 340 МиБ собственной совместимой карты и новую папку. Тестовые файлы могут содержать личные данные.
 
 ```powershell
 $engine = './brickshift/engine/target/release/brickshift-engine.exe'
@@ -46,8 +62,14 @@ $engine = './brickshift/engine/target/release/brickshift-engine.exe'
 & $engine legacy-test full.img previous-system.bin test-folder
 ```
 
-Тесты проверяют запись и обратное чтение. Компактный тест дополнительно сверяет исходную таблицу разделов и раздел состояния. Тестовые файлы могут содержать личные данные.
+## Измерение запуска
+
+Измеряйте время от кнопки питания до появления меню отдельно. Время ядра Linux до первого кадра указано в строке `zyperos: first frame at`. Отметки `boot:` показывают время от запуска оболочки. Для сравнения сохраните по одному журналу `.userdata/brick/logs/zyperos.log` с каждого запуска, исключив первую настройку.
+
+```sh
+python3 brickshift/boot-times.py boot1.log boot2.log boot3.log
+```
 
 ## Источники и лицензии
 
-Форк [ZyperOS](https://github.com/tarikbc/ZyperOS) от Tarik Caramanico. [Исходный README](README.upstream.md) · [LICENSE](LICENSE) · [NOTICE](NOTICE). В [движке](brickshift/engine) используются модули исходного установщика и [backhand](https://github.com/wcampbell0x2a/backhand). Полный перечень версий зависимостей приведён в Cargo.lock. Установщик получает [Flycastrophe](https://github.com/thwonp/Flycastrophe) и его лицензию из [plorpOS](https://github.com/thwonp/plorpOS/releases/tag/plorpos-v2.0.2). Образ и [драйверы](brickshift/drivers.txt) собираются локально. Авторы исходных проектов не отвечают за поддержку BrickShift.
+Форк [ZyperOS](https://github.com/tarikbc/ZyperOS) от Tarik Caramanico. [Исходный README](README.upstream.md) · [LICENSE](LICENSE) · [NOTICE](NOTICE). В коде использованы модули установщика upstream и [backhand](https://github.com/wcampbell0x2a/backhand). Полный перечень версий зависимостей приведён в Cargo.lock. Шрифты BrickShift Sans собраны из Lexend и Noto Sans под SIL OFL. Оформление и поддержка форка независимы от исходного проекта.

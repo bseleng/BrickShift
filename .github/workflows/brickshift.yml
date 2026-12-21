@@ -108,13 +108,13 @@ jobs:
         run: |
           ./brickshift/build.ps1 -SourceImage ./BrickShift.img.xz -Tests
           if ($LASTEXITCODE) {throw "build"}
-          & "$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe" /nologo /out:smoke.exe brickshift/Smoke.cs
+          & "$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe" /nologo /out:smoke.exe brickshift\Smoke.cs
           if ($LASTEXITCODE) {throw "smoke build"}
           ./smoke.exe brickshift/bin/BrickShift.exe cache both prepared.img
           if ($LASTEXITCODE) {throw "installer"}
           ./brickshift/engine/target/release/brickshift-engine.exe bench prepared.img mock.bin
           if ($LASTEXITCODE) {throw "verification"}
-          (Get-FileHash brickshift/bin/BrickShift.exe).Hash | Set-Content brickshift/bin/SHA256SUMS.txt -Encoding ascii
+          ((Get-FileHash brickshift/bin/BrickShift.exe).Hash.ToLowerInvariant() + "  BrickShift.exe") | Set-Content brickshift/bin/SHA256SUMS.txt -Encoding ascii
       - uses: actions/upload-artifact@v4
         with:
           name: BrickShift-0.4.0-dev
