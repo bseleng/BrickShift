@@ -63,6 +63,7 @@ const char *dslang_value(lang l)
 	case LANG_PT_BR:
 	case LANG_ZH_HANS:
 	case LANG_VI:
+	case LANG_RU:
 	case LANG_KO:
 	case LANG_EN:
 	default:
