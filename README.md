@@ -1,8 +1,8 @@
-# BrickShift 0.3.1 beta 1
+# BrickShift 0.3.2 beta 1
 
 **TrimUI Brick TG3040 · Windows 10/11 x64 · .NET Framework 4.8**
 
-[Скачать установщик](https://github.com/bseleng/BrickShift/releases/download/brickshift-v0.3.1-beta.1/BrickShift-0.3.1-beta.1-Windows.exe) · [Релиз и SHA-256](https://github.com/bseleng/BrickShift/releases/tag/brickshift-v0.3.1-beta.1)
+[Скачать установщик](https://github.com/bseleng/BrickShift/releases/download/brickshift-v0.3.2-beta.1/BrickShift-0.3.2-beta.1-Windows.exe) · [Релиз и SHA-256](https://github.com/bseleng/BrickShift/releases/tag/brickshift-v0.3.2-beta.1)
 
 Независимый форк на базе ZyperOS 1.1.2. Один EXE скачивает компоненты, проверяет SHA-256, собирает Linux SquashFS с выбранной конфигурацией Dreamcast, добавляет драйверы и проверяет запись чтением. Интерфейс консоли сохраняет оформление исходной системы. Дополнительных фоновых служб на консоли нет. Для установки нужен интернет и около 4 ГБ свободного места на ПК.
 
@@ -30,6 +30,10 @@
 «Только образ…» создаёт полный образ для новой карты. Запись такого образа внешней утилитой поверх TortOS уничтожит старую разметку.
 
 ## Dreamcast
+
+На уже установленной карте выберите «Кнопки Dreamcast». Мастер сохранит копию systems.cfg и исправит стандартную раскладку. В новых установках A находится снизу, B справа, X слева, Y сверху. Перезапись системы для смены кнопок не требуется.
+
+Для более детальной картинки попробуйте Internal Resolution 640×480 и Display → Original Shape. Перезапустите игру. При замедлении верните 320×240.
 
 | Профиль | Ядро по умолчанию | Альтернатива |
 | --- | --- | --- |

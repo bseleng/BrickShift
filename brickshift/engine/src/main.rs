@@ -55,6 +55,9 @@ fn rebuild(input:&Path, mode:&str, core:&Path, output:&Path)->Result<()>{
     expect(source.matches(from).count()==1,"Unexpected stock core list")?;
     let line=match mode{"both"=>"flycastrophe,flycast2021|DC|","speed"=>"flycastrophe|DC|",_=>"flycast2021|DC|"};
     let cfg=source.replace(from,line).replace("takes|DC|run:Emulators/Flycast/Flycast.sh|chd,cdi,gdi,cue\n","");
+    // Restore the physical Dreamcast diamond in images made before this default.
+    let cfg=cfg.replace("map|DC|a:b,b:a,x:y,y:x,l1:l2,l2:l1,r1:r2,r2:r1","map|DC|l1:l2,l2:l1,r1:r2,r2:r1");
+    expect(cfg.lines().filter(|l|l.starts_with("map|DC|")).eq(["map|DC|l1:l2,l2:l1,r1:r2,r2:r1"]),"Unexpected Dreamcast controls")?;
     new.replace_file(CFG,Cursor::new(cfg.clone()))?;
     let header=NodeHeader::new(0o644,0,0,old.mod_time);
     let mut fingerprint=String::from("stock");
