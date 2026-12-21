@@ -1,0 +1,21 @@
+name: BrickShift source
+on:
+  workflow_dispatch:
+  push:
+    branches: [brickshift/source]
+permissions:
+  contents: read
+jobs:
+  flycastrophe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: sh mk/build-flycastrophe.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flycastrophe-arm64
+          path: vendor/cores/flycastrophe_libretro.*
+          if-no-files-found: error

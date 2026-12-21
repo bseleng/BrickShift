@@ -41,6 +41,7 @@ PATCHES=$ROOT/mk/patches
 # core cannot be left out of it.
 CORES='dsperate dsperate-lr- build-dsperate.sh
 fake08 fake08- build-fake08.sh
+flycastrophe flycastrophe- build-flycastrophe.sh
 flycast2021 flycast2021- build-flycast2021.sh
 freej2me_plus freej2me-plus- build-freej2me.sh
 gambatte gambatte- build-small-cores.sh
