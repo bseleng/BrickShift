@@ -567,8 +567,7 @@ static const ctl_pad PADS[] = {
 	                 [P_R1] = SAYS(S_CONTROLS_Y_RIGHT), [P_L2] = SAYS(S_CONTROLS_Y_DOWN),
 	                 [P_R2] = SAYS(S_CONTROLS_Y_UP), [P_START] = BTN("Start"),
 	                 [P_SELECT] = SAYS(S_CONTROLS_TURN_SCREEN) } },
-	/* flycast2021 by position, the triggers on L2 and R2; map|DC makes each
-	 * cap the button it names and puts the triggers on L1 and R1 */
+	/* Both Dreamcast cores use positions. Only L1 and R1 are remapped. */
 	{ "DC", NULL, { [P_A] = BTN("B"), [P_B] = BTN("A"), [P_X] = BTN("Y"), [P_Y] = BTN("X"),
 	                [P_L2] = SAYS_ON(S_CONTROLS_TRIGGER, "L"),
 	                [P_R2] = SAYS_ON(S_CONTROLS_TRIGGER, "R"), [P_START] = BTN("Start") } },

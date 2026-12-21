@@ -540,9 +540,11 @@ static void in_a_game(void)
 			 * turbo on X, x:a, is a turbo B */
 			{ "NGPC", "", "ngc", "X", "Turbo B" },
 			/* map|DC puts the triggers on L1 and R1 */
-			{ "DC",   "a:b,b:a,x:y,y:x,l1:l2,l2:l1,r1:r2,r2:r1", "chd", "L1/R1", "L/R trigger" },
-			{ "DC",   "a:b,b:a,x:y,y:x,l1:l2,l2:l1,r1:r2,r2:r1", "chd", "A", "A" },
-			/* and without the map, the Dreamcast's A would be on the B cap */
+			{ "DC",   "l1:l2,l2:l1,r1:r2,r2:r1", "chd", "L1/R1", "L/R trigger" },
+			{ "DC",   "l1:l2,l2:l1,r1:r2,r2:r1", "chd", "A", "B" },
+			{ "DC",   "l1:l2,l2:l1,r1:r2,r2:r1", "chd", "B", "A" },
+			{ "DC",   "l1:l2,l2:l1,r1:r2,r2:r1", "chd", "X", "Y" },
+			{ "DC",   "l1:l2,l2:l1,r1:r2,r2:r1", "chd", "Y", "X" },
 			{ "DC",   "", "chd", "A", "B" },
 			/* FDS games turn their disk */
 			{ "NES",  "", "fds", "L1/R1", "Disk side/Eject disk" },
@@ -769,7 +771,7 @@ static void in_a_game(void)
 		static const struct { const char *tag, *map, *ext, *on; } S[] = {
 			{ "N64", "select:r2,r2:none,a:b,b:y,y:none,select+a:a,select+b:b,select+y:y,select+x:x",
 			  "z64", "Control Stick" },
-			{ "DC", "a:b,b:a,x:y,y:x,l1:l2,l2:l1,r1:r2,r2:r1", "chd", "Analog stick" },
+			{ "DC", "l1:l2,l2:l1,r1:r2,r2:r1", "chd", "Analog stick" },
 			{ "PS1", "", "chd", "Analog stick" },
 		};
 		size_t k;

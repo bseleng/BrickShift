@@ -58,8 +58,7 @@ internal class Window : Form {
         install.Font=new Font("Segoe UI",11,FontStyle.Bold);install.Click+=delegate {if(!busy)Run(1);};
         Box(install,28,406,379,48);
         ButtonAt("Только образ…",418,409,204,()=>Run(2));
-        TextAt("Данные на карте",487,11,mint);
-        Controls[Controls.Count-1].Width=280;
+        ButtonAt("Кнопки Dreamcast",28,475,284,()=>Run(7));
         ButtonAt("BIOS и обложки…",324,475,298,()=>Run(6),true);
         ButtonAt("Копия TortOS на ПК",28,527,284,()=>Run(4));
         ButtonAt("Вернуть данные из копии",324,527,298,()=>Run(5));
@@ -112,6 +111,39 @@ internal class Window : Form {
         }
     }
     static string Cache { get {return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"BrickShift","0.4.0");} }
+    internal static string DreamcastLayout(string root) {
+        string dir=Path.Combine(root,"ZyperOS"),path=Path.Combine(dir,"systems.cfg");
+        if(!File.Exists(Path.Combine(dir,"BRICKSHIFT")) || !File.Exists(path) ||
+            (File.GetAttributes(dir)&FileAttributes.ReparsePoint)!=0 || (File.GetAttributes(path)&FileAttributes.ReparsePoint)!=0)
+            throw new IOException("Выберите установленную карту BrickShift.");
+        var utf=new System.Text.UTF8Encoding(false,true);
+        byte[] original=File.ReadAllBytes(path);
+        string text=utf.GetString(original);
+        const string oldMap="map|DC|a:b,b:a,x:y,y:x,l1:l2,l2:l1,r1:r2,r2:r1";
+        const string newMap="map|DC|l1:l2,l2:l1,r1:r2,r2:r1";
+        string[] lines=text.Split('\n');
+        int at=-1;
+        for(int i=0;i<lines.Length;i++)if(lines[i].StartsWith("map|DC|",StringComparison.Ordinal)){
+            if(at!=-1)throw new IOException("Несколько раскладок DC. Изменения не внесены.");
+            at=i;
+        }
+        if(at<0)throw new IOException("В файле нет раскладки Dreamcast.");
+        if(lines[at].TrimEnd('\r')==newMap)return "Уже установлена раскладка Dreamcast.";
+        if(lines[at].TrimEnd('\r')!=oldMap)throw new IOException("Обнаружена пользовательская раскладка. Она сохранена.");
+        lines[at]=newMap+(lines[at].EndsWith("\r")?"\r":"");
+        byte[] next=utf.GetBytes(string.Join("\n",lines));
+        string suffix=Guid.NewGuid().ToString("N");
+        string backup=path+".before-dc-"+suffix, temp=path+"."+suffix+".tmp";
+        using(var f=new FileStream(temp,FileMode.CreateNew,FileAccess.Write)){f.Write(next,0,next.Length);f.Flush(true);}
+        if(!Equal(next,File.ReadAllBytes(temp)) || !Equal(original,File.ReadAllBytes(path)))
+            throw new IOException("Содержимое карты изменилось. Файл не заменён.");
+        File.Move(path,backup);
+        try { File.Move(temp,path); }
+        catch {if(!File.Exists(path))File.Move(backup,path);throw;}
+        if(!Equal(next,File.ReadAllBytes(path)))throw new IOException("Ошибка проверки. Копия сохранена в "+backup);
+        return "Dreamcast   ·   A внизу, B справа, X слева, Y сверху.\nКопия сохранена в "+backup;
+    }
+    static bool Equal(byte[] a,byte[] b){return System.Linq.Enumerable.SequenceEqual(a,b);}
     bool Confirm(Medium m){
         string message=m.Update?"Обновить загрузчик и систему? Игры, BIOS и сохранения останутся на месте. Не извлекайте карту до конца проверки.":
             "Все разделы и данные на карте будут удалены. Убедитесь, что выбрана нужная microSD.";
@@ -146,6 +178,14 @@ internal class Window : Form {
                     return;
                 }
                 if(mode!=2 && m==null)throw new IOException("Выберите карту.");
+                if(mode==7){
+                    if(!m.Update || string.IsNullOrEmpty(m.volume))throw new IOException("Выберите карту BrickShift.");
+                    if(MessageBox.Show(this,m.volume+"   Вернуть расположение кнопок Dreamcast?\nA внизу, B справа, X слева, Y сверху. L1 и R1 остаются триггерами. Остальные системы не изменятся.",
+                       "BrickShift",MessageBoxButtons.OKCancel)!=DialogResult.OK){Hint();return;}
+                    if(!Array.Exists(await fw.List(),d=>d.token==m.token))throw new IOException("Карта изменилась.");
+                    status.Text=DreamcastLayout(m.volume);
+                    MessageBox.Show(this,status.Text,"BrickShift");return;
+                }
                 if(mode==4 || mode==5){
                     if(String.IsNullOrEmpty(m.volume)) throw new IOException("Не найден раздел с играми.");
                     await Migrate(m.volume,mode==5);return;

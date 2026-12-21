@@ -60,6 +60,9 @@ fn rebuild(input:&Path, mode:&str, output:&Path)->Result<()>{
     expect(fingerprint=="544927b3eb9ce65f8a2b1aeb61c817754f1cc5cbd3004374c1ce620079ec7388","Контрольная сумма Flycastrophe не совпала")?;
     let line=match mode{"both"=>from,"speed"=>"flycastrophe|DC|",_=>"flycast2021|DC|"};
     let cfg=source.replace(from,line);
+    // Restore the physical Dreamcast diamond in images made before this default.
+    let cfg=cfg.replace("map|DC|a:b,b:a,x:y,y:x,l1:l2,l2:l1,r1:r2,r2:r1","map|DC|l1:l2,l2:l1,r1:r2,r2:r1");
+    expect(cfg.lines().filter(|l|l.starts_with("map|DC|")).eq(["map|DC|l1:l2,l2:l1,r1:r2,r2:r1"]),"Unexpected Dreamcast controls")?;
     new.replace_file(CFG,Cursor::new(cfg.clone()))?;
     let id=format!("brickshift-source-{}-{mode}\n",hash(File::open(input)?)?);
     new.replace_file(&marker,Cursor::new(id.clone()))?;

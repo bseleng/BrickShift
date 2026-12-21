@@ -40,6 +40,7 @@ jobs:
           sudo apt-get install -y pkg-config libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev libsqlite3-dev liblzma-dev zlib1g-dev libasound2-dev libcurl4-openssl-dev libssl-dev libegl-dev libgles-dev libgbm-dev libdrm-dev python3-pil
           /usr/bin/python3 tools/i18n.py --check
           make -j2 native
+          make check-dmodefit check-controls check-coreopts
   flycastrophe:
     if: github.ref_name != 'brickshift/ui'
     runs-on: ubuntu-24.04
