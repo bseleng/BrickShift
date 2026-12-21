@@ -1,0 +1,2 @@
+# BrickShift 1.1.2 / TG3040. Append only. plorpOS | Flycastrophe | archive SHA256 | core SHA256
+2.0.2|0.4.0|90474598163a666ff2c54b160b2b9c77d2701bd0735e1e199b757d9b6656ccc6|544927b3eb9ce65f8a2b1aeb61c817754f1cc5cbd3004374c1ce620079ec7388
