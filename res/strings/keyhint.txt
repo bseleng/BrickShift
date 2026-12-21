@@ -16,7 +16,7 @@ ja = 移動
 it = Sposta
 vi = Di chuyển
 ko = 이동
-ru = Переместить
+ru = Перемещение
 
 [keyhint.choose]
 note = Beside A: it chooses the tile in focus, or the choice under the cursor at the top of the Player 2 page (Off, Same Buttons).
@@ -44,7 +44,7 @@ ja = 閉じる
 it = Chiudi
 vi = Đóng
 ko = 닫기
-ru = Близко
+ru = Закрыть
 
 [keyhint.charge_only]
 note = Beside B under Computer Connected: B leaves the cable charging only.
@@ -101,7 +101,7 @@ ja = 閉じる
 it = Chiudi
 vi = Đóng
 ko = 닫기
-ru = Близко
+ru = Закрыть
 
 [keyhint.turn_on]
 note = A button hint's word, beside its button's glyph (src/keyhints.h): Bluetooth: A turns the radio on. Short, as each language writes a hint's word (a capital first, Title Case in English: DESIGN.md 11.4).

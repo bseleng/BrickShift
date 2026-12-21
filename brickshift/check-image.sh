@@ -9,6 +9,9 @@ cd "$tmp/root/$p"
 grep -F 'sys|Dreamcast|Dreamcast|flycastrophe,flycast2021|DC|' systems.cfg
 grep -F 'brickshift-source-' BRICKSHIFT
 test -s LICENSE-flycastrophe.txt
+for s in 'Русский' 'Настройки' 'Сохранить' 'coreopt.DC.reicast_delay_frame_swapping'; do
+    LC_ALL=C grep -aFq "$s" zyperos.elf
+done
 for f in "$cores"/*.so; do
     cmp "$f" "cores/${f##*/}"
 done

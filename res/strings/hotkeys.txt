@@ -59,7 +59,7 @@ ja = 早送りの速度
 it = Velocità avanti
 vi = Tốc độ tua nhanh
 ko = 빨리 감기 속도
-ru = Скорость ускорения
+ru = Кратность ускорения
 
 [hotkeys.shot]
 note = A row of the Hotkeys list, the one Screenshot hotkey: MENU held and a button (MENU+L1 from the start) save a picture of the screen, or of the game in a game, to the card, in Screenshots/. A row's name, beside its keys.
@@ -185,7 +185,7 @@ ja = ホットキーをリセット
 it = Ripristina scorciatoie
 vi = Đặt lại phím tắt
 ko = 단축키 초기화
-ru = Сбросить быстрые команды
+ru = Сбросить сочетания
 
 [hotkeys.reset_yes]
 note = The yes of Reset Hotkeys' three questions: put the hotkeys back. The reset word of gamemenu.reset_buttons_yes, not gamemenu.reset, which starts the game over (a restart in Spanish, Portuguese, German and Italian).
@@ -199,7 +199,7 @@ ja = リセット
 it = Ripristina
 vi = Đặt lại
 ko = 초기화
-ru = Сброс
+ru = Сбросить
 
 [hotkeys.reset_every]
 note = The question Reset Hotkeys asks on MENU > System > Hotkeys, or with Applies To on Every Game. Wrapped to the panel.
@@ -213,7 +213,7 @@ ja = すべてのゲームのホットキーを BrickShift の初期設定に戻
 it = Ripristinare le scorciatoie di BrickShift per tutti i giochi?
 vi = Trả phím tắt của BrickShift cho mọi trò chơi?
 ko = 모든 게임의 단축키를 기본값으로 돌릴까요?
-ru = Вернуть исходные команды для всех игр?
+ru = Вернуть стандартные сочетания кнопок для всех игр?
 
 [hotkeys.reset_system]
 note = The question Reset Hotkeys asks with Applies To on a system: %s is the system's name (PlayStation). Its games go back to the hotkeys of every game. Wrapped to the panel.
@@ -227,7 +227,7 @@ ja = %s をすべてのゲームのホットキーに戻しますか？
 it = Ripristinare per %s le scorciatoie di tutti i giochi?
 vi = Trả phím tắt của mọi trò chơi %s về mặc định?
 ko = %s의 단축키를 공통 설정으로 돌릴까요?
-ru = Сбросить команды всех игр для %s?
+ru = Вернуть общие сочетания кнопок для игр %s?
 
 [hotkeys.reset_game]
 note = The question Reset Hotkeys asks with Applies To on This Game: the first %s is the game's system (PlayStation), the second the game's name. Wrapped to the panel.
@@ -241,7 +241,7 @@ ja = %s のホットキーを %s に戻しますか？
 it = Ripristinare le scorciatoie %s in %s?
 vi = Trả phím tắt %s cho %s?
 ko = %s 단축키를 %s에 다시 적용할까요?
-ru = Сбросить команды %s в %s?
+ru = Вернуть сочетания кнопок %s для игры %s?
 
 [hotkeys.every_game]
 note = The value of Applies To on a game's Hotkeys list: the hotkeys of every game (MENU > System > Hotkeys), beside the system's name and gamemenu.this_game.
@@ -269,7 +269,7 @@ ja = すべての操作方法
 it = Tutti i comandi
 vi = Mọi điều khiển
 ko = 전체 조작법
-ru = Всё управление
+ru = Все кнопки
 
 [hotkeys.capture_wait]
 note = The capture screen after A on a hotkey row, before any key: big, where the keys will be drawn as the player presses them.
@@ -311,7 +311,7 @@ ja = 離すと決定します。
 it = Rilascia per tenerli.
 vi = Thả ra để giữ tổ hợp này.
 ko = 손을 떼면 저장합니다.
-ru = Отпустите для сохранения.
+ru = Отпустите кнопки для сохранения.
 
 [hotkeys.capture_back]
 note = The capture screen's second line before the keys: B with nothing held leaves with no change.
@@ -367,7 +367,7 @@ ja = ホットキーを入れ替え
 it = Scambia scorciatoie
 vi = Đổi phím tắt
 ko = 단축키 교환
-ru = Обмен команд
+ru = Обмен сочетаниями
 
 [hotkeys.reset_ask]
 note = The first sentence of the question Reset Game asks, the Reset Game hotkey over a game and your PICO-8's Reset row, under hotkeys.reset_heading; hotkeys.reset_lost follows it (panel.join). The yes is gamemenu.reset, the cursor on Cancel.
@@ -465,7 +465,7 @@ ja = どの画面でも。ゲーム中も。
 it = Ovunque, anche in gioco.
 vi = Ở mọi màn hình, cả trong trò chơi.
 ko = 게임 중을 포함한 모든 화면에서 사용합니다.
-ru = Работает и в игре.
+ru = На любом экране, включая игру.
 
 [hotkeys.hold_note]
 note = The footer of MENU > System > Hotkeys while the cursor is on Hold to Unlock: what the row's seconds are, how long SELECT and START are held together to open the lock (Lock Screen's and MP4's). SELECT and START are the buttons' printed names, drawn as their keys. One line at the menu's size in the widest panel, about 750 units.
@@ -507,7 +507,7 @@ ja = ロック解除の長押し
 it = Tieni per sbloccare
 vi = Giữ để mở khóa
 ko = 잠금 해제 시간
-ru = Удержание для разблокировки
+ru = Время разблокировки
 
 [hotkeys.menu_button]
 note = A row of MENU > System > Hotkeys, first under MENU's chords: which button opens MENU. Its value is the button, as printed (MENU, FN, R3, L3), or hotkeys.menu_button_hold; Left and Right step through the ones this handheld has. A row's name, in Title Case where English writes one; MENU is the button's printed name, never translated.
@@ -535,7 +535,7 @@ ja = SELECT 長押し
 it = Tieni SELECT
 vi = Giữ SELECT
 ko = SELECT 길게 누르기
-ru = Удерживайте SELECT
+ru = Удержание SELECT
 
 [hotkeys.menu_button_note]
 note = The footer of MENU > System > Hotkeys while the cursor is on MENU Button: the button chosen opens MENU on every screen and in a game, and a game never sees it. One line at the menu's size in the widest panel, about 750 units: about as long as English's.
@@ -549,7 +549,7 @@ ja = MENU を開く。ゲームには届かない。
 it = Apre MENU. I giochi non la vedono.
 vi = Mở MENU. Trò chơi không thấy nút.
 ko = MENU를 열어요. 게임은 못 받아요.
-ru = Открывает MENU. Играм недоступна.
+ru = Открывает меню. Игра не видит нажатие.
 
 [hotkeys.menu_capture_hint]
 note = The capture screen's first line under the keys for Screenshot or Lock Screen, MENU's chords: hold MENU, then press one more button. %s is the MENU key as it is printed: MENU, or FN on the R36S. Keep it as it is, in Latin letters. One line, about 760 units, as hotkeys.capture_hint.

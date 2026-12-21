@@ -156,7 +156,7 @@ ja = Wi-Fi ファイル転送
 it = Trasferisci Wi-Fi
 vi = Truyền tệp qua Wi-Fi
 ko = Wi-Fi 파일 전송
-ru = Файлы по Wi-Fi
+ru = Передача по Wi-Fi
 
 [sysmenu.xfer_cable]
 note = The same, where the files go over the USB cable; the empty home's short forms too (emptyhome.card_usb)
@@ -170,7 +170,7 @@ ja = USB ファイル転送
 it = Trasferisci USB
 vi = Truyền tệp qua USB
 ko = USB 파일 전송
-ru = Файлы по USB
+ru = Передача по USB
 
 [sysmenu.sign_in_again]
 note = The value of MENU > Connections' ScreenScraper and RetroAchievements rows after the last sign-in there failed, or RetroAchievements refused the account during a download: what A does. Sentence case, as the other values.
@@ -380,7 +380,7 @@ ja = 充電上限
 it = Limite di carica
 vi = Giới hạn sạc
 ko = 충전 한도
-ru = Предел заряда
+ru = Лимит заряда
 
 [sysmenu.side_lights]
 note = A MENU row: what the handheld's LEDs show
@@ -772,7 +772,7 @@ ja = BrickShift について
 it = Informazioni su BrickShift
 vi = Giới thiệu BrickShift
 ko = BrickShift 정보
-ru = О BrickShift
+ru = О системе BrickShift
 
 # ---- MENU's tabs (DESIGN.md 11.3): the tab row, L1 and R1 going round them
 
@@ -900,7 +900,7 @@ ja = 暖色の強さ
 it = Intensità notturna
 vi = Độ ấm ban đêm
 ko = 야간 색온도
-ru = Теплота экрана
+ru = Теплота цвета
 
 [sysmenu.theme]
 note = A MENU row: the accent, background tones, corners and Zyper
@@ -986,7 +986,7 @@ ja = コア設定をリセット
 it = Ripristina impostazioni core
 vi = Đặt lại cài đặt lõi
 ko = 코어 설정 초기화
-ru = Сброс настроек ядра
+ru = Сбросить настройки ядра
 
 [sysmenu.core_settings_reset_q]
 note = Reset Core Settings' question, wrapped to the confirm panel as Delete Game's is, over sysmenu.core_settings_reset_yes and Cancel: %s is the system's name (PlayStation). Every game of it goes back to the core's settings as ZyperOS sets them.
@@ -1028,7 +1028,7 @@ ja = リセット
 it = Ripristina
 vi = Đặt lại
 ko = 초기화
-ru = Сброс
+ru = Сбросить
 
 [sysmenu.dslang]
 note = A system menu row, on the Nintendo DS shelf: the language its games speak, whatever the firmware.bin on the card was dumped from
@@ -1084,7 +1084,7 @@ ja = 対応ソフト
 it = I suoi giochi
 vi = Trò chơi hỗ trợ
 ko = 지원 게임만
-ru = Игры для него
+ru = Совместимые игры
 
 [sysmenu.sgb_off_note]
 note = What Off does, under the picture beside Super Game Boy's list (menu.off_title): games start as before, in the shelf's colors and with no border. Six short lines at most in a narrow column, about 70 letters
@@ -1112,7 +1112,7 @@ ja = 対応ソフトは自分の色と枠で表示されます。BIOS は不要�
 it = Un gioco fatto per lui mostra i suoi colori e la sua cornice. Senza BIOS.
 vi = Trò chơi làm cho Super Game Boy hiện màu và viền riêng. Không cần BIOS.
 ko = 지원 게임은 전용 색상과 테두리를 표시합니다. BIOS는 필요 없습니다.
-ru = Поддерживаемые игры используют свои цвета и рамки. BIOS не требуется.
+ru = Игры для Super Game Boy используют свои цвета и рамки. BIOS не нужен.
 
 [sysmenu.pace]
 note = A system menu row, on the GBA, Game Boy, Game Boy Color, Nintendo DS and Genesis shelves: how the games are paced against the screen (sysmenu.pace_smooth or sysmenu.pace_exact). Short: the value column beside it holds "Smooth" or "Exact"
@@ -1252,7 +1252,7 @@ ja = 実機の速さ。リズムやタイマー向け：ときどき1フレー�
 it = La velocità della console, per ritmo e tempi: a volte un fotogramma si ripete.
 vi = Đúng tốc độ của máy gốc, cho đồng hồ và nhịp điệu: thỉnh thoảng một khung bị lặp.
 ko = 타이머·리듬을 위해 원래 속도를 유지합니다. 가끔 프레임이 반복됩니다.
-ru = Исходная скорость консоли. Иногда кадр повторяется.
+ru = Скорость оригинальной консоли для таймеров и ритм-игр. Иногда кадр повторяется.
 
 [sysmenu.sort_by]
 note = A system menu row: the shelf's order
@@ -1535,7 +1535,7 @@ ja = 曲に合わせてリールが回るカセット。曲が変わると巻き
 it = Una cassetta con le bobine che girano; si riavvolge a ogni brano.
 vi = Một cuộn băng, trục quay theo bài hát. Bài mới sẽ tua lại băng.
 ko = 곡에 맞춰 릴이 돌아갑니다. 다음 곡에서는 되감습니다.
-ru = Катушки вращаются во время песни. Новый трек перематывает ленту.
+ru = Во время песни катушки вращаются. При смене трека лента перематывается.
 
 [sysmenu.look_vinyl]
 note = A Player Look: a vinyl record turning on a turntable, the cover as its label, the tonearm on the song. Begun with a capital
@@ -1703,7 +1703,7 @@ ja = フェリック
 it = Ferrico
 vi = Ferric
 ko = 노멀 테이프
-ru = Феррит
+ru = Оксид железа
 
 [sysmenu.tape_ferric_note]
 note = Under Tape Style's picture when Ferric is under the cursor
@@ -1871,7 +1871,7 @@ ja = 1本
 it = Uno
 vi = Một
 ko = 한 곡
-ru = Один
+ru = Одно видео
 
 [sysmenu.mp4_repeat_all]
 note = Repeat's value: every video in its folder, then round again (videos: masculine in es, pt-BR, it; feminine in fr). Begun with a capital
@@ -1949,7 +1949,7 @@ it.one = %d mancante
 it.other = %d mancanti
 vi = Thiếu %d
 ko = 없는 항목 %d개
-ru = Не хватает — %d
+ru = Без обложки — %d
 
 [sysmenu.not_in_build]
 note = review: a value: this copy of ZyperOS was built without ScreenScraper's key, so the source cannot be used. Begun with a capital.
@@ -2149,7 +2149,7 @@ ja = ゲーム一覧で再生
 it = Riproduci nell'elenco
 vi = Phát trong danh sách
 ko = 목록에서 재생
-ru = В списке игр
+ru = Показывать в списке игр
 
 [sysmenu.sn_sound]
 note = Video Snaps' row: how loud a snap plays
@@ -2205,7 +2205,7 @@ ja = 最大
 it = Massimo
 vi = Lớn nhất
 ko = 원래 음량
-ru = Полный
+ru = На полную
 
 [sysmenu.sn_delete]
 note = Video Snaps' last row: delete every snap on the card; its value is the room they take
@@ -2391,7 +2391,7 @@ ja = アクセサリーにはすぐ給電します。まだ接続していない
 it = Gli accessori ricevono subito corrente. Un computer non collegato riceve circa 2 secondi di corrente prima di essere rilevato.
 vi = Phụ kiện được cấp điện ngay. Máy tính chưa kết nối sẽ được cấp điện khoảng 2 giây cho đến khi được nhận ra.
 ko = 주변기기에 즉시 전원을 공급합니다. PC도 인식되기 전 약 2초간 전원을 받을 수 있습니다.
-ru = Питание подаётся сразу. Определение компьютера может занять около двух секунд.
+ru = Питание подаётся сразу. При подключении ПК консоль подаёт питание и на него, пока не распознает его. Это занимает около двух секунд.
 
 [sysmenu.usb_device]
 note = A MENU row at the top while something on the USB port waits for an answer: A asks "What did you plug in?" again for it, so an answer given wrong, or a plug made during a game, can be answered. Title Case in English.

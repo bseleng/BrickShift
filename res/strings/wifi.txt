@@ -13,7 +13,7 @@ ja = %s の設定を削除しますか？今つながっているネットワー
 it = Dimenticare %s? Sei connesso a questa rete e la perderai.
 vi = Xóa %s? Bạn đang kết nối với mạng này và sẽ mất kết nối.
 ko = %s 저장 정보를 지울까요? 현재 연결이 끊깁니다.
-ru = Забыть %s? Текущее соединение будет разорвано.
+ru = Забыть сеть %s? Соединение с ней прервётся.
 
 [wifi.forget_ask]
 note = A yes/no question, X on a saved network; %s is the network's name.
@@ -27,7 +27,7 @@ ja = %s の設定を削除しますか？
 it = Dimenticare %s?
 vi = Xóa %s?
 ko = %s 저장 정보를 지울까요?
-ru = Забыть %s?
+ru = Забыть сеть %s?
 
 [wifi.forget]
 note = The yes answer to wifi.forget_ask: the network's password is dropped.
@@ -83,7 +83,7 @@ ja = %s の設定を削除できませんでした
 it = Impossibile dimenticare %s
 vi = Không xóa được %s
 ko = %s 삭제 실패
-ru = Не удалось забыть %s
+ru = Не удалось забыть сеть %s
 
 [wifi.turning_on]
 note = One line on a panel while the radio comes up.
@@ -153,4 +153,4 @@ ja = %s に接続できませんでした
 it = Impossibile connettersi a %s
 vi = Không kết nối được với %s
 ko = %s 연결 실패
-ru = Ошибка подключения к %s
+ru = Не удалось подключиться к %s

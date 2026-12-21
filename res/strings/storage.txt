@@ -1328,7 +1328,7 @@ ja = 2枚目のカードはUSBメモリとして使用中です
 it = In uso da Chiavetta USB
 vi = Ổ USB đang dùng thẻ thứ hai
 ko = 플래시 드라이브가 두 번째 카드를 사용 중이에요
-ru = Flash Drive получил вторую карту
+ru = Вторая карта в режиме флешки
 
 [storage.card2_held_sub]
 note = Under storage.card2_held: it comes back by itself. A sentence.
@@ -1342,4 +1342,4 @@ ja = USBメモリが終わると、ここに戻ります。
 it = Torna qui quando Chiavetta USB finisce.
 vi = Thẻ sẽ trở lại đây khi Ổ USB kết thúc.
 ko = 플래시 드라이브를 종료하면 여기에서 다시 볼 수 있어요.
-ru = Он возвращается, когда Flash Drive заканчивается.
+ru = Карта вернётся после выхода из режима флешки.

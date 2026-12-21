@@ -16,7 +16,7 @@ ja = ダウンロード
 it = Download
 vi = Tải xuống
 ko = 다운로드
-ru = Скачать
+ru = Загрузки
 
 [downloads.running]
 note = A row's value while a download goes on, on its page or behind the screens, and how far it has got: %d is a percent ("41"). Short: it shares the row.
@@ -30,7 +30,7 @@ ja = 取得中 · %d%%
 it = In corso · %d%%
 vi = Đang tải · %d%%
 ko = 다운로드 중 · %d%%
-ru = Downloading · %d%%
+ru = Загрузка · %d%%
 
 [downloads.nothing]
 note = The Download row's value when everything that is in it is on the card already. A value, begun with a capital.
@@ -44,7 +44,7 @@ ja = すべて取得済み
 it = Niente da scaricare
 vi = Không có gì để tải
 ko = 받을 항목 없음
-ru = Нечего приносить
+ru = Загружать нечего
 
 [downloads.to_fetch_n]
 note = The Videos and Achievements rows' value: how many video snaps, or how many games' achievements, a download would get. %d is the count. Short: it shares the row.
@@ -64,7 +64,7 @@ it.one = %d da scaricare
 it.other = %d da scaricare
 vi = %d cần tải
 ko = 받을 항목 %d개
-ru = %d приносить
+ru = К загрузке — %d
 
 [downloads.ready]
 note = The Achievements row's value when every game's achievements are on the card already, so they work with no network. A value, begun with a capital.
@@ -78,7 +78,7 @@ ja = オフライン可
 it = Pronti offline
 vi = Dùng offline
 ko = 오프라인 가능
-ru = Готовы оффлайн
+ru = Доступно без сети
 
 [downloads.missing_n]
 note = The Covers row's value: how many games have no cover yet. %d is the count. A value, begun with a capital (the Scraper's own, scraper.missing_n, is a fact inside a line).
@@ -112,7 +112,7 @@ ja = アカウントを連携
 it = Collega il tuo account
 vi = Liên kết tài khoản
 ko = 계정 연결
-ru = Свяжите свой аккаунт
+ru = Привяжите аккаунт
 
 [downloads.counting]
 note = The page's second line and its rows' values while the page counts what the card has, a system at a time, before it can say what is missing (the page draws at once and fills in). A value, begun with a capital.
@@ -126,7 +126,7 @@ ja = 数えています…
 it = Conteggio…
 vi = Đang đếm…
 ko = 집계 중…
-ru = Подсчитывать...
+ru = Подсчёт…
 
 [downloads.everything_here]
 note = The page's second line when nothing is missing: every kind that is on is on the card. Also a game's second line in a system's games list when it lacks nothing.
@@ -140,7 +140,7 @@ ja = すべてそろっています
 it = C'è tutto
 vi = Đã có đủ
 ko = 모든 항목 준비됨
-ru = Здесь всё есть.
+ru = Всё загружено
 
 [downloads.to_look_up_n]
 note = The Names and Details row's value: how many games' names, years and synopses a download would ask ScreenScraper for. %d is the count. A value, begun with a capital. Short: it shares the row.
@@ -160,7 +160,7 @@ it.one = %d da cercare
 it.other = %d da cercare
 vi = %d cần tra
 ko = 검색할 항목 %d개
-ru = %d смотреть вверх
+ru = К поиску — %d
 
 [downloads.to_download_n]
 note = The Achievements row's value: how many games' achievement sets a download would get. %d is the count. A value, begun with a capital. Short: it shares the row.
@@ -194,7 +194,7 @@ ja = アカウントを連携
 it = Collega il tuo account
 vi = Liên kết tài khoản
 ko = 계정 연결
-ru = Свяжите свой аккаунт
+ru = Привяжите аккаунт
 
 [downloads.add_games]
 note = The line over the keys when the card has no games yet (the page's second line says No games yet): what to do before anything can be downloaded. A message, a full sentence.
@@ -222,7 +222,7 @@ ja = これでオフラインでも使えます
 it = Ora funziona tutto offline
 vi = Giờ mọi thứ đều dùng được khi không có mạng
 ko = 이제 오프라인에서도 사용 가능
-ru = Теперь все работает в автономном режиме
+ru = Теперь всё доступно без сети
 
 [downloads.on_card]
 note = A fact in the line over the keys: how much room a kind takes on the card. %s is a size ("150 MB").
@@ -236,7 +236,7 @@ ja = カードに %s
 it = %s sulla scheda
 vi = %s trên thẻ nhớ
 ko = 카드에 %s
-ru = %s на карточке
+ru = На карте — %s
 
 [downloads.libretro_first]
 note = A fact after a dot in the line over the keys, on Covers: covers are asked of libretro's catalog first, then ScreenScraper and SteamGridDB. libretro is a name, never translated or capitalized.
@@ -250,7 +250,7 @@ ja = libretro を優先
 it = prima libretro
 vi = libretro trước
 ko = libretro 우선
-ru = Либретро первый
+ru = Сначала libretro
 
 [downloads.for_on_n]
 note = A fact in the line over the keys, on Videos: whose videos a download gets and on how many systems. %s is Videos for's choice (library.favorites, scraper.all_games, scraper.played: "Favorites"), %d the systems.
@@ -270,7 +270,7 @@ it.one = %s su %d sistema
 it.other = %s su %d sistemi
 vi = %s trên %d hệ máy
 ko = %s · 시스템 %d개
-ru = %s на %d системы
+ru = %s · систем — %d
 
 [downloads.one_request]
 note = The line over the keys on Names and Details: each game's names cost one ScreenScraper request, of the account's requests for the day.
@@ -284,7 +284,7 @@ ja = 1 ゲームにつき ScreenScraper へ 1 回
 it = Una richiesta a ScreenScraper per gioco
 vi = Mỗi trò chơi một yêu cầu ScreenScraper
 ko = 게임당 ScreenScraper 요청 1회
-ru = One ScreenScraper запрашивает игру
+ru = Один запрос к ScreenScraper на игру
 
 [downloads.from_ra]
 note = A fact in the line over the keys, on Achievements: where the sets come from.
@@ -312,7 +312,7 @@ ja = Wi-Fi アダプターや USB でつないだスマホでも使えます。
 it = Basta un adattatore Wi-Fi o un telefono via USB.
 vi = Bộ thu Wi-Fi hoặc điện thoại qua USB cũng được.
 ko = Wi-Fi 어댑터나 USB로 연결한 휴대폰도 가능합니다.
-ru = А. Wi-Fi Адаптер или телефон USB Работает тоже.
+ru = Можно использовать адаптер Wi-Fi или телефон в режиме USB-модема.
 
 [downloads.no_net_builtin]
 note = The line over the keys with no network, on a handheld with Wi-Fi inside (the Brick): where to connect. MENU is the button's name; Connections is MENU's tab (sysmenu.tab_connections), Wi-Fi its row.
@@ -326,7 +326,7 @@ ja = MENU > 接続 > Wi-Fi で接続してください。
 it = Connettiti in MENU > Connessioni > Wi-Fi.
 vi = Hãy kết nối trong MENU > Kết nối > Wi-Fi.
 ko = MENU > 연결 > Wi-Fi에서 연결하세요.
-ru = Подключайся MENU > Соединения > Wi-Fi.
+ru = Подключитесь к сети в MENU > Подключения > Wi-Fi.
 
 [downloads.key_open]
 note = The hint by A on a kind's row, a game's row, and Download while a download goes on: it opens that page.
@@ -354,7 +354,7 @@ ja = オン/オフ
 it = Sì/No
 vi = Bật/Tắt
 ko = 켜기/끄기
-ru = Включено/выключено
+ru = Вкл./выкл.
 
 [downloads.key_systems]
 note = The hint by Y: the table of every system and kind. Also that page's heading.
@@ -424,7 +424,7 @@ ja = カードにあり
 it = Sulla scheda
 vi = Trên thẻ nhớ
 ko = 카드에 있음
-ru = На карточке
+ru = На карте
 
 [downloads.tile_missing]
 note = The Covers page's right tile, over how many games have no cover.
@@ -438,7 +438,7 @@ ja = 不足
 it = Mancanti
 vi = Còn thiếu
 ko = 없음
-ru = Пропавший
+ru = Не хватает
 
 [downloads.tile_named]
 note = The Names and Details page's left tile, over how many games have their names and details.
@@ -452,7 +452,7 @@ ja = 名前あり
 it = Con nome
 vi = Đã có tên
 ko = 이름 있음
-ru = Названный
+ru = С названием
 
 [downloads.tile_to_look_up]
 note = The Names and Details page's right tile, over how many games a download would look up.
@@ -466,7 +466,7 @@ ja = 照会予定
 it = Da cercare
 vi = Cần tra
 ko = 검색 필요
-ru = Взгляд вверх
+ru = К поиску
 
 [downloads.none_yet]
 note = A tile's quiet line under its count when the card has none of the kind yet. A fact, lower case as radl.never_checked.
@@ -480,7 +480,7 @@ ja = まだありません
 it = nessuno per ora
 vi = chưa có
 ko = 아직 없음
-ru = пока еще никто
+ru = пока нет
 
 [downloads.all_off]
 note = A tile's quiet line when every system's switch of the kind is off. A fact, lower case.
@@ -494,7 +494,7 @@ ja = すべてオフ
 it = tutto spento
 vi = tắt hết
 ko = 모두 꺼짐
-ru = полностью
+ru = всё отключено
 
 [downloads.complete_low]
 note = A tile's quiet line when nothing of the kind is missing. A fact, lower case.
@@ -508,7 +508,7 @@ ja = そろっています
 it = completo
 vi = đã đủ
 ko = 완료
-ru = полный
+ru = всё загружено
 
 [downloads.names_requests]
 note = The line over the keys on Names and Details: how many names a download asks for, each one ScreenScraper request. %d is the count.
@@ -528,7 +528,7 @@ it.one = %d nome · una richiesta a ScreenScraper
 it.other = %d nomi · una richiesta a ScreenScraper ciascuno
 vi = %d tên · mỗi tên một yêu cầu ScreenScraper
 ko = 이름 %d개 · ScreenScraper 요청 1회
-ru = %d Имена: один запрос ScreenScraper
+ru = Названий — %d · один запрос к ScreenScraper на каждое
 
 [downloads.n_games]
 note = A system's games page's second line: how many games it has. %d is the count.
@@ -590,7 +590,7 @@ ja = 名前
 it = Nomi
 vi = Tên
 ko = 이름
-ru = Имена
+ru = Названия
 
 [downloads.has_achievements]
 note = What a game has, in the list under a system's games: its achievement set, ready offline.
@@ -618,7 +618,7 @@ ja = パッケージ画像
 it = copertina
 vi = ảnh bìa
 ko = 표지
-ru = крышка
+ru = обложка
 
 [downloads.w_video]
 note = One of what a game lacks, in "Missing: video" (downloads.missing_list).
@@ -646,7 +646,7 @@ ja = 名前
 it = nomi
 vi = tên
 ko = 이름
-ru = имена
+ru = названия
 
 [downloads.w_achievements]
 note = One of what a game lacks, in "Missing: achievements" (downloads.missing_list).
@@ -674,7 +674,7 @@ ja = 不足：%s
 it = Manca: %s
 vi = Còn thiếu: %s
 ko = 없음: %s
-ru = Пропавшие: %s
+ru = Не хватает — %s
 
 [downloads.nothing_yet]
 note = Under a system's games: the game under the cursor has nothing on the card yet.
@@ -688,7 +688,7 @@ ja = まだカードに何もありません
 it = Ancora niente sulla scheda
 vi = Chưa có gì trên thẻ nhớ
 ko = 카드에 아직 없음
-ru = На карточке пока ничего нет
+ru = На карте пока ничего нет
 
 [downloads.no_achievements]
 note = Under a system's games: RetroAchievements has no set for the game under the cursor.
@@ -702,7 +702,7 @@ ja = 実績はありません
 it = Non ha obiettivi
 vi = Trò chơi này không có thành tích
 ko = 도전 과제 없음
-ru = Достижений для него не существует
+ru = У этой игры нет достижений
 
 [downloads.missing]
 note = A game's panel's value: the card has no cover, video or names for it. A value, begun with a capital.
@@ -716,7 +716,7 @@ ja = 不足
 it = Manca
 vi = Còn thiếu
 ko = 없음
-ru = Пропавший
+ru = Отсутствует
 
 [downloads.none]
 note = A game's panel's value: RetroAchievements has no set for it. A value, begun with a capital.
@@ -758,7 +758,7 @@ ja = カードにあり
 it = Sulla scheda
 vi = Trên thẻ nhớ
 ko = 카드에 있음
-ru = На карточке
+ru = На карте
 
 [downloads.sign_out]
 note = The yes of the question A asks on MENU > Connections' RetroAchievements row when an account is signed in, and the question's heading: the account and its token go from the handheld.
@@ -772,7 +772,7 @@ ja = サインアウト
 it = Esci
 vi = Đăng xuất
 ko = 로그아웃
-ru = Подписаться
+ru = Выйти из аккаунта
 
 [downloads.sign_out_ask]
 note = The question before Sign Out, under downloads.sign_out as the heading; downloads.sign_out_body follows it (panel.join).
@@ -786,7 +786,7 @@ ja = RetroAchievements からサインアウトしますか？
 it = Uscire da RetroAchievements?
 vi = Đăng xuất khỏi RetroAchievements?
 ko = RetroAchievements에서 로그아웃할까요?
-ru = Выписаться из RetroAchievements?
+ru = Выйти из RetroAchievements?
 
 [downloads.sign_out_body]
 note = After the question before Sign Out: nothing earned is lost; unlocks earned offline and not sent yet wait for the next sign-in.
@@ -800,7 +800,7 @@ ja = 実績はアカウントに残ります。送信待ちの解除は次のサ
 it = I tuoi obiettivi restano sul tuo account. Gli sblocchi in attesa aspettano il prossimo accesso.
 vi = Thành tích vẫn còn trong tài khoản của bạn. Những lần mở khóa đang chờ sẽ được giữ cho lần đăng nhập sau.
 ko = 달성 기록은 계정에 남습니다. 전송 대기 중인 기록도 다음 로그인까지 보관됩니다.
-ru = Ваши достижения остаются на вашем счету. Разблокировщики все еще ждут вашего следующего входа.
+ru = Достижения останутся в аккаунте. Неотправленные результаты сохранятся до следующего входа.
 
 [downloads.under_1mb]
 note = On the Card's value for Names and Details: names and synopses take less than a megabyte. A value, begun with a capital.
@@ -814,7 +814,7 @@ ja = 1 MB 未満
 it = Meno di 1 MB
 vi = Dưới 1 MB
 ko = 1 MB 미만
-ru = Менее 1 Мб
+ru = Менее 1 МБ
 
 [downloads.storage_too]
 note = On the Card's note under its rows: MENU > Storage (storage.title) counts the same files.
@@ -828,7 +828,7 @@ ja = ストレージでも数えています。
 it = Anche Archiviazione li conta.
 vi = Bộ nhớ cũng tính các tệp này.
 ko = 저장 공간 집계에도 포함됩니다.
-ru = Хранилище их тоже учитывает.
+ru = Эти файлы также учтены в разделе «Хранение».
 
 [downloads.cover_where]
 note = A message on A on On the Card's Covers: covers are not deleted all at once; one cover is changed on its game's Cover and Video page (media.row).
@@ -842,7 +842,7 @@ ja = パッケージ画像はゲームの「パッケージ画像と動画」で
 it = Una copertina si cambia nella pagina Copertina e video del gioco.
 vi = Ảnh bìa nằm ở trang Ảnh bìa và video của trò chơi.
 ko = 표지는 게임의 표지·영상 화면에 표시됩니다.
-ru = Обложка выходит на странице обложки и видео игры.
+ru = Обложку можно изменить на странице игры «Обложка и видео».
 
 [downloads.names_stay]
 note = A message on A on On the Card's Names and Details: names are not deleted.
@@ -856,7 +856,7 @@ ja = 名前はゲームに残ります。
 it = I nomi restano con i giochi.
 vi = Tên vẫn đi cùng trò chơi.
 ko = 이름은 게임과 함께 보관됩니다.
-ru = Имена остаются с играми.
+ru = Названия сохранятся вместе с играми.
 
 [downloads.delete_videos_ask]
 note = The question on A on On the Card's Videos, and on Delete on the Video Snaps page, under storage.delete_snaps as the heading; downloads.delete_videos_body follows it (panel.join).
@@ -884,7 +884,7 @@ ja = %s 空きます。ダウンロードでまた取得できます。
 it = Si liberano %s. Un download può riprenderli.
 vi = Lấy lại %s. Có thể tải lại sau.
 ko = %s 공간이 확보됩니다. 나중에 다시 받을 수 있습니다.
-ru = %s Загрузка может получить их снова.
+ru = Освободится %s. Видео можно загрузить снова.
 
 [downloads.delete_sys_videos_ask]
 note = The question on X on a Videos cell of Systems, and on a system's page of Storage, Delete Video Snaps: %s is the system's name ("SNES"). Under storage.delete_snaps as the heading; downloads.delete_videos_body follows it (panel.join).
@@ -898,7 +898,7 @@ ja = %s の動画プレビューを削除しますか？
 it = Eliminare le anteprime video di %s?
 vi = Xóa video xem trước của %s?
 ko = %s 미리보기 영상을 삭제할까요?
-ru = Удалить %s Снимки видео?
+ru = Удалить все видео для %s?
 
 [downloads.delete_sets_ask]
 note = The question on A on On the Card's Achievements: every downloaded achievement set. Under downloads.delete_sets_heading; downloads.delete_sets_body follows it (panel.join).
@@ -912,7 +912,7 @@ ja = すべての実績セットを削除しますか？
 it = Eliminare tutti i set di obiettivi?
 vi = Xóa mọi bộ thành tích?
 ko = 모든 도전 과제 목록을 삭제할까요?
-ru = Удалить каждый набор достижений?
+ru = Удалить все наборы достижений?
 
 [downloads.delete_sys_sets_ask]
 note = The question on X on an Achievements cell of Systems: %s is the system's name. Under downloads.delete_sets_heading; downloads.delete_sets_body follows it (panel.join).
@@ -926,7 +926,7 @@ ja = %s の実績セットを削除しますか？
 it = Eliminare i set di obiettivi di %s?
 vi = Xóa bộ thành tích của %s?
 ko = %s 도전 과제 목록을 삭제할까요?
-ru = Удалить %s Наборы достижений?
+ru = Удалить наборы достижений для %s?
 
 [downloads.delete_sets_body]
 note = Under a question that deletes achievement sets: %s is the room that comes back. What was earned stays on the RetroAchievements account.
@@ -940,7 +940,7 @@ ja = %s 空きます。獲得した実績はアカウントに残ります。
 it = Si liberano %s. Ciò che hai ottenuto resta sul tuo account.
 vi = Lấy lại %s. Thành tích đã đạt vẫn còn trong tài khoản.
 ko = %s 공간이 확보됩니다. 달성 기록은 계정에 남습니다.
-ru = %s То, что вы заработали, остается на вашем счету.
+ru = Освободится %s. Полученные достижения останутся в аккаунте.
 
 [downloads.delete_sets_heading]
 note = The heading of the questions that delete achievement sets (downloads.delete_sets_ask, downloads.delete_sys_sets_ask). A heading, the action.
@@ -968,7 +968,7 @@ ja = 停止しました。
 it = L'hai fermato.
 vi = Bạn đã dừng việc tải.
 ko = 사용자가 중단했습니다.
-ru = Ты остановил его.
+ru = Загрузка остановлена.
 
 [downloads.next_from_missing]
 note = The line over the keys at the end of a download that stopped: nothing is lost, the next one starts from what is still missing.
@@ -982,7 +982,7 @@ ja = 次のダウンロードは足りない分から始まります
 it = Il prossimo download parte da ciò che manca
 vi = Lần tải sau sẽ bắt đầu từ phần còn thiếu
 ko = 다음에는 없는 항목부터 받습니다
-ru = Следующая загрузка начинается с того, чего не хватает
+ru = При следующем запуске загрузятся только недостающие данные
 
 [downloads.done_news]
 note = Zyper's bubble on the shelf, its first line, when a download that went on behind the screens has ended well.
@@ -996,7 +996,7 @@ ja = ダウンロード完了
 it = Download completati
 vi = Đã tải xong
 ko = 다운로드 완료
-ru = Downloads done скачать
+ru = Загрузка завершена
 
 [downloads.n_covers]
 note = Zyper's bubble's second line after a download: covers that came. %d is the count; two such facts with a dot between.
@@ -1090,7 +1090,7 @@ ja = 足りないものを取得
 it = Prendi ciò che manca
 vi = Tải phần còn thiếu
 ko = 없는 항목 받기
-ru = Получить то, что пропало
+ru = Загрузить недостающее
 
 [downloads.getting]
 note = A game's panel's value while its file is on the way. A value, begun with a capital.
@@ -1104,7 +1104,7 @@ ja = 取得中…
 it = Download…
 vi = Đang tải…
 ko = 받는 중…
-ru = Получить...
+ru = Загрузка…
 
 [downloads.kind_cheats]
 note = The Cheats kind: its row on the page (codes for games, from libretro's cheat list), its page's heading, a game's panel's row, and what a game has under a system's games.
@@ -1118,7 +1118,7 @@ ja = チート
 it = Trucchi
 vi = Mã gian lận
 ko = 치트
-ru = Обманщик
+ru = Читы
 
 [downloads.to_check_n]
 note = The Cheats row's value: how many games a download would look up in libretro's cheat list. %d is the count. A value, begun with a capital. Short: it shares the row.
@@ -1152,7 +1152,7 @@ ja = libretro-database から · CC BY-SA 4.0
 it = Da libretro-database · CC BY-SA 4.0
 vi = Từ libretro-database · CC BY-SA 4.0
 ko = libretro-database 제공 · CC BY-SA 4.0
-ru = Либретро-база данных · CC BY-SA 4.0
+ru = Из libretro-database · CC BY-SA 4.0
 
 [downloads.w_cheats]
 note = One of what a game lacks, in "Missing: cheats" (downloads.missing_list).
@@ -1166,7 +1166,7 @@ ja = チート
 it = trucchi
 vi = mã gian lận
 ko = 치트
-ru = обманщик
+ru = читы
 
 [downloads.no_cheats]
 note = Under a system's games: libretro's cheat list has nothing for the game under the cursor.
@@ -1180,7 +1180,7 @@ ja = libretro にはこのゲームのチートがありません
 it = libretro non ha trucchi per questo gioco
 vi = libretro không có mã gian lận cho trò chơi này
 ko = libretro에 치트 없음
-ru = У Либретро нет читов для этого
+ru = В libretro нет читов для этой игры
 
 [downloads.libretro_no_answer]
 note = The second line of a download's end page when libretro's cheat list did not come (no answer, or not a list it can read); the other kinds still came.
@@ -1194,7 +1194,7 @@ ja = libretro のチート一覧から応答がありません。
 it = L'elenco dei trucchi di libretro non ha risposto.
 vi = Danh sách mã gian lận của libretro không phản hồi.
 ko = libretro 치트 목록이 응답하지 않습니다.
-ru = Либретро в списке не ответил.
+ru = Не удалось получить список читов из libretro.
 
 [downloads.delete_cheats_ask]
 note = The question on A on On the Card's Cheats: every cheat file the download brought. Under downloads.delete_cheats_heading; downloads.delete_cheats_body follows it (panel.join).
@@ -1222,7 +1222,7 @@ ja = %s のチートを削除しますか？
 it = Eliminare i trucchi di %s?
 vi = Xóa mã gian lận của %s?
 ko = %s 치트를 삭제할까요?
-ru = Удалить %s обманщики?
+ru = Удалить загруженные читы для %s?
 
 [downloads.delete_cheats_body]
 note = Under a question that deletes downloaded cheats: your own .cht files stay; a cheat that was on turns off.
@@ -1236,7 +1236,7 @@ ja = 自分のファイルは残ります。オンのチートはオフになり
 it = I tuoi file restano. I trucchi attivi si spengono.
 vi = Tệp của bạn vẫn còn. Mã đang bật sẽ tắt.
 ko = 직접 넣은 파일은 남습니다. 켜진 치트는 꺼집니다.
-ru = Ваши собственные файлы остаются. Обманы, которые выключены.
+ru = Ваши файлы сохранятся. Активные читы отключатся.
 
 [downloads.delete_cheats_heading]
 note = The heading of the questions that delete downloaded cheats (downloads.delete_cheats_ask, downloads.delete_sys_cheats_ask). A heading, the action.
@@ -1250,7 +1250,7 @@ ja = チートを削除
 it = Elimina trucchi
 vi = Xóa mã gian lận
 ko = 치트 삭제
-ru = Удалить обман
+ru = Удалить читы
 
 [downloads.n_cheats]
 note = Zyper's bubble's second line after a download: games whose cheats came. %d is the count.
@@ -1270,4 +1270,4 @@ it.one = trucchi per %d gioco
 it.other = trucchi per %d giochi
 vi = Mã gian lận của %d trò chơi
 ko = 게임 %d개의 치트
-ru = %d Игровые читы
+ru = Игр с читами — %d

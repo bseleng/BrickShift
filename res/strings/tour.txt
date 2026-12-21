@@ -21,7 +21,7 @@ ja = BrickShift
 it = BrickShift
 vi = BrickShift
 ko = BrickShift
-ru = Привет!
+ru = BrickShift
 
 [tour.welcome.lines]
 note = The two lines under his bubble; \n is where the second starts.
@@ -35,7 +35,7 @@ ja = ボタンを紹介しますね。\n1 分ほどで終わります。
 it = Ti mostro i pulsanti.\nCi vuole un minuto.
 vi = Để tớ chỉ bạn các nút nhé.\nChỉ mất một phút thôi.
 ko = 버튼 사용법을 알려 드릴게요.\n잠깐이면 돼요.
-ru = Давайте знакомиться с кнопками.\nЭто займёт минуту.
+ru = Покажу, как пользоваться кнопками.\nЭто займёт минуту.
 
 [tour.welcome.go]
 note = Beside the A glyph: what A does on the welcome. tight
@@ -78,7 +78,7 @@ ja = 左か右で一覧を移動します。
 it = SINISTRA/DESTRA per scorrere l'elenco.
 vi = TRÁI hoặc PHẢI để lướt danh sách.
 ko = 왼쪽·오른쪽으로 목록을 이동해요.
-ru = Листайте список влево и вправо.
+ru = Листайте игры влево и вправо.
 
 [tour.move.note]
 note = L1/R1 jump 3 systems at a time on the home.
@@ -92,7 +92,7 @@ ja = L1/R1 で 3 システムずつ移動。
 it = L1/R1 saltano 3 sistemi.
 vi = L1/R1 nhảy 3 hệ máy.
 ko = L1/R1은 시스템 3개씩 이동해요.
-ru = L1/R1 — сразу на 3 системы.
+ru = L1/R1 — переход на три системы.
 
 [tour.a.title]
 en = Open a Game
@@ -172,7 +172,7 @@ ja = 詳細の Y でお気に入りに追加します。
 it = Nei dettagli, premi Y per i Preferiti.
 vi = Trong phần chi tiết, nhấn Y để thêm vào yêu thích.
 ko = 게임 정보에서 Y를 누르면 즐겨찾기에 추가해요.
-ru = В карточке игры нажмите Y.
+ru = Нажмите Y в карточке игры.
 
 [tour.x.title]
 en = See the Details
@@ -225,7 +225,7 @@ ja = %s でどこでも設定を開けます。
 it = Premi %s per le impostazioni, ovunque.
 vi = Nhấn %s để mở cài đặt, ở bất cứ đâu.
 ko = 어디서든 %s를 누르면 설정이 열려요.
-ru = Нажмите %s для доступа к настройкам.
+ru = Нажмите %s на любом экране.
 
 [tour.menu.line_hold]
 note = As tour.menu.line, where MENU is opened by holding a button (MENU > System > Hotkeys > MENU Button: Hold SELECT). %s is the button as it is printed (SELECT). Keep it as it is, in Latin letters.
@@ -239,7 +239,7 @@ ja = %s 長押しでどこでも設定を開けます。
 it = Tieni %s per le impostazioni, ovunque.
 vi = Giữ %s để mở cài đặt, ở bất cứ đâu.
 ko = 어디서든 %s를 길게 누르면 설정이 열려요.
-ru = Удерживайте %s для доступа к настройкам.
+ru = Удерживайте %s на любом экране.
 
 [tour.menu.note]
 note = The MENU lesson's note, beside Zyper's corner: MENU held with a button takes a screenshot on every screen and in a game too, the one Screenshot hotkey there is. %s is the keys as printed, "MENU+L1" ("FN+L1" on the R36S); the lock, MENU's other chord, is the lesson after (tour.lock). Keep it about as long as English's.
@@ -295,7 +295,7 @@ ja = ゲーム中に %s を長押し、続けて X。
 it = In gioco, tieni %s, poi premi X.
 vi = Trong trò chơi, giữ %s, rồi nhấn X.
 ko = 게임 중에 %s를 누른 채 X를 누르세요.
-ru = В игре удерживайте %s и нажмите X.
+ru = В игре зажмите %s, затем нажмите X.
 
 [tour.quit.note]
 note = The second line: the game keeps its resume point, and the next start of it goes on from there. Keep it about as long as English's.
@@ -406,7 +406,7 @@ ja = SELECT でプレーヤーの MP4 を開きます。
 it = Premi SELECT per aprire MP4, il lettore.
 vi = Nhấn SELECT để mở MP4, trình phát media.
 ko = SELECT를 누르면 미디어 플레이어 MP4가 열려요.
-ru = Нажмите SELECT для запуска плеера MP4.
+ru = Нажмите SELECT, чтобы открыть плеер MP4.
 
 [tour.select.note]
 note = L2/R2 change the song: MP4's while it plays, else the menu music's. A note beside Zyper's corner: keep it about as long as English's.
@@ -514,7 +514,7 @@ ja = POWER でセーブして電源を切ります。
 it = Premi POWER per salvare e spegnere.
 vi = Nhấn POWER để lưu và tắt máy.
 ko = POWER를 누르면 저장 후 꺼져요.
-ru = POWER — сохранить и выключить.
+ru = Нажмите POWER для сохранения и выключения.
 
 [tour.power.line_hold]
 note = The tutorial's POWER step when MENU > Power Button is Hold: POWER held for 2 seconds saves and turns the handheld off.
@@ -556,7 +556,7 @@ ja = フリーズしたら POWER を 10 秒長押し。
 it = Schermo bloccato? Tieni POWER per 10 s.
 vi = Màn hình bị treo? Giữ POWER 10 giây.
 ko = 화면이 멈췄다면 POWER를 10초 누르세요.
-ru = Зависла? Удерживайте POWER 10 с.
+ru = Завис экран? Удерживайте POWER 10 с.
 
 # The sticks step, on a handheld whose sticks can be calibrated (the R36S):
 # the calibration's measure on the stage; its lines are the calibration
@@ -588,7 +588,7 @@ ja = 保存しました。どの方向も端まで届きます。
 it = Salvato. Ora arriva fino in fondo.
 vi = Đã lưu. Giờ mỗi lần đẩy đều tới tận cùng.
 ko = 저장했어요. 이제 끝까지 정확히 움직여요.
-ru = Сохранено. Стики используют весь диапазон.
+ru = Готово. Стики работают во всём диапазоне.
 
 # The choices: each a MENU setting, its choices side by side
 
@@ -631,7 +631,7 @@ ja = あとで MENU > 外観 で変更できます。
 it = Puoi cambiarlo in MENU > Aspetto.
 vi = Có thể đổi sau trong MENU > Giao diện.
 ko = 나중에 MENU > 꾸미기에서 바꿀 수 있어요.
-ru = Позже в MENU > Оформление.
+ru = Изменить в MENU > Оформление.
 
 [tour.home.title]
 en = Your home screen
@@ -658,7 +658,7 @@ ja = あとで MENU > ホーム画面 で変更できます。
 it = Puoi cambiarla in MENU > Schermata Home.
 vi = Có thể đổi sau trong MENU > Màn hình chính.
 ko = 나중에 MENU > 홈 화면에서 바꿀 수 있어요.
-ru = Позже в MENU > Главный экран.
+ru = Изменить в MENU > Главный экран.
 
 [tour.sounds.title]
 en = Button sounds
@@ -699,7 +699,7 @@ ja = あとで MENU > 操作音 で変更できます。
 it = Puoi cambiarli in MENU > Suoni dell'interfaccia.
 vi = Có thể đổi sau trong MENU > Âm thanh giao diện.
 ko = 나중에 MENU > 조작 효과음에서 바꿀 수 있어요.
-ru = Позже в MENU > Звуки меню.
+ru = Изменить в MENU > Звуки меню.
 
 [tour.music.title]
 en = Menu music
@@ -726,7 +726,7 @@ ja = あとで MENU > メニュー音楽 で変更できます。
 it = Puoi cambiarla in MENU > Musica del menu.
 vi = Có thể đổi sau trong MENU > Nhạc menu.
 ko = 나중에 MENU > 메뉴 음악에서 바꿀 수 있어요.
-ru = Позже в MENU > Музыка меню.
+ru = Изменить в MENU > Музыка меню.
 
 [tour.choice.light]
 note = The choices' names, under each, as MENU's row values name them: the theme.
@@ -891,7 +891,7 @@ ja = ボタンの説明はすべて\nMENU > 操作方法 にあります。
 it = Trovi tutti i pulsanti in\nMENU > Comandi.
 vi = Mọi nút đều có trong\nMENU > Điều khiển.
 ko = 모든 버튼 사용법은\nMENU > 조작법에 있어요.
-ru = Все кнопки описаны в\nMENU > Управление.
+ru = Назначение кнопок — в разделе\nMENU > Управление.
 
 [tour.finish.go]
 note = Beside the A glyph: what A does on the finish. tight
@@ -948,7 +948,7 @@ ja = ワン！
 it = Bau!
 vi = Gâu!
 ko = 멍멍!
-ru = Гав!
+ru = Ура!
 
 [tour.cheer.perfect]
 en = Perfect!
@@ -961,7 +961,7 @@ ja = 完ぺき！
 it = Perfetto!
 vi = Hoàn hảo!
 ko = 완벽해요!
-ru = Отлично!
+ru = Супер!
 
 [tour.cheer.good_one]
 en = Good one!

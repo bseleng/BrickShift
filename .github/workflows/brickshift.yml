@@ -119,6 +119,10 @@ jobs:
           if ($LASTEXITCODE) {throw "installer"}
           ./brickshift/engine/target/release/brickshift-engine.exe bench prepared.img mock.bin
           if ($LASTEXITCODE) {throw "verification"}
+          python brickshift/legacy-fixture.py
+          if ($LASTEXITCODE) {throw "legacy fixture"}
+          ./brickshift/engine/target/release/brickshift-engine.exe legacy-test prepared.img legacy-fixture.bin compact
+          if ($LASTEXITCODE) {throw "legacy update"}
           ((Get-FileHash brickshift/bin/BrickShift.exe).Hash.ToLowerInvariant() + "  BrickShift.exe") | Set-Content brickshift/bin/SHA256SUMS.txt -Encoding ascii
       - uses: actions/upload-artifact@v4
         with:
@@ -128,4 +132,25 @@ jobs:
             brickshift/bin/SHA256SUMS.txt
           compression-level: 0
           retention-days: 5
+
+  beta-draft:
+    needs: windows
+    if: github.ref == 'refs/heads/brickshift/source' && contains(github.event.head_commit.message, '[draft-0.4.0-beta.1]')
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: BrickShift-0.4.0-dev
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c SHA256SUMS.txt
+          name=BrickShift-0.4.0-beta.1-Windows.exe
+          mv BrickShift.exe "$name"
+          sha256sum "$name" > SHA256SUMS.txt
+          gh release create brickshift-v0.4.0-beta.1 "$name" SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease \
+            --title "BrickShift 0.4.0 beta 1 · Windows" --notes "TrimUI Brick TG3040"
 

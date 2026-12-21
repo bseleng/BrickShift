@@ -114,7 +114,7 @@ ja = %s を削除しますか？セーブデータ、ステートセーブ、パ
 it = Eliminare %s? Salvataggi, stati salvati, copertina e video se ne vanno con lui. Non si può annullare.
 vi = Xóa %s? Bản lưu, điểm lưu, ảnh bìa và video cũng bị xóa. Không thể hoàn tác.
 ko = %s 게임을 삭제할까요? 저장 데이터·상태 저장·표지·영상도 삭제됩니다. 되돌릴 수 없습니다.
-ru = Удалить %s вместе с сохранениями, состояниями, обложкой и видео? Отменить удаление нельзя.
+ru = Удалить %s вместе с сохранениями, состояниями игры, обложкой и видео? Отменить удаление нельзя.
 
 [gamemenu.delete_ask_port]
 note = Delete Game's question for a PortMaster port (the Ports shelf); %s is the port's name. A port keeps its saves inside its own folders, which go with it.
@@ -282,7 +282,7 @@ ja = この名前は使えません。空の名前、ピリオドで始まる名
 it = Questo nome non si può usare. Non può essere vuoto, iniziare o finire con un punto, né contenere / \\ : * ? " < > |
 vi = Không dùng được tên này. Tên không được để trống, bắt đầu hay kết thúc bằng dấu chấm, hoặc chứa / \\ : * ? " < > |
 ko = 빈 이름, 처음이나 끝의 점, / \\ : * ? " < > | 문자는 사용할 수 없습니다.
-ru = Недопустимое имя. Введите имя без точки по краям и без специальных символов.
+ru = Имя не может быть пустым, начинаться или заканчиваться точкой. Запрещены / \\ : * ? " < > |
 
 [gamemenu.rename_taken]
 note = The message when another game on the shelf, or one of the files the rename would make, already has the name typed. Nothing was renamed.
@@ -494,7 +494,7 @@ ja = リセット
 it = Riavvia
 vi = Chơi lại
 ko = 다시 시작
-ru = Сброс
+ru = Перезапуск
 
 [gamemenu.quit]
 note = The in-game menu: back to the shelf
@@ -568,7 +568,7 @@ ja = 適用先
 it = Vale per
 vi = Phạm vi
 ko = 적용 대상
-ru = Применить к
+ru = Профиль
 
 [gamemenu.this_game]
 note = Applies To's value: the game being played alone. Its value column, beside the label in the 580-unit column; also the shelf's Buttons row on a game's details.
@@ -624,7 +624,7 @@ ja = ボタンをリセット
 it = Ripristina pulsanti
 vi = Đặt lại nút bấm
 ko = 버튼 초기화
-ru = Сброс кнопок
+ru = Сброс раскладки
 
 [gamemenu.reset_buttons_game]
 note = Reset Buttons' question in This Game, wrapped to the confirm panel as Delete Game's is, over gamemenu.reset_buttons_yes and Cancel: the first %s is the system's name (PlayStation), the second the game's (Spyro the Dragon). The game goes back to the system's buttons.
@@ -638,7 +638,7 @@ ja = %2$s のボタンを %1$s の設定に戻しますか？
 it = Ripristinare i pulsanti di %s in %s?
 vi = Trả nút bấm của %s cho %s?
 ko = %s의 버튼 설정을 %s에 다시 적용할까요?
-ru = Вернуть кнопки %s в %s?
+ru = Вернуть раскладку %s для игры %s?
 
 [gamemenu.reset_buttons_all]
 note = Reset Buttons' question while Applies To says the system, wrapped to the confirm panel as Delete Game's is, over gamemenu.reset_buttons_yes and Cancel: %s is the system's name (PlayStation). Every game of it without buttons of its own goes back to ZyperOS's.
@@ -652,7 +652,7 @@ ja = すべての %s ゲームのボタンを BrickShift の設定に戻しま�
 it = Ripristinare i pulsanti di BrickShift in tutti i giochi %s?
 vi = Trả nút bấm của BrickShift cho mọi trò chơi %s?
 ko = 모든 %s 게임의 버튼을 기본값으로 돌릴까요?
-ru = Сбросить кнопки для всех игр %s?
+ru = Вернуть стандартную раскладку для всех игр %s?
 
 [gamemenu.reset_buttons_yes]
 note = The yes answer to Reset Buttons' two questions, above Cancel: put the buttons back. Not gamemenu.reset, which starts the game over (a restart in Spanish, Portuguese, German and Italian).
@@ -666,7 +666,7 @@ ja = リセット
 it = Ripristina
 vi = Đặt lại
 ko = 초기화
-ru = Сброс
+ru = Сбросить
 
 [gamemenu.screens]
 note = The in-game menu of a two-screen game (Nintendo DS): how the two are laid out
@@ -892,7 +892,7 @@ ja = くっきりピクセル（縦）
 it = Pixel nitidi, verticale
 vi = Pixel sắc nét, cao
 ko = 정수 배율·세로
-ru = Чёткие по высоте
+ru = Чёткие строки
 
 [gamemenu.dmode_integer_tall_note]
 note = Under the Display row: what Sharp Pixels, Tall does: the game's lines all the same height, the width in the game's shape. One short line.
@@ -906,7 +906,7 @@ ja = 縦はくっきり、横はゲーム本来の形。
 it = Righe uguali dall'alto in basso, nella forma del gioco.
 vi = Các dòng đều nhau từ trên xuống, giữ tỉ lệ trò chơi.
 ko = 원래 비율과 균일한 세로 픽셀 간격을 유지합니다.
-ru = Ровные строки с сохранением пропорций.
+ru = Строки одной высоты с сохранением пропорций игры.
 
 [gamemenu.dmode_overscale]
 note = a display mode: one whole number bigger than fits, the edges cut. Was Overscale until 1.0.6.
@@ -920,7 +920,7 @@ ja = くっきりピクセル（拡大）
 it = Pixel nitidi, zoom
 vi = Pixel sắc nét, phóng to
 ko = 정수 배율·확대
-ru = Чёткие с увеличением
+ru = Чёткие с обрезкой
 
 [gamemenu.dmode_overscale_note]
 note = Under the Display row: what Sharp Pixels, Zoomed does. One short line.
@@ -976,7 +976,7 @@ ja = 実寸
 it = Dimensione reale
 vi = Kích thước thật
 ko = 실제 크기
-ru = Реальный размер
+ru = Масштаб 1:1
 
 [gamemenu.dmode_native_note]
 note = Under the Display row: what Actual Size does. One short line.
@@ -990,7 +990,7 @@ ja = ゲームの1ピクセルを画面の1ピクセルに。
 it = Un pixel del gioco per un pixel dello schermo.
 vi = Một pixel trò chơi bằng một pixel màn hình.
 ko = 게임 픽셀과 화면 픽셀을 1:1로 표시합니다.
-ru = Один пиксель игры на пиксель экрана.
+ru = Каждому пикселю игры соответствует один пиксель экрана.
 
 # ---- the shader -------------------------------------------------------------
 # How the game's picture is drawn onto the screen at its last step (src/app.h
@@ -1121,7 +1121,7 @@ ja = 本体の表面をゲームの周りに原寸どおり表示し、画面の
 it = Il frontale della console intorno al gioco, in scala, tagliato al bordo. Attiva Pixel nitidi.
 vi = Mặt máy quanh trò chơi theo tỉ lệ, bị cắt ở mép. Bật Pixel sắc nét.
 ko = 게임 주변에 게임기 외형을 표시합니다. 가장자리가 잘리며 정수 배율이 켜집니다.
-ru = Рамка консоли в масштабе игры. Края обрезаны, пиксели чёткие.
+ru = Рамка консоли с обрезкой краёв. Включает «Чёткие пиксели».
 
 [gamemenu.border_whole_note]
 note = What Handheld, Whole does, under the picture beside Border's list: the whole face of the handheld, the whole screen glass and some body, with the game smaller (by as many steps as that takes); and that choosing it turns the system's Display to Sharp Pixels (gamemenu.dmode_integer's words). Six short lines at most in a narrow column, about 90 letters
@@ -1135,7 +1135,7 @@ ja = 本体の表面全体を表示し、収まるようにゲームを小さく
 it = L'intero frontale della console; il gioco più piccolo perché ci stia. Attiva Pixel nitidi.
 vi = Toàn bộ mặt máy; trò chơi nhỏ lại cho vừa. Bật Pixel sắc nét.
 ko = 게임기 외형 전체가 보이도록 게임을 줄입니다. 정수 배율이 켜집니다.
-ru = Консоль целиком с уменьшенной игрой и чёткими пикселями.
+ru = Консоль целиком с уменьшенной игрой. Включает «Чёткие пиксели».
 
 [gamemenu.border_color]
 note = A row under Border on the Game Boy Color, while Border is a Handheld frame: the color of the handheld's body drawn around the game; its value is a color's plain name (gamemenu.color_*)
@@ -1177,7 +1177,7 @@ ja = レッド
 it = Rosso
 vi = Đỏ
 ko = 빨강
-ru = Красная
+ru = Красный
 
 [gamemenu.color_purple]
 note = Handheld Color's value: purple. Plain color words, begun with a capital
@@ -1317,7 +1317,7 @@ ja = LCD グリッド
 it = Griglia LCD
 vi = Lưới LCD
 ko = LCD Grid
-ru = Сетка ЖК
+ru = ЖК-сетка
 
 [gamemenu.shader_lcd_unlit]
 note = The Shader row's value, on the Game Boy, Game Boy Color and Game Boy Advance only: their LCD grid as the screen looked with no light behind it (no backlight), so white shows the screen's own dull grey instead of glowing. Short, like LCD Grid's.
@@ -1443,7 +1443,7 @@ ja = ホームとメニュー用です。
 it = Per la Home e i menu. Ogni sistema sceglie il suo.
 vi = Cho màn hình chính và menu. Mỗi hệ máy có riêng.
 ko = 홈과 메뉴에 적용합니다. 게임 시스템은 따로 설정합니다.
-ru = Для главного экрана и меню. У каждой системы свой вариант.
+ru = Для главного экрана и меню. У каждой системы свой шейдер.
 
 [gamemenu.strength_note]
 note = Under the Strength list's picture, the same for every step: what the percentage sets. One short line.
@@ -1883,4 +1883,4 @@ ja = %s（棚の設定）
 it = %s (dello scaffale)
 vi = %s (theo danh sách)
 ko = %s (목록 설정)
-ru = %s (из списка)
+ru = %s (по умолч.)
