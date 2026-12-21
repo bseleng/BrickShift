@@ -3191,6 +3191,11 @@ static int run_session_inner(const diatom_session *sn)
 	uint32_t sty_wait = 0;      /* d-pad and A held as the stylus came on */
 	bool     menu_armed = false, menu_chorded = false;
 	long     fast_frames = 0, fast_unshown = 0;
+	/* A game may lose the final summary at shutdown. Keep short 1x
+	 * samples in the existing log, counting pictures separately from runs. */
+	const bool sample_dc = strstr(sn->core, "flycast") != NULL;
+	uint64_t sample_at = 0, sample_pics = g_pictures, sample_drop = 0;
+	long sample_runs = 0;
 	double   fast_us = 0.0;        /* the wall clock's time in fast turns */
 	uint64_t fast_sound_t = 0;     /* when fast forward's silence was last pushed, 0 at 1x */
 	/* frameskip=late: frames run late and left undrawn, and how many in a
@@ -3694,6 +3699,7 @@ static int run_session_inner(const diatom_session *sn)
 	/* What runs, for a tool on the device (now.h): from here until
 	 * run_session's end, paused or not */
 	diatom_now_begin(sn->core, sn->rom, av.timing.fps);
+	if (sample_dc) sample_drop = diatom_audio_dropped();
 	emumeter_begin(&em, av.timing.fps, core_sound_rate, frames,
 	               __atomic_load_n(&g_sound_made, __ATOMIC_RELAXED), g_pictures, 0);
 	hud_hide();
@@ -3924,6 +3930,22 @@ static int run_session_inner(const diatom_session *sn)
 			diatom_now_turn(t, emumeter_frames(&em, frames), run_us,
 			                g_speed_ix == SPEED_MAX_IX ? 0.0 : speed_half() / 2.0,
 			                diatom_audio_dropped());
+			if (sample_dc && (g_speed_ix != 0 || run_us < sample_at ||
+			                  run_us - sample_at >= 15000000ULL)) {
+				const uint64_t drop = diatom_audio_dropped();
+				if (g_speed_ix == 0 && run_us > sample_at) {
+					const double seconds = (run_us - sample_at) / 1000000.0;
+					printf("diatom: sample %.2fs runs %.2f/s pictures %.2f/s audio drops %llu\n",
+					       seconds, (frames - sample_runs) / seconds,
+					       (g_pictures - sample_pics) / seconds,
+					       (unsigned long long)(drop >= sample_drop ? drop - sample_drop : drop));
+					fflush(stdout);
+				}
+				sample_at = run_us;
+				sample_runs = frames;
+				sample_pics = g_pictures;
+				sample_drop = drop;
+			}
 			if (card_due && t - t_start > paused_us && t - t_start - paused_us >= card_after) {
 				card_due = false;
 				if (diatom_hw_active()) card_later = true;
