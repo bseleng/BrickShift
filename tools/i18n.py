@@ -149,7 +149,7 @@ def parse(errors):
     strs, seen = [], {}
     files = sorted(glob.glob(os.path.join(SRC_DIR, "*.txt")))
     for path in files:
-        rel = os.path.relpath(path, ROOT)
+        rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
         cur = None
         with open(path, encoding="utf-8") as f:
             for n, raw in enumerate(f, 1):

@@ -26,7 +26,7 @@ typedef enum {
 #define LANG_PSEUDO LANG_COUNT
 
 typedef enum {
-	/* res\strings\about.txt */
+	/* res/strings/about.txt */
 	S_ABOUT_HEADING,
 	S_ABOUT_VERSION,
 	S_ABOUT_ADDRESS,
@@ -69,7 +69,7 @@ typedef enum {
 	S_ABOUT_SUPPORT_TIP_HEADING,
 	S_ABOUT_SUPPORT_TIP_NOTE,
 	S_ABOUT_SUPPORT_TIP,
-	/* res\strings\achtab.txt */
+	/* res/strings/achtab.txt */
 	S_ACHTAB_COUNTS,
 	S_ACHTAB_COUNTS_WAITING,
 	S_ACHTAB_COUNTS_WAITING__OTHER,
@@ -78,7 +78,7 @@ typedef enum {
 	S_ACHTAB_SIGNED_OUT,
 	S_ACHTAB_WAITING,
 	S_ACHTAB_NONE,
-	/* res\strings\art.txt */
+	/* res/strings/art.txt */
 	S_ART_NOW_CATALOG,
 	S_ART_NOW_NO_ART,
 	S_ART_NOW_CHECKSUMS,
@@ -97,7 +97,7 @@ typedef enum {
 	S_ART_SG_REFUSED,
 	S_ART_SG_BUSY,
 	S_ART_SG_NO_ANSWER,
-	/* res\strings\audio.txt */
+	/* res/strings/audio.txt */
 	S_AUDIO_SPEAKER,
 	S_AUDIO_WIRED,
 	S_AUDIO_BLUETOOTH,
@@ -106,14 +106,14 @@ typedef enum {
 	S_AUDIO_MONO,
 	S_AUDIO_MONO_LEFT,
 	S_AUDIO_MONO_RIGHT,
-	/* res\strings\battsave.txt */
+	/* res/strings/battsave.txt */
 	S_BATTSAVE_HEAD,
 	S_BATTSAVE_BODY,
-	/* res\strings\bgm.txt */
+	/* res/strings/bgm.txt */
 	S_BGM_NOW_PLAYING,
-	/* res\strings\books.txt */
+	/* res/strings/books.txt */
 	S_BOOKS_FINISHED,
-	/* res\strings\bt.txt */
+	/* res/strings/bt.txt */
 	S_BT_TURNING_ON,
 	S_BT_TURNING_OFF,
 	S_BT_NOT_UP,
@@ -131,7 +131,7 @@ typedef enum {
 	S_BT_FORGET,
 	S_BT_FORGOTTEN,
 	S_BT_NOT_UNPAIRED,
-	/* res\strings\btlink.txt */
+	/* res/strings/btlink.txt */
 	S_BTLINK_CONNECTED,
 	S_BTLINK_PAIRED,
 	S_BTLINK_IN_RANGE,
@@ -140,12 +140,12 @@ typedef enum {
 	S_BTLINK_PAIR_NOT_SAVED,
 	S_BTLINK_NO_CONNECT,
 	S_BTLINK_NOT_ADDRESS,
-	/* res\strings\btmenu.txt */
+	/* res/strings/btmenu.txt */
 	S_BTMENU_NO_ADAPTER,
 	S_BTMENU_SEARCHING,
-	/* res\strings\captive.txt */
+	/* res/strings/captive.txt */
 	S_CAPTIVE_LINK,
-	/* res\strings\card2.txt */
+	/* res/strings/card2.txt */
 	S_CARD2_SYSTEM_CARD,
 	S_CARD2_SECOND_CARD,
 	S_CARD2_ASK_HEADING,
@@ -172,7 +172,7 @@ typedef enum {
 	S_CARD2_PLAY_OUT,
 	S_CARD2_CARD,
 	S_CARD2_OUT,
-	/* res\strings\charging.txt */
+	/* res/strings/charging.txt */
 	S_CHARGING_WALL,
 	S_CHARGING_COMPUTER,
 	S_CHARGING_CHARGER,
@@ -196,7 +196,7 @@ typedef enum {
 	S_CHARGING_Y_FULL,
 	S_CHARGING_FULL_ACTIVE,
 	S_CHARGING_HOLD_START,
-	/* res\strings\cheats.txt */
+	/* res/strings/cheats.txt */
 	S_CHEATS_ROW,
 	S_CHEATS_ROW_ON,
 	S_CHEATS_ROW_ON__OTHER,
@@ -230,7 +230,7 @@ typedef enum {
 	S_CHEATS_CRASH_WITHOUT,
 	S_CHEATS_CRASH_WITH,
 	S_CHEATS_CRASH_HEADING,
-	/* res\strings\cheevolist.txt */
+	/* res/strings/cheevolist.txt */
 	S_CHEEVOLIST_HEADING,
 	S_CHEEVOLIST_NO_DESCRIPTION,
 	S_CHEEVOLIST_POINTS,
@@ -241,7 +241,7 @@ typedef enum {
 	S_CHEEVOLIST_HEADING_WAITING,
 	S_CHEEVOLIST_HEADING_WAITING__OTHER,
 	S_CHEEVOLIST_EARNED_WAITING,
-	/* res\strings\cheevos.txt */
+	/* res/strings/cheevos.txt */
 	S_CHEEVOS_TO_EARN,
 	S_CHEEVOS_ALL_EARNED,
 	S_CHEEVOS_UNLOCKED_POINTS,
@@ -258,7 +258,7 @@ typedef enum {
 	S_CHEEVOS_SENT,
 	S_CHEEVOS_SENT__OTHER,
 	S_CHEEVOS_SENT_WHERE,
-	/* res\strings\clock.txt */
+	/* res/strings/clock.txt */
 	S_CLOCK_TIME_ZONE,
 	S_CLOCK_ZONE_AUTO,
 	S_CLOCK_ZONE_AUTO_FOUND,
@@ -296,7 +296,7 @@ typedef enum {
 	S_CLOCK_HOUR_12H,
 	S_CLOCK_LABEL_12H,
 	S_CLOCK_LABEL_24H,
-	/* res\strings\collect.txt */
+	/* res/strings/collect.txt */
 	S_COLLECT_ADD,
 	S_COLLECT_IN,
 	S_COLLECT_NEW,
@@ -306,7 +306,7 @@ typedef enum {
 	S_COLLECT_NAME_LONG,
 	S_COLLECT_NAME_TAKEN,
 	S_COLLECT_FAILED,
-	/* res\strings\controls.txt */
+	/* res/strings/controls.txt */
 	S_CONTROLS_HEADING,
 	S_CONTROLS_PAGE_MOVING,
 	S_CONTROLS_PAGE_SHELF,
@@ -466,7 +466,7 @@ typedef enum {
 	S_CONTROLS_SELECT_C_BUTTONS,
 	S_CONTROLS_HELD_DPAD,
 	S_CONTROLS_PICK_HEADING,
-	/* res\strings\corner.txt */
+	/* res/strings/corner.txt */
 	S_CORNER_TIME_MIN,
 	S_CORNER_TIME_H,
 	S_CORNER_TIME_H_MIN,
@@ -475,11 +475,11 @@ typedef enum {
 	S_CORNER_LEFT_H_M,
 	S_CORNER_HELD,
 	S_CORNER_FULL,
-	/* res\strings\datetime.txt */
+	/* res/strings/datetime.txt */
 	S_DATETIME_TITLE,
 	S_DATETIME_WIFI_SETS,
 	S_DATETIME_AUTO_NOTE,
-	/* res\strings\devmode.txt */
+	/* res/strings/devmode.txt */
 	S_DEVMODE_IS_ON,
 	S_DEVMODE_WHERE,
 	S_DEVMODE_WIFI,
@@ -488,7 +488,7 @@ typedef enum {
 	S_DEVMODE_KEYS_ON_CARD,
 	S_DEVMODE_KEYS_ON_CARD__OTHER,
 	S_DEVMODE_KEYS_IN_FOLDER_NONE,
-	/* res\strings\downloads.txt */
+	/* res/strings/downloads.txt */
 	S_DOWNLOADS_HEADING,
 	S_DOWNLOADS_RUNNING,
 	S_DOWNLOADS_NOTHING,
@@ -587,7 +587,7 @@ typedef enum {
 	S_DOWNLOADS_DELETE_CHEATS_HEADING,
 	S_DOWNLOADS_N_CHEATS,
 	S_DOWNLOADS_N_CHEATS__OTHER,
-	/* res\strings\emptyhome.txt */
+	/* res/strings/emptyhome.txt */
 	S_EMPTYHOME_NO_GAMES_YET,
 	S_EMPTYHOME_ADD_THEM,
 	S_EMPTYHOME_PLUG_COMPUTER,
@@ -609,7 +609,7 @@ typedef enum {
 	S_EMPTYHOME_CHEER__OTHER,
 	S_EMPTYHOME_CARD_USB,
 	S_EMPTYHOME_CARD_WIFI,
-	/* res\strings\eq.txt */
+	/* res/strings/eq.txt */
 	S_SYSMENU_EQUALIZER,
 	S_EQ_HEADPHONES,
 	S_EQ_BASS,
@@ -621,7 +621,7 @@ typedef enum {
 	S_EQ_NOTE_VOICE,
 	S_EQ_NOTE_TREBLE,
 	S_EQ_NOTE_CUSTOM,
-	/* res\strings\fnswitch.txt */
+	/* res/strings/fnswitch.txt */
 	S_FNSWITCH_ROW,
 	S_FNSWITCH_MUTE,
 	S_FNSWITCH_LIGHTS_OFF,
@@ -632,7 +632,7 @@ typedef enum {
 	S_FNSWITCH_NOTE_LIGHTS,
 	S_FNSWITCH_NOTE_WIFI,
 	S_FNSWITCH_NOTE_NOTHING,
-	/* res\strings\gamemenu.txt */
+	/* res/strings/gamemenu.txt */
 	S_GAMEMENU_SYNOPSIS,
 	S_GAMEMENU_SYNOPSIS_NONE,
 	S_GAMEMENU_YEAR,
@@ -767,7 +767,7 @@ typedef enum {
 	S_GAMEMENU_HUD_SIZE,
 	S_GAMEMENU_HUD_SMALL,
 	S_GAMEMENU_CORE_SHELF,
-	/* res\strings\games.txt */
+	/* res/strings/games.txt */
 	S_GAMES_NO_GAMES,
 	S_GAMES_PLAYED,
 	S_GAMES_ACHIEVEMENTS,
@@ -783,7 +783,7 @@ typedef enum {
 	S_GAMES_TO_GRID,
 	S_GAMES_TO_COVERS,
 	S_GAMES_TO_VIDEO,
-	/* res\strings\hare.txt */
+	/* res/strings/hare.txt */
 	S_HARE_WAITING,
 	S_HARE_SIGNED_IN,
 	S_HARE_WRONG_PIN,
@@ -846,11 +846,11 @@ typedef enum {
 	S_HARE_CANNOT_MOVE,
 	S_HARE_MOVE_INTO_ITSELF,
 	S_HARE_MOVE_EXISTS,
-	/* res\strings\heat.txt */
+	/* res/strings/heat.txt */
 	S_HEAT_HEAD,
 	S_HEAT_ZYPER,
 	S_HEAT_SLOWING,
-	/* res\strings\home.txt */
+	/* res/strings/home.txt */
 	S_HOME_SPOTLIGHT,
 	S_HOME_GALLERY,
 	S_HOME_GRID,
@@ -863,7 +863,7 @@ typedef enum {
 	S_HOME_NO_ARTWORK,
 	S_HOME_SETTINGS,
 	S_HOME_OPEN_GAMES,
-	/* res\strings\hotkeys.txt */
+	/* res/strings/hotkeys.txt */
 	S_HOTKEYS_QUICK_SAVE,
 	S_HOTKEYS_QUICK_LOAD,
 	S_HOTKEYS_FFWD,
@@ -904,21 +904,21 @@ typedef enum {
 	S_HOTKEYS_MENU_BUTTON_HOLD,
 	S_HOTKEYS_MENU_BUTTON_NOTE,
 	S_HOTKEYS_MENU_CAPTURE_HINT,
-	/* res\strings\hotpanel.txt */
+	/* res/strings/hotpanel.txt */
 	S_HOTPANEL_SCAN,
 	S_HOTPANEL_NETWORK,
 	S_HOTPANEL_PHONES,
 	S_HOTPANEL_STARTING,
 	S_HOTPANEL_JOINED,
 	S_HOTPANEL_JOINED__OTHER,
-	/* res\strings\keyboard.txt */
+	/* res/strings/keyboard.txt */
 	S_KEYBOARD_SHIFT,
 	S_KEYBOARD_UNSHIFT,
 	S_KEYBOARD_DELETE,
 	S_KEYBOARD_DONE,
 	S_KEYBOARD_CURSOR,
 	S_KEYBOARD_CANCEL,
-	/* res\strings\keyhint.txt */
+	/* res/strings/keyhint.txt */
 	S_KEYHINT_MOVE,
 	S_KEYHINT_CHOOSE,
 	S_KEYHINT_CLOSE_TILES,
@@ -948,15 +948,15 @@ typedef enum {
 	S_KEYHINT_SKIP,
 	S_KEYHINT_SWITCH_WIFI,
 	S_KEYHINT_START,
-	/* res\strings\language.txt */
+	/* res/strings/language.txt */
 	S_MENU_LANGUAGE,
 	S_TOUR_LANG_HELLO,
-	/* res\strings\lastboot.txt */
+	/* res/strings/lastboot.txt */
 	S_LASTBOOT_ZYPER,
 	S_LASTBOOT_START,
 	S_LASTBOOT_FROZE,
 	S_LASTBOOT_ROW,
-	/* res\strings\launch.txt */
+	/* res/strings/launch.txt */
 	S_LAUNCH_NEEDS_BIOS,
 	S_LAUNCH_BIOS_SIZE,
 	S_LAUNCH_BIOS_HIDES,
@@ -974,9 +974,9 @@ typedef enum {
 	S_LAUNCH_CORE_VERSION,
 	S_LAUNCH_CORE_SYMBOL,
 	S_LAUNCH_CORE_FAILED,
-	/* res\strings\levels.txt */
+	/* res/strings/levels.txt */
 	S_LEVELS_MUTED,
-	/* res\strings\library.txt */
+	/* res/strings/library.txt */
 	S_LIBRARY_FAVORITES,
 	S_LIBRARY_RECENTS,
 	S_LIBRARY_COLLECTIONS,
@@ -994,7 +994,7 @@ typedef enum {
 	S_LIBRARY_ON_SHELVES,
 	S_LIBRARY_NO_NEW,
 	S_LIBRARY_AS_SHOWN,
-	/* res\strings\lights.txt */
+	/* res/strings/lights.txt */
 	S_LIGHTS_BAR,
 	S_LIGHTS_LOW,
 	S_LIGHTS_BATTERY,
@@ -1023,7 +1023,7 @@ typedef enum {
 	S_LIGHTS_ZONE_LEFT,
 	S_LIGHTS_ZONE_RIGHT,
 	S_LIGHTS_ZONE_BACK,
-	/* res\strings\link.txt */
+	/* res/strings/link.txt */
 	S_LINK_ROW,
 	S_LINK_HOST,
 	S_LINK_HOST_LINE,
@@ -1073,14 +1073,14 @@ typedef enum {
 	S_LINK_GAMBATTE_ASK,
 	S_LINK_GAMBATTE_LOST,
 	S_LINK_GAMBATTE_YES,
-	/* res\strings\loadstate.txt */
+	/* res/strings/loadstate.txt */
 	S_LOADSTATE_UNPACKING,
 	S_LOADSTATE_LOADING,
 	S_LOADSTATE_RESTORING,
 	S_LOADSTATE_SAVE_STATE,
 	S_LOADSTATE_RESETTING,
 	S_LOADSTATE_RESUMING,
-	/* res\strings\look.txt */
+	/* res/strings/look.txt */
 	S_LOOK_ACCENT,
 	S_LOOK_BG_LIGHT,
 	S_LOOK_BG_DARK,
@@ -1119,11 +1119,11 @@ typedef enum {
 	S_LOOK_NIGHT_FROM,
 	S_LOOK_NIGHT_UNTIL,
 	S_LOOK_TIME_12H,
-	/* res\strings\lowbatt.txt */
+	/* res/strings/lowbatt.txt */
 	S_LOWBATT_TITLE,
 	S_LOWBATT_LINE,
 	S_LOWBATT_CHARGING,
-	/* res\strings\media.txt */
+	/* res/strings/media.txt */
 	S_MEDIA_ROW,
 	S_MEDIA_VALUE_NO_COVER,
 	S_MEDIA_VALUE_NO_VIDEO,
@@ -1168,7 +1168,7 @@ typedef enum {
 	S_MEDIA_VNOTE_OFFLINE,
 	S_MEDIA_VNOTE_LINK,
 	S_MEDIA_VNOTE_NONE,
-	/* res\strings\menu.txt */
+	/* res/strings/menu.txt */
 	S_MENU_OFF,
 	S_MENU_ON_TITLE,
 	S_MENU_OFF_TITLE,
@@ -1176,7 +1176,7 @@ typedef enum {
 	S_MENU_NOT_CONNECTED,
 	S_MENU_DECIMAL_POINT,
 	S_MENU_WIFI,
-	/* res\strings\mp4.txt */
+	/* res/strings/mp4.txt */
 	S_MP4_LOCKED,
 	S_MP4_HOLD_UNLOCK,
 	S_MP4_HOLD_OFF,
@@ -1210,7 +1210,7 @@ typedef enum {
 	S_MP4_ART_COVERS,
 	S_MP4_ART_COUNTS,
 	S_MP4_ART_COUNTS_FAILED,
-	/* res\strings\music.txt */
+	/* res/strings/music.txt */
 	S_MUSIC_MUSIC,
 	S_MUSIC_VOLUME,
 	S_MUSIC_BUILTIN,
@@ -1225,14 +1225,14 @@ typedef enum {
 	S_MUSIC_MINE_COUNT,
 	S_MUSIC_MINE_COUNT__OTHER,
 	S_MUSIC_PUT_FILES,
-	/* res\strings\musiclib.txt */
+	/* res/strings/musiclib.txt */
 	S_MUSICLIB_SORT_ARTIST,
 	S_MUSICLIB_SORT_ALBUM,
 	S_MUSICLIB_SORT_AUTHOR,
 	S_MUSICLIB_SORT_TITLE,
 	S_MUSICLIB_SORT_FOLDER,
 	S_MUSICLIB_ART_NO_NETWORK,
-	/* res\strings\panel.txt */
+	/* res/strings/panel.txt */
 	S_PANEL_ORDER_AZ,
 	S_PANEL_ORDER_RELEASE,
 	S_PANEL_BATTERY_BARS,
@@ -1247,7 +1247,7 @@ typedef enum {
 	S_PANEL_PASSWORD,
 	S_PANEL_SIGNING_IN,
 	S_PANEL_SIGN_IN_FAILED,
-	/* res\strings\pico8.txt */
+	/* res/strings/pico8.txt */
 	S_PICO8_HOW_TO_ADD,
 	S_PICO8_PAGE_TITLE,
 	S_PICO8_PAGE_SUB,
@@ -1270,7 +1270,7 @@ typedef enum {
 	S_PICO8_RESTART_YES,
 	S_PICO8_RESTART_HEADING,
 	S_PICO8_RESTART_LATER,
-	/* res\strings\player2.txt */
+	/* res/strings/player2.txt */
 	S_PLAYER2_ROW,
 	S_PLAYER2_SAME,
 	S_PLAYER2_PHONE,
@@ -1305,7 +1305,7 @@ typedef enum {
 	S_PLAYER2_STOPPED,
 	S_PLAYER2_OR_OPEN,
 	S_PLAYER2_STOPPING,
-	/* res\strings\playtime.txt */
+	/* res/strings/playtime.txt */
 	S_PLAYTIME_TITLE,
 	S_PLAYTIME_TOTAL,
 	S_PLAYTIME_TOTAL__OTHER,
@@ -1314,7 +1314,7 @@ typedef enum {
 	S_PLAYTIME_DETAIL__OTHER,
 	S_PLAYTIME_LOST,
 	S_PLAYTIME_LOST__OTHER,
-	/* res\strings\popup.txt */
+	/* res/strings/popup.txt */
 	S_POPUP_SPEED,
 	S_POPUP_SPEED_HALF,
 	S_POPUP_SPEED_WHOLE,
@@ -1342,7 +1342,7 @@ typedef enum {
 	S_POPUP_DISK_OUT,
 	S_POPUP_DISK_WHICH,
 	S_POPUP_DISK_EJECT_FIRST,
-	/* res\strings\portload.txt */
+	/* res/strings/portload.txt */
 	S_PORTLOAD_STARTING_A_MINUTE,
 	S_PORTLOAD_STARTING,
 	S_PORTLOAD_A_MINUTE,
@@ -1352,7 +1352,7 @@ typedef enum {
 	S_PORTLOAD_GO_BACK,
 	S_PORTLOAD_GO_BACK_HOLD,
 	S_PORTLOAD_KEEP_WAITING,
-	/* res\strings\portmaster.txt */
+	/* res/strings/portmaster.txt */
 	S_PORTMASTER_TITLE,
 	S_PORTMASTER_FROM,
 	S_PORTMASTER_POINT_STORE,
@@ -1386,7 +1386,7 @@ typedef enum {
 	S_PORTMASTER_REINSTALL_RESETS,
 	S_PORTMASTER_REINSTALLED,
 	S_PORTMASTER_FAILED,
-	/* res\strings\ra.txt */
+	/* res/strings/ra.txt */
 	S_RA_SIGN_IN_NEED_BOTH,
 	S_RA_SIGN_IN_NO_NETWORK,
 	S_RA_SIGN_IN_NO_REACH,
@@ -1394,7 +1394,7 @@ typedef enum {
 	S_RA_SIGN_IN_HTTP_ANSWER,
 	S_RA_SIGN_IN_REFUSED,
 	S_RA_SIGN_IN_NO_TOKEN,
-	/* res\strings\radl.txt */
+	/* res/strings/radl.txt */
 	S_RADL_READY,
 	S_RADL_TO_DOWNLOAD,
 	S_RADL_NEVER_CHECKED,
@@ -1421,7 +1421,7 @@ typedef enum {
 	S_RADL_JUST_ADDED,
 	S_RADL_STOPPED,
 	S_RADL_REFUSED,
-	/* res\strings\report.txt */
+	/* res/strings/report.txt */
 	S_REPORT_ROW,
 	S_REPORT_SCAN,
 	S_REPORT_SENDING,
@@ -1457,7 +1457,7 @@ typedef enum {
 	S_REPORT_TEST_SEND_WITHOUT,
 	S_REPORT_IDEA_ROW,
 	S_REPORT_IDEA_SCAN,
-	/* res\strings\rumble.txt */
+	/* res/strings/rumble.txt */
 	S_RUMBLE_LOW,
 	S_RUMBLE_MEDIUM,
 	S_RUMBLE_FULL,
@@ -1465,9 +1465,9 @@ typedef enum {
 	S_RUMBLE_NOTE_SHARE,
 	S_RUMBLE_NOTE_FULL,
 	S_RUMBLE_PICK_HEADING,
-	/* res\strings\saver.txt */
+	/* res/strings/saver.txt */
 	S_SAVER_BACK,
-	/* res\strings\scraper.txt */
+	/* res/strings/scraper.txt */
 	S_SCRAPER_HEADING,
 	S_SCRAPER_COMPLETE,
 	S_SCRAPER_MISSING_N,
@@ -1515,7 +1515,7 @@ typedef enum {
 	S_SCRAPER_VIDEOS_FOR_SYSTEMS__OTHER,
 	S_SCRAPER_NO_ROOM,
 	S_SCRAPER_ABOUT_TIME,
-	/* res\strings\screen.txt */
+	/* res/strings/screen.txt */
 	S_SCREEN_TITLE,
 	S_SCREEN_LOOK,
 	S_SCREEN_STANDARD,
@@ -1537,20 +1537,20 @@ typedef enum {
 	S_SCREEN_COOL_NOTE,
 	S_SCREEN_MUTED_NOTE,
 	S_SCREEN_CUSTOM_NOTE,
-	/* res\strings\search.txt */
+	/* res/strings/search.txt */
 	S_SEARCH_TITLE,
 	S_SEARCH_HEADING,
 	S_SEARCH_FOUND,
 	S_SEARCH_FOUND__OTHER,
 	S_SEARCH_NONE,
-	/* res\strings\sgdb.txt */
+	/* res/strings/sgdb.txt */
 	S_SGDB_TRY_RUNNING,
 	S_SGDB_TRY_WORKS,
 	S_SGDB_TRY_KEPT,
 	S_SGDB_TRY_REFUSED,
 	S_SGDB_TRY_BAD,
 	S_SGDB_TRY_BUSY,
-	/* res\strings\shelf.txt */
+	/* res/strings/shelf.txt */
 	S_SHELF_GAMES,
 	S_SHELF_GAMES__OTHER,
 	S_SHELF_SCREENSHOTS,
@@ -1565,11 +1565,11 @@ typedef enum {
 	S_SHELF_LIST_SEP,
 	S_SHELF_OPEN_GAMES,
 	S_SHELF_OPEN_MP4,
-	/* res\strings\shots.txt */
+	/* res/strings/shots.txt */
 	S_SHOTS_DELETE,
 	S_SHOTS_DELETE_ASK,
 	S_SHOTS_FAILED,
-	/* res\strings\slots.txt */
+	/* res/strings/slots.txt */
 	S_SLOTS_SAVE_TO,
 	S_SLOTS_LOAD_FROM,
 	S_SLOTS_EMPTY,
@@ -1591,20 +1591,20 @@ typedef enum {
 	S_SLOTS_OCT,
 	S_SLOTS_NOV,
 	S_SLOTS_DEC,
-	/* res\strings\snaps.txt */
+	/* res/strings/snaps.txt */
 	S_SNAPS_HEADING,
 	S_SNAPS_GIVEN_BACK,
-	/* res\strings\sort.txt */
+	/* res/strings/sort.txt */
 	S_SORT_NAME,
 	S_SORT_LAST_PLAYED,
 	S_SORT_RECENTLY_ADDED,
 	S_SORT_ADDED,
 	S_SORT_SYSTEM,
-	/* res\strings\sounds.txt */
+	/* res/strings/sounds.txt */
 	S_SOUNDS_WOOD,
 	S_SOUNDS_GLASS,
 	S_SOUNDS_BUBBLE,
-	/* res\strings\ss.txt */
+	/* res/strings/ss.txt */
 	S_SS_WHERE_LOOKING,
 	S_SS_WHERE_BY_NAME,
 	S_SS_WHERE_COVER,
@@ -1616,7 +1616,7 @@ typedef enum {
 	S_SS_SIGN_IN_FAILED,
 	S_SS_SIGN_IN_UNKNOWN,
 	S_SS_SIGN_IN_NOT_SAVED,
-	/* res\strings\ssh.txt */
+	/* res/strings/ssh.txt */
 	S_SSH_WAITING,
 	S_SSH_SIGNED_IN,
 	S_SSH_SIGNED_IN__OTHER,
@@ -1625,7 +1625,7 @@ typedef enum {
 	S_SSH_NOT_WITH_WIFI,
 	S_SSH_NEEDS_KEY,
 	S_SSH_OFF,
-	/* res\strings\stats.txt */
+	/* res/strings/stats.txt */
 	S_STATS_ALL_TIME,
 	S_STATS_THIS_YEAR,
 	S_STATS_THIS_MONTH,
@@ -1640,7 +1640,7 @@ typedef enum {
 	S_STATS_DAYS_AGO,
 	S_STATS_WEEKS_AGO,
 	S_STATS_MONTHS_AGO,
-	/* res\strings\sticks.txt */
+	/* res/strings/sticks.txt */
 	S_STICKS_ROW,
 	S_STICKS_LSTICK_ROW,
 	S_STICKS_CALIBRATED,
@@ -1675,7 +1675,7 @@ typedef enum {
 	S_STICKS_KEY_DONE,
 	S_STICKS_KEY_BEFORE,
 	S_STICKS_KEY_SKIP,
-	/* res\strings\storage.txt */
+	/* res/strings/storage.txt */
 	S_STORAGE_TITLE,
 	S_STORAGE_FREE,
 	S_STORAGE_USED,
@@ -1776,7 +1776,7 @@ typedef enum {
 	S_STORAGE_CARD2_FAILED_SUB,
 	S_STORAGE_CARD2_HELD,
 	S_STORAGE_CARD2_HELD_SUB,
-	/* res\strings\sync.txt */
+	/* res/strings/sync.txt */
 	S_SYNC_ROW,
 	S_SYNC_VALUE_SYNCING,
 	S_SYNC_VALUE_NOT_FINISHED,
@@ -1883,7 +1883,7 @@ typedef enum {
 	S_SYNC_FOLDER_ERROR_NOTE,
 	S_SYNC_LOADING_CHECKING,
 	S_SYNC_WHAT_MODEL_NOTE,
-	/* res\strings\sysmenu.txt */
+	/* res/strings/sysmenu.txt */
 	S_SYSMENU_SEARCH,
 	S_SYSMENU_PLAY_TIME,
 	S_SYSMENU_RANDOM_GAME,
@@ -2061,7 +2061,7 @@ typedef enum {
 	S_SYSMENU_VIEW_GRID,
 	S_SYSMENU_VIEW_LIST,
 	S_SYSMENU_VIEW_VIDEO,
-	/* res\strings\sysupdate.txt */
+	/* res/strings/sysupdate.txt */
 	S_SYSUPDATE_NO_PROGRAM,
 	S_SYSUPDATE_NO_SYSTEM_UPDATE,
 	S_SYSUPDATE_NO_RELEASE_KEY,
@@ -2071,14 +2071,14 @@ typedef enum {
 	S_SYSUPDATE_BUSY_ALREADY,
 	S_SYSUPDATE_SEND_FILES_FIRST,
 	S_SYSUPDATE_NONE_READY,
-	/* res\strings\theme.txt */
+	/* res/strings/theme.txt */
 	S_THEME_LIGHT,
 	S_THEME_DARK,
 	S_THEME_AUTO,
 	S_THEME_LIGHT_NOTE,
 	S_THEME_DARK_NOTE,
 	S_THEME_AUTO_NOTE,
-	/* res\strings\tour.txt */
+	/* res/strings/tour.txt */
 	S_TOUR_WELCOME_TITLE,
 	S_TOUR_WELCOME_LINES,
 	S_TOUR_WELCOME_GO,
@@ -2176,9 +2176,9 @@ typedef enum {
 	S_TOUR_DEMO_NOW_PLAYING,
 	S_TOUR_DEMO_MIX,
 	S_TOUR_DEMO_SAVED,
-	/* res\strings\tourrun.txt */
+	/* res/strings/tourrun.txt */
 	S_TOURRUN_SKIP_MESSAGE,
-	/* res\strings\transfer.txt */
+	/* res/strings/transfer.txt */
 	S_TRANSFER_ROOT_ROMS,
 	S_TRANSFER_ROOT_CARD2,
 	S_TRANSFER_ROOT_MUSIC,
@@ -2193,7 +2193,7 @@ typedef enum {
 	S_TRANSFER_WHY_CONSOLE,
 	S_TRANSFER_WHY_GAMES,
 	S_TRANSFER_WHY_EMPTY,
-	/* res\strings\update.txt */
+	/* res/strings/update.txt */
 	S_UPDATE_VALUE_RESTART_UPDATE,
 	S_UPDATE_VALUE_RESTART_BACK,
 	S_UPDATE_VALUE_DOWNLOADING,
@@ -2266,11 +2266,11 @@ typedef enum {
 	S_UPDATE_TEST_ASK,
 	S_UPDATE_STABLE_WAITS,
 	S_UPDATE_ON_TEST,
-	/* res\strings\updatepage.txt */
+	/* res/strings/updatepage.txt */
 	S_UPDATEPAGE_TITLE,
 	S_UPDATEPAGE_ROLLBACK,
 	S_UPDATEPAGE_ROLLBACK_ASK,
-	/* res\strings\usbdrive.txt */
+	/* res/strings/usbdrive.txt */
 	S_USBDRIVE_CONNECTED,
 	S_USBDRIVE_EJECT,
 	S_USBDRIVE_TWO_DRIVES,
@@ -2293,7 +2293,7 @@ typedef enum {
 	S_USBDRIVE_CONFIRM_HEAD,
 	S_USBDRIVE_CONFIRM_BODY,
 	S_USBDRIVE_INSTALLER,
-	/* res\strings\wifi.txt */
+	/* res/strings/wifi.txt */
 	S_WIFI_FORGET_JOINED,
 	S_WIFI_FORGET_ASK,
 	S_WIFI_FORGET,
@@ -2305,7 +2305,7 @@ typedef enum {
 	S_WIFI_CONNECTING,
 	S_WIFI_CONNECTED_TO,
 	S_WIFI_CONNECT_FAILED,
-	/* res\strings\wifimenu.txt */
+	/* res/strings/wifimenu.txt */
 	S_WIFIMENU_STRONG,
 	S_WIFIMENU_GOOD,
 	S_WIFIMENU_WEAK,
@@ -2316,7 +2316,7 @@ typedef enum {
 	S_WIFIMENU_TURN_ON,
 	S_WIFIMENU_NONE_FOUND,
 	S_WIFIMENU_SCANNING,
-	/* res\strings\xfer.txt */
+	/* res/strings/xfer.txt */
 	S_XFER_COMPUTER_CONNECTED,
 	S_XFER_TILE_CHARGE_ONLY,
 	S_XFER_TILE_FILE_TRANSFER,
