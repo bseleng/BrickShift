@@ -8,10 +8,12 @@ using System.Net;
 using System.Threading.Tasks;
 using System.Reflection;
 [assembly: AssemblyTitle("BrickShift")]
-[assembly: AssemblyVersion("0.2.0.0")]
+[assembly: AssemblyVersion("0.3.0.0")]
 namespace BrickShift {
 internal class Window : Form {
-    readonly ComboBox drives = new ComboBox();
+    readonly ComboBox drives = new ComboBox(), profile=new ComboBox();
+    readonly Button install=new Button();
+    Medium CardSlot {get{return drives.SelectedItem as Medium;}}
     readonly Label status = new Label();
     readonly ProgressBar bar = new ProgressBar();
     readonly Color ink = Color.FromArgb(25,34,48), mint = Color.FromArgb(105,235,184);
@@ -26,7 +28,7 @@ internal class Window : Form {
         c.SetBounds(x,y,w,h); Controls.Add(c);
     }
     void TextAt(string t,int y,int size,Color color) {
-        Box(new Label {Text=t, ForeColor=color, Font=new Font("Segoe UI",size,FontStyle.Bold)},28,y,564,42);
+        Box(new Label {Text=t, ForeColor=color, Font=new Font("Segoe UI",size,FontStyle.Bold)},28,y,594,36);
     }
     void ButtonAt(string title,int x,int y,int w,Action action,bool primary=false) {
         var b = new Button {Text=title,FlatStyle=FlatStyle.Flat, BackColor=primary?mint:Color.FromArgb(48,64,84),
@@ -38,48 +40,45 @@ internal class Window : Form {
     internal Window() {
         Text="BrickShift   /   TrimUI Brick"; StartPosition=FormStartPosition.CenterScreen;
         AutoScaleDimensions=new SizeF(96,96); AutoScaleMode=AutoScaleMode.Dpi;
-        ClientSize=new Size(620,642); FormBorderStyle=FormBorderStyle.FixedDialog; MaximizeBox=false;
+        ClientSize=new Size(650,634); FormBorderStyle=FormBorderStyle.FixedDialog; MaximizeBox=false;
         BackColor=ink; ForeColor=Color.White; Font=new Font("Segoe UI",10);
-        TextAt("BRICKSHIFT     /     TG3040                                     0.2.0   BETA",22,10,mint);
-        TextAt("Dreamcast на TrimUI Brick",62,21,Color.White);
-        TextAt("Карта памяти   /   TortOS или ZyperOS 1.1.2",122,12,Color.White);
-        drives.DropDownStyle=ComboBoxStyle.DropDownList; Box(drives,28,173,300,32);
-        ButtonAt("Найти карты",340,166,116,Scan);
-        ButtonAt("Выбрать…",466,166,126,Browse);
-        ButtonAt("Установить / обновить ядро",28,228,286,()=>Run(1),true);
-        ButtonAt("Проверить",324,228,128,()=>Run(0));
-        ButtonAt("Откатить",462,228,130,()=>Run(2));
-        Box(bar,28,294,564,6); status.ForeColor=Color.FromArgb(204,219,235);
-        Box(status,28,315,564,92);
-        TextAt("Перенос с TortOS",405,11,mint);
-        ButtonAt("1   Копия на ПК",28,444,170,()=>Run(4));
-        ButtonAt("3   Вернуть данные",414,444,178,()=>Run(5));
-        TextAt("Шаг 2 открывает загрузку установщика ZyperOS.",510,11,mint);
-        TextAt("Запись базовой системы стирает выбранную карту.",548,11,Color.White);
-        ButtonAt("2   Новая карта",209,444,194,()=>Run(3));
-        FormClosing += (s,e)=>{ if(busy) e.Cancel=true; };
+        TextAt("BRICKSHIFT    /    TRIMUI BRICK   TG3040                          0.3.0   BETA",22,10,mint);
+        TextAt("Установка системы",54,22,Color.White);
+        TextAt("01    Карта microSD",115,11,mint);
+        drives.DropDownStyle=ComboBoxStyle.DropDownList; Box(drives,28,155,435,36);
+        ButtonAt("Найти карты",475,147,147,()=>Run(0));
+        TextAt("02    Эмулятор Dreamcast",212,11,mint);
+        profile.DropDownStyle=ComboBoxStyle.DropDownList;
+        profile.Items.AddRange(new string[]{"Flycastrophe   ·   скорость","Flycastrophe + Flycast2021   ·   выбор на консоли","Flycast2021   ·   совместимость"});
+        profile.SelectedIndex=0;
+        Box(profile,28,249,594,36);
+        Box(status,28,301,594,79);status.ForeColor=Color.FromArgb(210,222,235);
+        Box(bar,28,384,594,6);
+        install.BackColor=mint;install.ForeColor=ink;install.FlatStyle=FlatStyle.Flat;install.FlatAppearance.BorderSize=0;
+        install.Font=new Font("Segoe UI",11,FontStyle.Bold);install.Click+=delegate {if(!busy)Run(1);};
+        Box(install,28,406,379,48);
+        ButtonAt("Только образ…",418,409,204,()=>Run(2));
+        TextAt("Перенос данных  ·  по желанию",487,11,mint);
+        ButtonAt("Копия TortOS на ПК",28,527,284,()=>Run(4));
+        ButtonAt("Вернуть данные из копии",324,527,298,()=>Run(5));
+        TextAt("BIOS, игры и сохранения остаются на месте при обновлении.",587,9,Color.Silver);
+        FormClosing+=(s,e)=>{if(busy)e.Cancel=true;};
         drives.SelectedIndexChanged+=delegate{Hint();};
-        Scan();
-    }
-    void Scan() {
-        drives.Items.Clear();
-        foreach(var d in DriveInfo.GetDrives())
-            if ((d.DriveType==DriveType.Removable || d.DriveType==DriveType.Fixed) &&
-                (Directory.Exists(Path.Combine(d.Name,"ZyperOS")) || IsTort(d.Name))) drives.Items.Add(d.Name);
-        if(drives.Items.Count==1) drives.SelectedIndex=0;
+        Shown+=delegate{Run(0);};
         Hint();
     }
-    static bool IsTort(string root) { return Directory.Exists(Path.Combine(root,"TortOS")) && !Directory.Exists(Path.Combine(root,"ZyperOS")); }
-    void Hint() {
-        string root=drives.SelectedItem as string;
-        status.Text=root==null?"Укажите корень карты. Для переноса используйте кнопки ниже.":IsTort(root)?
-            "Найдена TortOS на "+root+"   Начните с «1   Копия на ПК». Для установки ZyperOS используйте запасную карту. Исходная карта останется без изменений.":
-            "Карта "+root+"   Flycastrophe будет единственным ядром Dreamcast. Обновления проверяются только на ПК.";
+    void Hint(){
+        Medium m=CardSlot;
+        install.Enabled=m!=null;
+        install.Text=m==null?"Выберите карту":m.Update?"Обновить без форматирования":"Установить со стиранием";
+        status.Text=m==null?"Подключите microSD через картридер или соберите образ на ПК.":m.Update?
+            "Обновление "+m.os+" на "+m.volume+". Сохраните копию данных. Для TortOS оставьте 1,5 ГБ свободного места на карте.":
+            "Чистая установка удалит все разделы и файлы выбранной карты. Проверьте устройство и размер.";
     }
+    static bool IsTort(string root) { return Directory.Exists(Path.Combine(root,"TortOS")) && !Directory.Exists(Path.Combine(root,"ZyperOS")); }
     async Task Migrate(string root,bool restore) {
         if(restore) {
-            var c=new Card(root); c.Feed=Cached();
-            await Task.Run(()=>c.Check());
+            if(!Directory.Exists(Path.Combine(root,"ZyperOS")))throw new IOException("Сначала запустите BrickShift на новой карте.");
         } else if(!IsTort(root)) throw new IOException("Выберите исходную карту TortOS.");
         using(var dlg=new Form {Text=restore?"Возврат данных":"Резервная копия",StartPosition=FormStartPosition.CenterParent,
                   FormBorderStyle=FormBorderStyle.FixedDialog,ClientSize=new Size(500,390),Font=Font,MaximizeBox=false,MinimizeBox=false}) {
@@ -106,7 +105,7 @@ internal class Window : Form {
                 var progress=new Progress<string>(v=>status.Text=v);
                 string report=await Task.Run(()=>Transfer.Run(root,backup,restore,groups,((IProgress<string>)progress).Report));
                 status.Text=report;
-                MessageBox.Show(this,report+"\n"+backup+"\n"+(restore?"Далее нажмите «Установить / обновить ядро».":"Не стирайте исходную карту. Теперь можно подготовить вторую карту."),Text);
+                MessageBox.Show(this,report+"\n"+backup+"\n"+(restore?"Можно безопасно извлечь карту.":"Не стирайте исходную карту. Теперь можно установить систему."),Text);
             }
         }
     }
@@ -117,7 +116,7 @@ internal class Window : Form {
     }
     async Task<Channel> Latest() {
         using(var web=new WebClient()) {
-            web.Headers[HttpRequestHeader.UserAgent]="BrickShift/0.2";
+            web.Headers[HttpRequestHeader.UserAgent]="BrickShift/0.3";
             string data=await web.DownloadStringTaskAsync(new Uri(Channel.Url));
             Channel c=Channel.Parse(data);
             if(!c.Versions.ContainsKey(Cached().Hash)) throw new InvalidDataException("Каталог устарел.");
@@ -129,85 +128,73 @@ internal class Window : Form {
             return c;
         }
     }
-    void Browse() {
-        using(var d=new FolderBrowserDialog {Description="Выберите раздел карты, где находятся Roms и ZyperOS",ShowNewFolderButton=false}) {
-            if(d.ShowDialog()!=DialogResult.OK) return;
-            drives.SelectedIndex=drives.Items.Add(d.SelectedPath);
+    bool Confirm(Medium m){
+        string message=m.Update?"Обновить загрузчик и систему? Игры, BIOS и сохранения останутся на месте. Не извлекайте карту до конца проверки.":
+            "Все разделы и данные на карте будут удалены. Убедитесь, что выбрана нужная microSD.";
+        if(MessageBox.Show(this,m.ToString()+"\n"+m.id+"\n"+profile.Text+"\n\n"+message,"BrickShift",MessageBoxButtons.YesNo,
+            MessageBoxIcon.Warning,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return false;
+        if(m.Update)return true;
+        using(var d=new Form {Text="Чистая установка",ClientSize=new Size(460,160),StartPosition=FormStartPosition.CenterParent,Font=Font,FormBorderStyle=FormBorderStyle.FixedDialog}){
+            d.Controls.Add(new Label{Text=m.ToString()+"\nВведите СТЕРЕТЬ для подтверждения",Left=16,Top=12,Width=430,Height=54});
+            var field=new TextBox{Left=16,Top=69,Width=428};d.Controls.Add(field);
+            d.Controls.Add(new Button{Left=16,Top=110,Width=428,Height=36,Text="Подтвердить стирание",DialogResult=DialogResult.OK});
+            return d.ShowDialog(this)==DialogResult.OK && field.Text=="СТЕРЕТЬ";
         }
     }
-    Task<string> Download(bool installer) {
-        return Fetch(installer,Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"BrickShift","0.1.0"),
-            n=>status.Text="Загрузка с GitHub   ·   "+n/1000000+" МБ");
-    }
-    internal static async Task<string> Fetch(bool installer,string dir,Action<long> progress,Channel feed=null) {
-        if(feed==null) feed=new Channel();
-        string url=installer?Card.BaseUrl:feed.Package;
-        string hash=installer?Card.BaseHash:feed.ZipHash;
-        Directory.CreateDirectory(dir);
-        string file=Path.Combine(dir,Path.GetFileName(url));
-        if(!File.Exists(file)) {
-            string temp=file+"."+Guid.NewGuid().ToString("N");
-            try {
-                using(var web=new WebClient()) {
-                    web.Headers[HttpRequestHeader.UserAgent]="BrickShift/0.1";
-                    web.DownloadProgressChanged+=(s,e)=>progress(e.BytesReceived);
-                    await web.DownloadFileTaskAsync(new Uri(url),temp);
-                }
-                await Task.Run(()=>Card.VerifyFile(temp,hash));
-                File.Move(temp,file);
-            } finally { if(File.Exists(temp)) File.Delete(temp); }
-        }
-        await Task.Run(()=>Card.VerifyFile(file,hash));
-        return file;
-    }
-    async void Run(int mode) {
+    async void Run(int mode){
         if(busy)return;
-        busy=true; bar.Style=ProgressBarStyle.Marquee; drives.Enabled=false;
+        busy=true;bar.Style=ProgressBarStyle.Marquee;drives.Enabled=profile.Enabled=install.Enabled=false;
+        string temp=null;
         try {
-            if(mode==3) {
-                status.Text="Получаю установщик…";
-                string file=await Download(true);
-                status.Text="Файл проверен. Запустите выделенный EXE для новой карты. Запись базовой системы стирает карту. После первого запуска Brick вернитесь сюда.";
-                Process.Start("explorer.exe","/select,\""+file+"\"");
-                return;
-            }
-            if(drives.SelectedItem==null) throw new Exception("Сначала выберите карту.");
-            string root=drives.SelectedItem.ToString();
-            if(mode==4 || mode==5) { await Migrate(root,mode==5); return; }
-            if(IsTort(root)) { Hint();return; }
-            var card=new Card(root);
-            card.Feed=Cached();
-            if(mode==1) {
-                status.Text="Проверяю каталог Flycastrophe…";
-                try {card.Feed=await Latest();}
-                catch(WebException) {
-                    if(MessageBox.Show(this,"Каталог недоступен. Использовать сохранённую версию "+card.Feed.Version+"?",Text,MessageBoxButtons.YesNo)!=DialogResult.Yes) return;
+            using(var fw=new Firmware(Cache,s=>status.Text=s)){
+                if(mode==0){
+                    drives.Items.Clear();status.Text="Поиск съёмных карт…";
+                    foreach(var item in await fw.List())drives.Items.Add(item);
+                    if(drives.Items.Count==1)drives.SelectedIndex=0;
+                    Hint();return;
                 }
-            }
-            status.Text="Проверяю файлы карты…";
-            bool installed=await Task.Run(()=>card.Check());
-            if(mode==0) {
-                status.Text=!installed?"Подходит. ZyperOS 1.1.2 для Brick.":card.Current?"Dreamcast → Flycastrophe "+card.Feed.Version+". Для проверки обновлений нажмите кнопку установки.":"Нажмите «Установить / обновить ядро» для перехода на новую конфигурацию.";
-                return;
-            }
-            if(mode==1 && card.Current){status.Text="Уже установлена актуальная версия Flycastrophe "+card.Feed.Version+". Карта не изменена.";return;}
-            string prompt=mode==1?"Сделать Flycastrophe "+card.Feed.Version+" единственным ядром Dreamcast? Исходная конфигурация сохранится.":"Вернуть исходную конфигурацию и убрать Flycastrophe?";
-            if(MessageBox.Show(this,prompt+"\n\n"+root,"BrickShift",MessageBoxButtons.YesNo,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)!=DialogResult.Yes) {
-                status.Text="Отменено. Карта не изменена."; return;
-            }
-            if(mode==1) {
-                string zip=await Fetch(false,Cache,n=>status.Text="Загрузка с GitHub   ·   "+n/1000000+" МБ",card.Feed);
-                status.Text="Устанавливаю ядро. Не извлекайте карту.";
-                await Task.Run(()=>card.Install(zip));
-                status.Text="Готово. Безопасно извлеките карту. Dreamcast уже использует Flycastrophe. Запустите игру с начала кнопкой Y.";
-            } else {
-                await Task.Run(()=>card.Restore());
-                status.Text="Исходная конфигурация восстановлена. Копия systems.cfg.brickshift-original оставлена на карте.";
+                var m=CardSlot;
+                if(mode!=2 && m==null)throw new IOException("Выберите карту.");
+                if(mode==4 || mode==5){
+                    if(String.IsNullOrEmpty(m.volume)) throw new IOException("Не найден раздел с играми.");
+                    await Migrate(m.volume,mode==5);return;
+                }
+                string kind=new[]{"speed","both","stock"}[profile.SelectedIndex];
+                string file=null;
+                if(mode==2)using(var d=new SaveFileDialog {FileName="BrickShift-0.3.0-"+kind+".img",Filter="Образ microSD|*.img"}){
+                    if(d.ShowDialog(this)!=DialogResult.OK)return;
+                    if(File.Exists(d.FileName) || new DriveInfo(Path.GetPathRoot(d.FileName)).DriveType!=DriveType.Fixed)
+                        throw new IOException("Выберите новое имя на локальном диске ПК.");
+                    file=d.FileName;
+                }
+                if(mode==1 && !Confirm(m)){Hint();return;}
+                var feed=Cached();
+                if(kind!="stock"){
+                    status.Text="Проверка обновлений Flycastrophe…";
+                    try{feed=await Latest();}catch(WebException){
+                        if(MessageBox.Show(this,"Каталог недоступен. Использовать версию "+feed.Version+"?",Text,MessageBoxButtons.YesNo)!=DialogResult.Yes){Hint();return;}
+                    }
+                }
+                temp=Path.Combine(file==null?Cache:Path.GetDirectoryName(file),Guid.NewGuid().ToString("N")+".img");
+                string digest=await fw.Prepare(kind,feed,temp);
+                if(file!=null) {
+                    File.Move(temp,file);temp=null;
+                    status.Text="Готово. Локальный образ с выбранным ядром и драйверами:\n"+file;
+                    return;
+                }
+                status.Text="Подтвердите доступ Windows. Идёт запись с проверкой. Не извлекайте карту.";
+                await fw.Flash(m,temp,digest);
+                drives.Items.Clear();
+                status.Text="Запись проверена. Безопасно извлеките карту и включите Brick. Дождитесь окончания первой настройки. Ядро Dreamcast уже встроено.";
             }
         } catch(Exception ex) {
             status.Text="Операция остановлена. "+ex.Message;
             MessageBox.Show(this,ex.Message,"BrickShift",MessageBoxButtons.OK,MessageBoxIcon.Warning);
-        } finally {busy=false;bar.Style=ProgressBarStyle.Blocks;drives.Enabled=true;}
+        } finally {
+            busy=false;bar.Style=ProgressBarStyle.Blocks;drives.Enabled=profile.Enabled=true;
+            install.Enabled=CardSlot!=null;
+            if(temp!=null && File.Exists(temp))try{File.Delete(temp);}catch(IOException ex){status.Text+="\n"+ex.Message;}
+        }
     }
 }
 }

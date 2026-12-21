@@ -15,7 +15,7 @@ internal sealed class Card {
     const string Mod = "d89e371df395a3072e76338541f7498bf38eb149628b55635a62e67d6a80fba1";
     const string Legacy = "ee38835c3d50fa73037b3a1da69064bdfefaa7b1b15892b30a4948f5e7c68aee";
     internal const string Core = "544927b3eb9ce65f8a2b1aeb61c817754f1cc5cbd3004374c1ce620079ec7388";
-    const string Licence = "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643";
+    internal const string Licence = "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643";
     const string Config = "systems.cfg", Backup = "systems.cfg.brickshift-original";
     const string So = "cores/flycastrophe_libretro.so", Txt = "LICENSE-flycastrophe.txt";
     internal Channel Feed = new Channel();
