@@ -674,7 +674,7 @@ ja = 不足：%s
 it = Manca: %s
 vi = Còn thiếu: %s
 ko = 없음: %s
-ru = Не хватает %s
+ru = Нет %s
 
 [downloads.nothing_yet]
 note = Under a system's games: the game under the cursor has nothing on the card yet.
@@ -828,7 +828,7 @@ ja = ストレージでも数えています。
 it = Anche Archiviazione li conta.
 vi = Bộ nhớ cũng tính các tệp này.
 ko = 저장 공간 집계에도 포함됩니다.
-ru = Эти файлы также учитываются в разделе «Память».
+ru = Учтено в разделе «Память».
 
 [downloads.cover_where]
 note = A message on A on On the Card's Covers: covers are not deleted all at once; one cover is changed on its game's Cover and Video page (media.row).
@@ -982,7 +982,7 @@ ja = 次のダウンロードは足りない分から始まります
 it = Il prossimo download parte da ciò che manca
 vi = Lần tải sau sẽ bắt đầu từ phần còn thiếu
 ko = 다음에는 없는 항목부터 받습니다
-ru = При следующей загрузке будут получены только недостающие данные
+ru = В следующий раз загрузится только недостающее
 
 [downloads.done_news]
 note = Zyper's bubble on the shelf, its first line, when a download that went on behind the screens has ended well.
