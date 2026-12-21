@@ -8,7 +8,7 @@ using System.Net;
 using System.Threading.Tasks;
 using System.Reflection;
 [assembly: AssemblyTitle("BrickShift")]
-[assembly: AssemblyVersion("0.3.0.0")]
+[assembly: AssemblyVersion("0.3.1.0")]
 namespace BrickShift {
 internal class Window : Form {
     readonly ComboBox drives = new ComboBox(), profile=new ComboBox();
@@ -38,11 +38,11 @@ internal class Window : Form {
         Box(b,x,y,w,42);
     }
     internal Window() {
-        Text="BrickShift   /   TrimUI Brick"; StartPosition=FormStartPosition.CenterScreen;
+        Text="BrickShift 0.3.1   /   TrimUI Brick"; StartPosition=FormStartPosition.CenterScreen;
         AutoScaleDimensions=new SizeF(96,96); AutoScaleMode=AutoScaleMode.Dpi;
         ClientSize=new Size(650,634); FormBorderStyle=FormBorderStyle.FixedDialog; MaximizeBox=false;
         BackColor=ink; ForeColor=Color.White; Font=new Font("Segoe UI",10);
-        TextAt("BRICKSHIFT    /    TRIMUI BRICK   TG3040                          0.3.0   BETA",22,10,mint);
+        TextAt("BRICKSHIFT    /    TRIMUI BRICK   TG3040                          0.3.1   BETA",22,10,mint);
         TextAt("Установка системы",54,22,Color.White);
         TextAt("01    Карта microSD",115,11,mint);
         drives.DropDownStyle=ComboBoxStyle.DropDownList; Box(drives,28,155,435,36);
@@ -58,7 +58,9 @@ internal class Window : Form {
         install.Font=new Font("Segoe UI",11,FontStyle.Bold);install.Click+=delegate {if(!busy)Run(1);};
         Box(install,28,406,379,48);
         ButtonAt("Только образ…",418,409,204,()=>Run(2));
-        TextAt("Перенос данных  ·  по желанию",487,11,mint);
+        TextAt("Данные на карте",487,11,mint);
+        Controls[Controls.Count-1].Width=280;
+        ButtonAt("BIOS и обложки…",324,475,298,()=>Run(6),true);
         ButtonAt("Копия TortOS на ПК",28,527,284,()=>Run(4));
         ButtonAt("Вернуть данные из копии",324,527,298,()=>Run(5));
         TextAt("BIOS, игры и сохранения остаются на месте при обновлении.",587,9,Color.Silver);
@@ -154,6 +156,13 @@ internal class Window : Form {
                     Hint();return;
                 }
                 var m=CardSlot;
+                if(mode==6){
+                    if(m!=null && (String.IsNullOrEmpty(m.volume) || !m.Update))
+                        throw new IOException("Укажите карту с установленной системой.");
+                    using(var dialog=new BiosDialog(m==null?null:m.volume,async ()=>Array.Exists(await fw.List(),d=>d.token==m.token)))
+                        dialog.ShowDialog(this);
+                    return;
+                }
                 if(mode!=2 && m==null)throw new IOException("Выберите карту.");
                 if(mode==4 || mode==5){
                     if(String.IsNullOrEmpty(m.volume)) throw new IOException("Не найден раздел с играми.");
@@ -161,7 +170,7 @@ internal class Window : Form {
                 }
                 string kind=new[]{"speed","both","stock"}[profile.SelectedIndex];
                 string file=null;
-                if(mode==2)using(var d=new SaveFileDialog {FileName="BrickShift-0.3.0-"+kind+".img",Filter="Образ microSD|*.img"}){
+                if(mode==2)using(var d=new SaveFileDialog {FileName="BrickShift-0.3.1-"+kind+".img",Filter="Образ microSD|*.img"}){
                     if(d.ShowDialog(this)!=DialogResult.OK)return;
                     if(File.Exists(d.FileName) || new DriveInfo(Path.GetPathRoot(d.FileName)).DriveType!=DriveType.Fixed)
                         throw new IOException("Выберите новое имя на локальном диске ПК.");
