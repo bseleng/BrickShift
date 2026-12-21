@@ -46,7 +46,7 @@ ja = %d 時間 %d 分
 it = %d h %d min
 vi = %d giờ %d phút
 ko = %d시간 %d분
-ru = %d h %d мин.
+ru = %d ч %d мин
 
 [corner.left_m]
 note = The top bar's time left beside the battery, under an hour, short: %d is the minutes ("45m")

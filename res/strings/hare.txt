@@ -644,7 +644,7 @@ ja = 名前が長すぎます
 it = nome troppo lungo
 vi = tên đó quá dài
 ko = 이름이 너무 김
-ru = Это имя слишком длинное.
+ru = слишком длинное имя
 
 [hare.cannot_rename]
 note = One of the card's own folders (ROMs, Music...)

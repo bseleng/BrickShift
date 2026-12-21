@@ -13,7 +13,7 @@ ja = USBメモリとして接続中
 it = Collegato come chiavetta USB
 vi = Đã kết nối như ổ USB
 ko = USB 저장 장치로 연결됨
-ru = Подключен как флешка
+ru = Режим USB-накопителя
 
 [usbdrive.eject]
 note = Under the card while the card is the computer's, quieter: what to do to get the handheld back. Up to two balanced lines.
@@ -27,7 +27,7 @@ ja = 終わるときはパソコンで取り出してください。
 it = Espellilo sul computer per finire.
 vi = Hãy tháo ổ trên máy tính để kết thúc.
 ko = 끝나면 컴퓨터에서 안전하게 꺼내세요.
-ru = Выбросьте его на компьютер, чтобы закончить.
+ru = Завершите работу через безопасное извлечение на ПК.
 
 [usbdrive.two_drives]
 note = Under the two tiles on a handheld with a second card slot, when the second card goes to the computer too, as a second drive. The first %s is the system card's drive as the computer names it (ZYPEROS), the second the second card's own name (its label, for example GAMES), or "the second card" (usbdrive.second_card) when it has none. Both stay names, in this order. Up to two balanced lines.
@@ -41,7 +41,7 @@ ja = パソコンに 2 つのドライブ：%s と %s。
 it = Il computer vede due unità: %s e %s.
 vi = Máy tính thấy hai ổ: %s và %s.
 ko = 컴퓨터에 드라이브 두 개가 표시돼요: %s, %s.
-ru = Компьютер видит два диска: %s и %s.
+ru = На ПК доступны два диска — %s и %s.
 
 [usbdrive.second_card]
 note = The second card's drive named in running text when its card has no label of its own: the second %s of usbdrive.two_drives ("The computer sees two drives: ZYPEROS and the second card."). Lower case, as in a sentence; the glossary's Second Card.
@@ -55,7 +55,7 @@ ja = 2枚目のカード
 it = la seconda scheda
 vi = thẻ thứ hai
 ko = 두 번째 카드
-ru = Вторая карточка
+ru = вторая карта
 
 [usbdrive.finishing]
 note = The heading while the card is being freed for the computer, and again while it comes back after. Sentence case.
@@ -69,7 +69,7 @@ ja = 少々お待ちください
 it = Un momento
 vi = Chờ một chút
 ko = 잠시만 기다리세요
-ru = Один момент
+ru = Подождите
 
 [usbdrive.finishing_body]
 note = Under "One moment": the card is getting ready, for the computer or for the handheld after it.
@@ -83,7 +83,7 @@ ja = カードを準備しています。
 it = La scheda si sta preparando.
 vi = Thẻ nhớ đang chuẩn bị.
 ko = 카드를 준비하고 있습니다.
-ru = Карта готовится.
+ru = Подготовка карты.
 
 [usbdrive.failed]
 note = The heading when the card could not be freed for the computer (something still used it): nothing was shared, and ZyperOS comes back. Sentence case.
@@ -111,7 +111,7 @@ ja = カードは本体に残ります。少しして、もう一度お試しく
 it = Resta sulla console. Riprova tra un momento.
 vi = Thẻ vẫn ở trên máy. Hãy thử lại sau giây lát.
 ko = 카드가 기기에 연결된 상태입니다. 잠시 후 다시 시도하세요.
-ru = Он остается на рукоятке, попробуй еще раз.
+ru = Карта используется консолью. Повторите попытку позже.
 
 [usbdrive.stop]
 note = POWER's button hint at the foot while the card is the computer's: the card is let go safely, then the handheld turns off. Two or three words.
@@ -125,7 +125,7 @@ ja = 止めて電源を切る
 it = Interrompi e spegni
 vi = Dừng và tắt máy
 ko = 중단 후 전원 끄기
-ru = Остановка и отключение питания
+ru = Остановить и выключить
 
 [usbdrive.decimal]
 note = The decimal mark in the card's numbers (23.4 MB/s): the language's own, one character.
@@ -153,7 +153,7 @@ ja = B
 it = B
 vi = B
 ko = B
-ru = В.
+ru = Б
 
 [usbdrive.unit_kb]
 note = Kilobytes (1000 bytes), after a number.
@@ -209,7 +209,7 @@ ja = /s
 it = /s
 vi = /s
 ko = /초
-ru = /s
+ru = /с
 
 [usbdrive.to_card]
 note = The left tile's label, beside an arrow down into a tray: data coming in to the card (the computer writes to it). The everyday word for download in the language's own computer use; one word.
@@ -251,7 +251,7 @@ ja = 取り出す
 it = Espelli
 vi = Tháo ổ
 ko = 꺼내기
-ru = Выбрасывать
+ru = Извлечь
 
 [usbdrive.keep]
 note = B's hint on the question: do not eject, the card stays the computer's. One word.
@@ -265,7 +265,7 @@ ja = そのまま
 it = Mantieni
 vi = Giữ
 ko = 유지
-ru = Держите
+ru = Оставить
 
 [usbdrive.confirm_head]
 note = The question's heading, when B is pressed while the computer wrote to the card in the last five seconds. Sentence case, ends with a question mark.
@@ -279,7 +279,7 @@ ja = それでも取り出しますか？
 it = Espellere comunque?
 vi = Vẫn tháo ổ?
 ko = 그래도 꺼낼까요?
-ru = В любом случае, выбросили?
+ru = Всё равно извлечь?
 
 [usbdrive.confirm_body]
 note = Under the question's heading: why it asks. Up to three balanced lines.
@@ -293,7 +293,7 @@ ja = パソコンがまだカードにコピー中かもしれません。
 it = Il computer potrebbe ancora copiare sulla scheda.
 vi = Máy tính có thể vẫn đang chép vào thẻ.
 ko = 컴퓨터에서 카드로 복사 중일 수 있습니다.
-ru = Компьютер может копировать на карту.
+ru = Возможно, компьютер ещё копирует файлы на карту.
 
 [usbdrive.installer]
 note = Under the eject line on Flash Drive, quieter: ZyperOS Installer on the computer puts an update on the card over this mode (docs/updates.md, "Over Flash Drive"). Up to two balanced lines.
@@ -307,4 +307,4 @@ ja = 更新するには、パソコンで ZyperOS Installer を開いてくだ�
 it = Per aggiornare, apri l'installer di ZyperOS sul computer.
 vi = Để cập nhật, hãy mở ZyperOS Installer trên máy tính.
 ko = 업데이트하려면 컴퓨터에서 ZyperOS Installer를 여세요.
-ru = Обновить, открыть ZyperOS Установщик на компьютере.
+ru = Для обновления откройте BrickShift на ПК.

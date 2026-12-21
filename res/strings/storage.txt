@@ -828,7 +828,7 @@ ja = 取り出す
 it = Espelli
 vi = Tháo thẻ
 ko = 꺼내기
-ru = Выбрасывать
+ru = Извлечь
 
 [storage.card2_eject_caption]
 note = The line under the list for Eject; %s is the slot's name as printed on the handheld ("TF2"). A sentence, at most two lines.
