@@ -17,6 +17,10 @@ done
 # The official release strips its cores. Match their exact release checksums
 # and all original patch inputs against the source tag before recording stamps.
 sha256sum -c brickshift/vendor.sha256
+# The 1.1.2 image stores both Mednafen libraries as 0700. The Docker
+# builder reads this tree as uid 1000, which can differ from the runner.
+# Only grant read access to these verified shared objects in the staging tree.
+chmod a+r vendor/cores/mednafen_ngp_libretro.so vendor/cores/mednafen_pce_fast_libretro.so
 for name in dsperate fake08 flycast2021 freej2me_plus gambatte mupen64plus_next parallel_n64 pcsx_rearmed ppsspp prboom scummvm tic80 yabasanshiro; do
     sh mk/core-stamp.sh write "$name"
 done
