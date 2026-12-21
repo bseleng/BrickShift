@@ -100,6 +100,8 @@ fi
 # down reads it to create the ROM folders. Both run on the host, before any
 # database exists.
 cp "$ROOT/config/systems.cfg" "$P/"
+cp "$VENDOR_DIR/LICENSE-flycastrophe.txt" "$P/"
+printf 'brickshift-source-%s\n' "$VERSION" > "$P/BRICKSHIFT"
 # Which core options Core Settings shows (empty / absent = all); src/coreopt_defs.c
 cp "$ROOT/config/coreopts-show.cfg" "$P/coreopts-show.cfg"
 cp "$ROOT/res/system-icons/"*.png "$P/system-icons/" # pixel home atlases and stills

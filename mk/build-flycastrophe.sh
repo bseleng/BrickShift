@@ -27,7 +27,7 @@ GV=$(git -C "$SRC" rev-parse --short=7 HEAD)
 sed -i "s/v0.0.0-0-g000000000/v0.4.0-g$GV/; s/\"000000000\"/\"$GV\"/" "$SRC/CMakeLists.txt"
 mkdir -p "$SRC/out"
 
-docker run --rm -e GLIBC_MAX=$GLIBC_MAX -v "$SRC:/w:z" -w /w $IMAGE sh -c '
+docker run --rm --user "$(id -u):$(id -g)" -e GLIBC_MAX=$GLIBC_MAX -v "$SRC:/w:z" -w /w $IMAGE sh -c '
 set -e
 P=aarch64-linux-gnu
 F="-O2 -mcpu=cortex-a53 -I/opt/gles/include"
@@ -56,6 +56,7 @@ if [ "$GOT" != "$SHA" ]; then
 fi
 mkdir -p "$ROOT/vendor/cores"
 cp "$SO" "$ROOT/vendor/cores/"
+cp "$SRC/LICENSE" "$ROOT/vendor/LICENSE-flycastrophe.txt"
 echo "  built  flycastrophe 0.4.0 ($GV) for Brick, A53"
 echo "  sha256 $GOT"
 

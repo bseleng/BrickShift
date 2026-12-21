@@ -198,6 +198,14 @@ version_of() {
 # version has one older than any that says: every card written before
 # 2026-10-06, when the file began.
 newer_seed() {
+	local installed= target=
+	if [ -f "$SEED/ZyperOS/BRICKSHIFT" ]; then
+		read -r target < "$SEED/ZyperOS/BRICKSHIFT" || return 1
+		if [ -f "$CARD/ZyperOS/BRICKSHIFT" ]; then
+			read -r installed < "$CARD/ZyperOS/BRICKSHIFT" || return 0
+		fi
+		[ "$installed" = "$target" ] || return 0
+	fi
 	[ -n "$SEED_V" ] || return 1
 	version_of "$CARD/ZyperOS/VERSION" || return 0
 	[ "$SEED_V" -gt "$v" ]

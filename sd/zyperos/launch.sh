@@ -101,23 +101,8 @@ for d in "$BIOS_PATH" "$ROMS_PATH" "$SAVES_PATH" "$USERDATA_PATH" "$LOGS_PATH" \
 	[ -d "$d" ] || mkdir -p "$d"
 done
 
-# A card from before ZyperOS had its own name keeps the settings database and
-# the shared states and library under their old names: moved once, before
-# anything opens them, and the old logs dropped
-if [ -e "$USERDATA_PATH/tortos.db" ] && [ ! -e "$USERDATA_PATH/zyperos.db" ]; then
-	for x in "" -wal -shm; do
-		[ -e "$USERDATA_PATH/tortos.db$x" ] &&
-			mv "$USERDATA_PATH/tortos.db$x" "$USERDATA_PATH/zyperos.db$x"
-	done
-fi
-[ -d "$SHARED_USERDATA_PATH/.tortos" ] && [ ! -e "$SHARED_USERDATA_PATH/.zyperos" ] &&
-	mv "$SHARED_USERDATA_PATH/.tortos" "$SHARED_USERDATA_PATH/.zyperos"
-[ -e "$LOGS_PATH/tortos.log" ] && rm -f "$LOGS_PATH"/tortos.log*
-
-# The Dreamcast's two cores keep their VMUs apart: flycast2021, the default,
-# in Bios/dc as ROGUE OS did, and the standalone Flycast in Saves/flycast. A
-# card set up for Flycast first (a ROGUE VMU copied there) gets that VMU for
-# flycast2021 too, once; the two go their own ways after that
+# Preserve TortOS databases and states for explicit import.
+# Retain the existing VMU migration for the optional Flycast2021 core.
 [ -f "$SAVES_PATH/flycast/vmu_save_A1.bin" ] && [ -d "$BIOS_PATH/dc" ] &&
 	[ ! -e "$BIOS_PATH/dc/vmu_save_A1.bin" ] &&
 	cp -p "$SAVES_PATH/flycast/vmu_save_A1.bin" "$BIOS_PATH/dc/vmu_save_A1.bin"
