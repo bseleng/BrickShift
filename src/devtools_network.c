@@ -22,7 +22,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define NW_URL       "https://zyperos.com/"
+#define NW_URL       "https://github.com/bseleng/BrickShift"
 #define NW_TIMEOUT_S 8
 #define NW_WIFI_MS   2000
 #define NW_ROWS      12

@@ -141,15 +141,15 @@ ru = не удалось запустить
 
 [launch.zip_method]
 note = A message under a game's name when its zip is compressed in a way ZyperOS cannot unpack (bzip2, Zstandard): nothing started. Says how to make one that works: zip it again with Deflate, the usual method of every zip tool
-en = This zip uses a compression ZyperOS can't read. Zip the game again with Deflate, the usual method.
-zh-Hans = 这个 zip 使用了 ZyperOS 无法读取的压缩方式。请用 Deflate（常用方式）重新压缩游戏。
-es = Este zip usa una compresión que ZyperOS no puede leer. Vuelve a comprimir el juego con Deflate, el método habitual.
-pt-BR = Este zip usa uma compressão que o ZyperOS não consegue ler. Compacte o jogo de novo com Deflate, o método comum.
-fr = Ce zip utilise une compression que ZyperOS ne sait pas lire. Recompressez le jeu avec Deflate, la méthode habituelle.
-de = Dieses Zip nutzt eine Kompression, die ZyperOS nicht lesen kann. Packe das Spiel mit Deflate neu, der üblichen Methode.
-ja = この zip は ZyperOS が読めない圧縮方式です。一般的な Deflate でゲームを圧縮し直してください。
-it = Questo zip usa una compressione che ZyperOS non sa leggere. Comprimi di nuovo il gioco con Deflate, il metodo usuale.
-vi = Tệp zip này dùng kiểu nén mà ZyperOS không đọc được. Hãy nén lại trò chơi bằng Deflate, kiểu nén thông dụng.
+en = This zip uses a compression BrickShift can't read. Zip the game again with Deflate, the usual method.
+zh-Hans = 这个 zip 使用了 BrickShift 无法读取的压缩方式。请用 Deflate（常用方式）重新压缩游戏。
+es = Este zip usa una compresión que BrickShift no puede leer. Vuelve a comprimir el juego con Deflate, el método habitual.
+pt-BR = Este zip usa uma compressão que o BrickShift não consegue ler. Compacte o jogo de novo com Deflate, o método comum.
+fr = Ce zip utilise une compression que BrickShift ne sait pas lire. Recompressez le jeu avec Deflate, la méthode habituelle.
+de = Dieses Zip nutzt eine Kompression, die BrickShift nicht lesen kann. Packe das Spiel mit Deflate neu, der üblichen Methode.
+ja = この zip は BrickShift が読めない圧縮方式です。一般的な Deflate でゲームを圧縮し直してください。
+it = Questo zip usa una compressione che BrickShift non sa leggere. Comprimi di nuovo il gioco con Deflate, il metodo usuale.
+vi = Tệp zip này dùng kiểu nén mà BrickShift không đọc được. Hãy nén lại trò chơi bằng Deflate, kiểu nén thông dụng.
 ko = 지원하지 않는 압축 방식입니다. 일반적인 Deflate 방식으로 다시 압축하세요.
 ru = Метод сжатия ZIP не поддерживается. Упакуйте игру заново методом Deflate.
 
@@ -169,43 +169,43 @@ ru = %s требует сборки Linux ARM64
 
 [launch.core_library]
 note = A message under the game's name when its core would not load because a library it needs (a file with .so in its name) is not on the system: the core's file name and the library's file name (libfoo.so.2), both never translated. Drawn on up to five lines
-en = %s could not be loaded: it needs %s, which ZyperOS does not have
-zh-Hans = 无法加载 %s：它需要 %s，但 ZyperOS 中没有
-es = No se pudo cargar %s: necesita %s, que ZyperOS no tiene
-pt-BR = Não foi possível carregar %s: precisa de %s, que o ZyperOS não tem
-fr = %s n'a pas pu être chargé\u00a0: il a besoin de %s, que ZyperOS n'a pas
-de = %s konnte nicht geladen werden: Es braucht %s, das ZyperOS nicht hat
-ja = %s を読み込めませんでした（%s が必要ですが、ZyperOS にはありません）
-it = Impossibile caricare %s: richiede %s, che ZyperOS non ha
-vi = Không tải được %s: cần %s, mà ZyperOS không có
+en = %s could not be loaded: it needs %s, which BrickShift does not have
+zh-Hans = 无法加载 %s：它需要 %s，但 BrickShift 中没有
+es = No se pudo cargar %s: necesita %s, que BrickShift no tiene
+pt-BR = Não foi possível carregar %s: precisa de %s, que o BrickShift não tem
+fr = %s n'a pas pu être chargé\u00a0: il a besoin de %s, que BrickShift n'a pas
+de = %s konnte nicht geladen werden: Es braucht %s, das BrickShift nicht hat
+ja = %s を読み込めませんでした（%s が必要ですが、BrickShift にはありません）
+it = Impossibile caricare %s: richiede %s, che BrickShift non ha
+vi = Không tải được %s: cần %s, mà BrickShift không có
 ko = %s 로드 실패: ZyperOS에 없는 %s 라이브러리가 필요합니다
 ru = Не удалось загрузить %s. Отсутствует %s
 
 [launch.core_version]
 note = A message under the game's name when its core would not load because a library it needs is on the system and too old: the core's file name, the library's file name (libstdc++.so.6) and the version of it the core asks for (GLIBCXX_3.4.30), all never translated. Drawn on up to five lines
-en = %s could not be loaded: it needs %s (%s), which ZyperOS does not have
-zh-Hans = 无法加载 %s：它需要 %s（%s），但 ZyperOS 中没有
-es = No se pudo cargar %s: necesita %s (%s), que ZyperOS no tiene
-pt-BR = Não foi possível carregar %s: precisa de %s (%s), que o ZyperOS não tem
-fr = %s n'a pas pu être chargé\u00a0: il a besoin de %s (%s), que ZyperOS n'a pas
-de = %s konnte nicht geladen werden: Es braucht %s (%s), das ZyperOS nicht hat
-ja = %s を読み込めませんでした（%s（%s）が必要ですが、ZyperOS にはありません）
-it = Impossibile caricare %s: richiede %s (%s), che ZyperOS non ha
-vi = Không tải được %s: cần %s (%s), mà ZyperOS không có
+en = %s could not be loaded: it needs %s (%s), which BrickShift does not have
+zh-Hans = 无法加载 %s：它需要 %s（%s），但 BrickShift 中没有
+es = No se pudo cargar %s: necesita %s (%s), que BrickShift no tiene
+pt-BR = Não foi possível carregar %s: precisa de %s (%s), que o BrickShift não tem
+fr = %s n'a pas pu être chargé\u00a0: il a besoin de %s (%s), que BrickShift n'a pas
+de = %s konnte nicht geladen werden: Es braucht %s (%s), das BrickShift nicht hat
+ja = %s を読み込めませんでした（%s（%s）が必要ですが、BrickShift にはありません）
+it = Impossibile caricare %s: richiede %s (%s), che BrickShift non ha
+vi = Không tải được %s: cần %s (%s), mà BrickShift không có
 ko = %s 로드 실패: ZyperOS에 없는 %s (%s)가 필요합니다
 ru = Не удалось загрузить %s. Отсутствует %s (%s)
 
 [launch.core_symbol]
 note = A message under the game's name when its core would not load because it calls a function that nothing on the system has: the core's file name and the function's name (_ZN5bsnes3fooEv), both never translated. Drawn on up to five lines
-en = %s could not be loaded: it calls %s, which ZyperOS does not have
-zh-Hans = 无法加载 %s：它调用了 %s，但 ZyperOS 中没有
-es = No se pudo cargar %s: usa %s, que ZyperOS no tiene
-pt-BR = Não foi possível carregar %s: usa %s, que o ZyperOS não tem
-fr = %s n'a pas pu être chargé\u00a0: il appelle %s, que ZyperOS n'a pas
-de = %s konnte nicht geladen werden: Es ruft %s auf, das ZyperOS nicht hat
-ja = %s を読み込めませんでした（%s を呼び出しますが、ZyperOS にはありません）
-it = Impossibile caricare %s: chiama %s, che ZyperOS non ha
-vi = Không tải được %s: gọi %s, mà ZyperOS không có
+en = %s could not be loaded: it calls %s, which BrickShift does not have
+zh-Hans = 无法加载 %s：它调用了 %s，但 BrickShift 中没有
+es = No se pudo cargar %s: usa %s, que BrickShift no tiene
+pt-BR = Não foi possível carregar %s: usa %s, que o BrickShift não tem
+fr = %s n'a pas pu être chargé\u00a0: il appelle %s, que BrickShift n'a pas
+de = %s konnte nicht geladen werden: Es ruft %s auf, das BrickShift nicht hat
+ja = %s を読み込めませんでした（%s を呼び出しますが、BrickShift にはありません）
+it = Impossibile caricare %s: chiama %s, che BrickShift non ha
+vi = Không tải được %s: gọi %s, mà BrickShift không có
 ko = %s 로드 실패: ZyperOS에 없는 %s 함수를 사용합니다
 ru = Не удалось загрузить %s. Нет функции %s
 

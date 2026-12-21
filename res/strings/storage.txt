@@ -101,17 +101,17 @@ ru = СМИ
 
 [storage.cat_zyperos]
 note = The bar's legend and a row: the system itself. A product name, never translated. tight
-en = ZyperOS
-zh-Hans = ZyperOS
-es = ZyperOS
-pt-BR = ZyperOS
-fr = ZyperOS
-de = ZyperOS
-ja = ZyperOS
-it = ZyperOS
-vi = ZyperOS
-ko = ZyperOS
-ru = ZyperOS
+en = BrickShift
+zh-Hans = BrickShift
+es = BrickShift
+pt-BR = BrickShift
+fr = BrickShift
+de = BrickShift
+ja = BrickShift
+it = BrickShift
+vi = BrickShift
+ko = BrickShift
+ru = BrickShift
 
 [storage.cat_other]
 note = The bar's legend and the last row: everything the other parts do not name. tight
@@ -1290,17 +1290,17 @@ ru = Эту карточку нельзя прочитать
 
 [storage.card2_unreadable_sub]
 note = Under storage.card2_unreadable: which formats a second card can have. exFAT, FAT32 and ext4 are names, never translated. A sentence.
-en = ZyperOS reads cards formatted as exFAT, FAT32 or ext4.
-zh-Hans = ZyperOS 可以读取 exFAT、FAT32 或 ext4 格式的卡。
-es = ZyperOS lee tarjetas con formato exFAT, FAT32 o ext4.
-pt-BR = O ZyperOS lê cartões formatados em exFAT, FAT32 ou ext4.
-fr = ZyperOS lit les cartes formatées en exFAT, FAT32 ou ext4.
-de = ZyperOS liest Karten im Format exFAT, FAT32 oder ext4.
-ja = ZyperOS が読み取れるのは exFAT、FAT32、ext4 形式のカードです。
-it = ZyperOS legge schede formattate in exFAT, FAT32 o ext4.
-vi = ZyperOS đọc được thẻ định dạng exFAT, FAT32 hoặc ext4.
+en = BrickShift reads cards formatted as exFAT, FAT32 or ext4.
+zh-Hans = BrickShift 可以读取 exFAT、FAT32 或 ext4 格式的卡。
+es = BrickShift lee tarjetas con formato exFAT, FAT32 o ext4.
+pt-BR = O BrickShift lê cartões formatados em exFAT, FAT32 ou ext4.
+fr = BrickShift lit les cartes formatées en exFAT, FAT32 ou ext4.
+de = BrickShift liest Karten im Format exFAT, FAT32 oder ext4.
+ja = BrickShift が読み取れるのは exFAT、FAT32、ext4 形式のカードです。
+it = BrickShift legge schede formattate in exFAT, FAT32 o ext4.
+vi = BrickShift đọc được thẻ định dạng exFAT, FAT32 hoặc ext4.
 ko = ZyperOS는 exFAT, FAT32, ext4로 포맷된 카드를 읽을 수 있어요.
-ru = ZyperOS Считывает карты, отформатированные как exFAT, FAT32 или ext4.
+ru = BrickShift Считывает карты, отформатированные как exFAT, FAT32 или ext4.
 
 [storage.card2_failed_sub]
 note = Under storage.card2_unreadable when the card's format is one ZyperOS reads but the system could not open it (its records are damaged): %s is the format's name, exFAT, FAT32 or ext4, never translated. Repair is storage.card2_repair, the key under it. Two short sentences.

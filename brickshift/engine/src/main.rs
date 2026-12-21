@@ -17,14 +17,13 @@
 #[path="../../../installer/src-tauri/src/release.rs"] mod release;
 mod legacy;
 use std::{io::{self,BufReader,Read,Write,Seek,SeekFrom,Cursor},fs::{self,File,OpenOptions},path::Path};
-use backhand::{FilesystemReader,FilesystemWriter,NodeHeader,InnerNode};
+use backhand::{FilesystemReader,FilesystemWriter,InnerNode};
 use sha2::{Sha256,Digest};
 type Result<T> = std::result::Result<T,Box<dyn std::error::Error>>;
 const SEED:&str="/usr/share/zyperos/card/ZyperOS";
 const CFG:&str="/usr/share/zyperos/card/ZyperOS/systems.cfg";
 const INIT:&str="/etc/init.d/zyperos";
 const SO:&str="/usr/share/zyperos/card/ZyperOS/cores/flycastrophe_libretro.so";
-const BASE:&str="1cf860079b4ec29b8876334c6747365839bdd8781c10a4f795683d8e6ae3b74c";
 fn hash(mut input:impl Read)->Result<String>{
     let mut sha=Sha256::new();
     let mut buf=vec![0;1024*1024];loop {let n=input.read(&mut buf)?; if n==0{break} sha.update(&buf[..n]);}
@@ -40,7 +39,7 @@ fn read(fs:&FilesystemReader,name:&str)->Result<Vec<u8>>{
     Err(format!("Not a file: {name}").into())
 }
 fn expect(ok:bool,why:&str)->Result<()> { if ok{Ok(())}else{Err(why.into())} }
-fn rebuild(input:&Path, mode:&str, core:&Path, output:&Path)->Result<()>{
+fn rebuild(input:&Path, mode:&str, output:&Path)->Result<()>{
     expect(matches!(mode,"speed"|"both"|"stock"),"Unknown mode")?;
     let (at,len)=closed::span(&mut File::open(input)?,1,"root")?;
     let mut file=File::open(input)?;
@@ -51,43 +50,29 @@ fn rebuild(input:&Path, mode:&str, core:&Path, output:&Path)->Result<()>{
     println!("Read {} entries",old.files().count());
     let mut new=FilesystemWriter::from_fs_reader(&old)?;
     let source=String::from_utf8(read(&old,CFG)?)?;
-    let from="flycast2021,run:Emulators/Flycast/Flycast.sh|DC|";
-    expect(source.matches(from).count()==1,"Unexpected stock core list")?;
-    let line=match mode{"both"=>"flycastrophe,flycast2021|DC|","speed"=>"flycastrophe|DC|",_=>"flycast2021|DC|"};
-    let cfg=source.replace(from,line).replace("takes|DC|run:Emulators/Flycast/Flycast.sh|chd,cdi,gdi,cue\n","");
+    let from="flycastrophe,flycast2021|DC|";
+    expect(source.matches(from).count()==1,"Неизвестный список ядер Dreamcast")?;
+    let marker=format!("{SEED}/BRICKSHIFT");
+    expect(read(&old,&marker)?.starts_with(b"brickshift-source-"),"Нужна сборка BrickShift из исходников")?;
+    let init=read(&old,INIT)?;
+    expect(String::from_utf8_lossy(&init).contains("$SEED/ZyperOS/BRICKSHIFT"),"Неизвестный сценарий обновления")?;
+    let fingerprint=hash(&read(&old,SO)?[..])?;
+    expect(fingerprint=="544927b3eb9ce65f8a2b1aeb61c817754f1cc5cbd3004374c1ce620079ec7388","Контрольная сумма Flycastrophe не совпала")?;
+    let line=match mode{"both"=>from,"speed"=>"flycastrophe|DC|",_=>"flycast2021|DC|"};
+    let cfg=source.replace(from,line);
     new.replace_file(CFG,Cursor::new(cfg.clone()))?;
-    let header=NodeHeader::new(0o644,0,0,old.mod_time);
-    let mut fingerprint=String::from("stock");
-    if mode!="stock" {
-        let bytes=fs::read(core)?;
-        fingerprint=hash(&bytes[..])?;
-        expect(bytes.starts_with(b"\x7fELF\x02\x01") && bytes.get(16..20)==Some(&[3,0,183,0]),"Not an ARM64 core")?;
-        new.push_file(Cursor::new(bytes),SO,header)?;
-        new.push_file(Cursor::new(fs::read(core.with_file_name("LICENSE-flycastrophe.txt"))?),format!("{SEED}/LICENSE-flycastrophe.txt"),header)?;
-    }
-    let id=format!("brickshift-{}-{mode}-{}-{}","0.3.0",&fingerprint[..12.min(fingerprint.len())],&hash(cfg.as_bytes())?[..12]);
-    new.push_file(Cursor::new(format!("{id}\n")),format!("{SEED}/BRICKSHIFT"),header)?;
-    let init=String::from_utf8(read(&old,INIT)?)?;
-    expect(init.contains("newer_seed() {"),"Unknown init version")?;
-    let init=init.replace("newer_seed() {",&format!("newer_seed() {{\n\tlocal bs_id=\n\tif [ -f \"$CARD/ZyperOS/BRICKSHIFT\" ]; then read -r bs_id < \"$CARD/ZyperOS/BRICKSHIFT\"; fi\n\t[ \"$bs_id\" = '{id}' ] || return 0"));
-    new.replace_file(INIT,Cursor::new(init.clone()))?;
-    // Keep TortOS states and settings intact; users can explicitly import compatible slots.
-    let launch=format!("{SEED}/launch.sh");
-    let mut script=String::from_utf8(read(&old,&launch)?)?;
-    let first=script.find("# A card from before ZyperOS").ok_or("Missing migration hook")?;
-    let end=script.find("# The Dreamcast's two cores").ok_or("Missing VMU hook")?;
-    script.replace_range(first..end,"# BrickShift keeps the TortOS library separate.\n");
-    new.replace_file(&launch,Cursor::new(script))?;
+    let id=format!("brickshift-source-{}-{mode}\n",hash(File::open(input)?)?);
+    new.replace_file(&marker,Cursor::new(id.clone()))?;
     let mut packed=Cursor::new(Vec::new());
     new.write(&mut packed)?;
     let data=packed.into_inner();
     println!("Packed {} / {} bytes",data.len(),len);
     expect(data.len() as u64<=len,"System partition too small")?;
     let check=FilesystemReader::from_reader(BufReader::new(Cursor::new(&data[..])))?;
-    expect(read(&check,CFG)?==cfg.as_bytes() && read(&check,INIT)?==init.as_bytes(),"Seed read-back failed")?;
-    if mode!="stock" {expect(hash(&read(&check,SO)?[..])?==fingerprint,"Core read-back failed")?;}
-    expect(check.files().count()==old.files().count()+if mode=="stock"{1}else{3},"Tree size mismatch")?;
-    for (a,b) in old.files().zip(check.files().filter(|n|!n.fullpath.ends_with("BRICKSHIFT") && !n.fullpath.ends_with("LICENSE-flycastrophe.txt") && !n.fullpath.ends_with("flycastrophe_libretro.so"))){
+    expect(read(&check,CFG)?==cfg.as_bytes() && read(&check,INIT)?==init && read(&check,&marker)?==id.as_bytes(),"Seed read-back failed")?;
+    expect(hash(&read(&check,SO)?[..])?==fingerprint,"Core read-back failed")?;
+    expect(check.files().count()==old.files().count(),"Tree size mismatch")?;
+    for (a,b) in old.files().zip(check.files()){
         expect(a.fullpath==b.fullpath && a.header==b.header,"Metadata changed")?;
         if let InnerNode::Symlink(link)=&a.inner {
             expect(matches!(&b.inner,InnerNode::Symlink(v) if link.link.as_os_str()==v.link.as_os_str()),"Symlink changed")?;
@@ -105,25 +90,20 @@ fn rebuild(input:&Path, mode:&str, core:&Path, output:&Path)->Result<()>{
 }
 // Driver files stay on the user's computer. Read the actual root's list again
 // before adding them to the boot FAT, as the original installer does.
-fn prepare(cache:&Path, mode:&str, output:&Path)->Result<()> {
-    let source=cache.join("base.img.xz");
-    let base=cache.join("base.img");
-    if !base.is_file() || hash(File::open(&base)?)?!="a293a422daa708786b21f477d6bd715673110ae3936c67334637aea843475f60" {
-        println!("Распаковка базового образа");
-        expect(hash(File::open(&source)?)?==BASE,"Base image checksum")?;
-        let tmp=cache.join(format!("base.img.{}.partial",std::process::id()));
-        let mut f=OpenOptions::new().create_new(true).write(true).open(&tmp)?;
-        io::copy(&mut image::open(&source)?,&mut f)?;
-        f.sync_all()?;drop(f);
-        expect(hash(File::open(&tmp)?)?=="a293a422daa708786b21f477d6bd715673110ae3936c67334637aea843475f60","Raw image checksum")?;
-        fs::rename(tmp,&base)?;
-    }
-    println!("Сборка Linux и встроенных ядер");
-    rebuild(&base,mode,&cache.join("flycastrophe_libretro.so"),output)?;
+fn prepare(drivers_dir:&Path,cache:&Path, mode:&str, output:&Path)->Result<()> {
+    let source=cache.join("source.img.xz");
+    let base=cache.join("source.img");
+    println!("Распаковка встроенной системы BrickShift");
+    let mut f=OpenOptions::new().create_new(true).write(true).open(&base)?;
+    io::copy(&mut image::open(&source)?,&mut f)?;
+    f.sync_all()?;drop(f);
+    expect(image::device_of(&base)?.map(|d|d.id())==Some("brick"),"Образ для другой модели")?;
+    println!("Проверка ядра и настройка Dreamcast");
+    rebuild(&base,mode,output)?;
     let open=||image::open(output);
     let list=closed::of_image(&open,&mut |_,_|{},&||false)?;
     expect(list.len()==14,"Unexpected driver list")?;
-    let paths:Vec<_>=list.iter().map(|f|cache.join("driver").join(&f.name)).collect();
+    let paths:Vec<_>=list.iter().map(|f|drivers_dir.join("driver").join(&f.name)).collect();
     let drivers=closed::load_checked(&list,&paths)?;
     let (at,boot)=closed::boot_of(&open)?;
     let data=closed::into_boot(boot,&[(closed::FOLDER,&drivers)])?;
@@ -198,11 +178,11 @@ fn run()->Result<()>{
     let a:Vec<String>=std::env::args().collect();
     match a.get(1).map(String::as_str) {
         Some("list")=>{let mut all=vec![];for c in cards::list(){let mut v=serde_json::to_value(&c)?;v["token"]=identity(&c).into();all.push(v);}println!("{}",serde_json::to_string(&all)?);},
-        Some("prepare") if a.len()==5=>prepare(Path::new(&a[2]),&a[3],Path::new(&a[4]))?,
+        Some("prepare") if a.len()==6=>prepare(Path::new(&a[5]),Path::new(&a[2]),&a[3],Path::new(&a[4]))?,
         Some("flash") if a.len()==6 || (a.len()==7 && a[6]=="gui")=>flash(&a)?,
         Some("legacy-test") if a.len()==5=>legacy::bench(Path::new(&a[2]),Path::new(&a[3]),Path::new(&a[4]))?,
         Some("bench") if a.len()==4=>bench(Path::new(&a[2]),Path::new(&a[3]))?,
-        Some("build") if a.len()==6=>rebuild(Path::new(&a[2]),&a[3],Path::new(&a[4]),Path::new(&a[5]))?,
+        Some("build") if a.len()==5=>rebuild(Path::new(&a[2]),&a[3],Path::new(&a[4]))?,
         _=>return Err("Invalid operation".into())
     }
     Ok(())

@@ -2200,31 +2200,31 @@ ru = Скачать logs
 
 [web.update.head]
 note = USB File Transfer only: the update, with this computer's internet
-en = Update ZyperOS
-zh-Hans = 更新 ZyperOS
-es = Actualizar ZyperOS
-pt-BR = Atualizar o ZyperOS
-fr = Mettre à jour ZyperOS
-de = ZyperOS aktualisieren
-ja = ZyperOS をアップデート
-it = Aggiorna ZyperOS
-vi = Cập nhật ZyperOS
-ko = ZyperOS 업데이트
-ru = Обновление ZyperOS
+en = Update BrickShift
+zh-Hans = 更新 BrickShift
+es = Actualizar BrickShift
+pt-BR = Atualizar o BrickShift
+fr = Mettre à jour BrickShift
+de = BrickShift aktualisieren
+ja = BrickShift をアップデート
+it = Aggiorna BrickShift
+vi = Cập nhật BrickShift
+ko = BrickShift 업데이트
+ru = Обновление BrickShift
 
 [web.update.have]
 note = %s is a version ("1.0.0")
-en = You have ZyperOS %s.
-zh-Hans = 你的版本是 ZyperOS %s。
-es = Tienes ZyperOS %s.
-pt-BR = Você tem o ZyperOS %s.
-fr = Vous avez ZyperOS %s.
-de = Du hast ZyperOS %s.
-ja = お使いのバージョンは ZyperOS %s です。
-it = Hai ZyperOS %s.
-vi = Bạn đang có ZyperOS %s.
-ko = 현재 버전: ZyperOS %s.
-ru = У тебя есть ZyperOS %s.
+en = You have BrickShift %s.
+zh-Hans = 你的版本是 BrickShift %s。
+es = Tienes BrickShift %s.
+pt-BR = Você tem o BrickShift %s.
+fr = Vous avez BrickShift %s.
+de = Du hast BrickShift %s.
+ja = お使いのバージョンは BrickShift %s です。
+it = Hai BrickShift %s.
+vi = Bạn đang có BrickShift %s.
+ko = 현재 버전: BrickShift %s.
+ru = У тебя есть BrickShift %s.
 
 [web.update.off]
 note = %s is the handheld's reason, a sentence or two
@@ -2241,17 +2241,17 @@ ko = 이 기기에서는 PC를 통한 업데이트가 꺼져 있습니다. %s
 ru = Обновления через компьютер выключены на этом портативном устройстве. %s
 
 [web.update.installing]
-en = Installing ZyperOS %s on the handheld.
-zh-Hans = 正在掌机上安装 ZyperOS %s。
-es = Instalando ZyperOS %s en la consola.
-pt-BR = Instalando o ZyperOS %s no console.
-fr = Installation de ZyperOS %s sur la console.
-de = ZyperOS %s wird auf der Konsole installiert.
-ja = 本体に ZyperOS %s をインストール中です。
-it = Installazione di ZyperOS %s sulla console.
-vi = Đang cài ZyperOS %s lên máy.
-ko = 기기에 ZyperOS %s 설치 중.
-ru = Установка ZyperOS %s на ручной клади.
+en = Installing BrickShift %s on the handheld.
+zh-Hans = 正在掌机上安装 BrickShift %s。
+es = Instalando BrickShift %s en la consola.
+pt-BR = Instalando o BrickShift %s no console.
+fr = Installation de BrickShift %s sur la console.
+de = BrickShift %s wird auf der Konsole installiert.
+ja = 本体に BrickShift %s をインストール中です。
+it = Installazione di BrickShift %s sulla console.
+vi = Đang cài BrickShift %s lên máy.
+ko = 기기에 BrickShift %s 설치 중.
+ru = Установка BrickShift %s на ручной клади.
 
 [web.update.work_starting]
 note = The update program's steps, beside its bar
@@ -2375,17 +2375,17 @@ ru = Держите кабель внутри. Вы можете оставит�
 
 [web.update.ready]
 note = An update is staged; %s is its version
-en = ZyperOS %s is ready.
-zh-Hans = ZyperOS %s 已准备就绪。
-es = ZyperOS %s está listo.
-pt-BR = O ZyperOS %s está pronto.
-fr = ZyperOS %s est prêt.
-de = ZyperOS %s ist bereit.
-ja = ZyperOS %s の準備ができました。
-it = ZyperOS %s è pronto.
-vi = ZyperOS %s đã sẵn sàng.
-ko = ZyperOS %s 준비 완료.
-ru = ZyperOS %s Готово.
+en = BrickShift %s is ready.
+zh-Hans = BrickShift %s 已准备就绪。
+es = BrickShift %s está listo.
+pt-BR = O BrickShift %s está pronto.
+fr = BrickShift %s est prêt.
+de = BrickShift %s ist bereit.
+ja = BrickShift %s の準備ができました。
+it = BrickShift %s è pronto.
+vi = BrickShift %s đã sẵn sàng.
+ko = BrickShift %s 준비 완료.
+ru = BrickShift %s Готово.
 
 [web.update.restart_text]
 en = Restart the handheld to install it. It takes about 10 seconds.
@@ -2415,17 +2415,17 @@ ko = 기기 재시작
 ru = Перезагрузить карманный
 
 [web.update.sending]
-en = Sending ZyperOS %s to the handheld.
-zh-Hans = 正在把 ZyperOS %s 发送到掌机。
-es = Enviando ZyperOS %s a la consola.
-pt-BR = Enviando o ZyperOS %s para o console.
-fr = Envoi de ZyperOS %s vers la console.
-de = ZyperOS %s wird an die Konsole gesendet.
-ja = ZyperOS %s を本体に送信中です。
-it = Invio di ZyperOS %s alla console.
-vi = Đang gửi ZyperOS %s sang máy.
-ko = ZyperOS %s 기기로 전송 중.
-ru = Отправка ZyperOS %s к ручной клади.
+en = Sending BrickShift %s to the handheld.
+zh-Hans = 正在把 BrickShift %s 发送到掌机。
+es = Enviando BrickShift %s a la consola.
+pt-BR = Enviando o BrickShift %s para o console.
+fr = Envoi de BrickShift %s vers la console.
+de = BrickShift %s wird an die Konsole gesendet.
+ja = BrickShift %s を本体に送信中です。
+it = Invio di BrickShift %s alla console.
+vi = Đang gửi BrickShift %s sang máy.
+ko = BrickShift %s 기기로 전송 중.
+ru = Отправка BrickShift %s к ручной клади.
 
 [web.update.next]
 en = Next, the handheld checks the signature and every file, then installs. Keep the cable in.
@@ -2469,30 +2469,30 @@ ko = 더 새로운 시스템 이미지가 필요합니다. 시스템 파일도 �
 ru = Это обновление требует более нового образа системы, чем портативный. Отправьте системные файлы тоже.
 
 [web.update.needs_system_installer]
-en = This update needs a newer system image than the handheld has. Use the ZyperOS Installer.
-zh-Hans = 此更新需要比掌机上更新的系统镜像。请使用 ZyperOS Installer。
-es = Esta actualización necesita una imagen del sistema más nueva que la de la consola. Usa el ZyperOS Installer.
-pt-BR = Esta atualização precisa de uma imagem do sistema mais nova que a do console. Use o ZyperOS Installer.
-fr = Cette mise à jour nécessite une image système plus récente que celle de la console. Utilisez ZyperOS Installer.
-de = Dieses Update braucht ein neueres Systemimage als das der Konsole. Nutze den ZyperOS Installer.
-ja = このアップデートには、本体より新しいシステムイメージが必要です。ZyperOS Installer をお使いください。
-it = Questo aggiornamento richiede un'immagine di sistema più recente di quella della console. Usa ZyperOS Installer.
-vi = Bản cập nhật này cần hệ thống mới hơn hệ thống trên máy. Hãy dùng ZyperOS Installer.
-ko = 더 새로운 시스템 이미지가 필요합니다. ZyperOS Installer를 사용하세요.
-ru = Это обновление нуждается в более новом системном изображении, чем портативный. ZyperOS Установщик.
+en = This update needs a newer system image than the handheld has. Use the BrickShift Installer.
+zh-Hans = 此更新需要比掌机上更新的系统镜像。请使用 BrickShift Installer。
+es = Esta actualización necesita una imagen del sistema más nueva que la de la consola. Usa el BrickShift Installer.
+pt-BR = Esta atualização precisa de uma imagem do sistema mais nova que a do console. Use o BrickShift Installer.
+fr = Cette mise à jour nécessite une image système plus récente que celle de la console. Utilisez BrickShift Installer.
+de = Dieses Update braucht ein neueres Systemimage als das der Konsole. Nutze den BrickShift Installer.
+ja = このアップデートには、本体より新しいシステムイメージが必要です。BrickShift Installer をお使いください。
+it = Questo aggiornamento richiede un'immagine di sistema più recente di quella della console. Usa BrickShift Installer.
+vi = Bản cập nhật này cần hệ thống mới hơn hệ thống trên máy. Hãy dùng BrickShift Installer.
+ko = 더 새로운 시스템 이미지가 필요합니다. BrickShift Installer를 사용하세요.
+ru = Это обновление нуждается в более новом системном изображении, чем портативный. BrickShift Установщик.
 
 [web.update.too_big]
-en = The new system does not fit this card's system slots. Use the ZyperOS Installer.
-zh-Hans = 新系统放不进这张存储卡的系统分区。请使用 ZyperOS Installer。
-es = El nuevo sistema no cabe en las ranuras de sistema de esta tarjeta. Usa el ZyperOS Installer.
-pt-BR = O novo sistema não cabe nos slots de sistema deste cartão. Use o ZyperOS Installer.
-fr = Le nouveau système ne tient pas dans les emplacements système de cette carte. Utilisez ZyperOS Installer.
-de = Das neue System passt nicht in die Systemslots dieser Karte. Nutze den ZyperOS Installer.
-ja = 新しいシステムがこのカードのシステム領域に収まりません。ZyperOS Installer をお使いください。
-it = Il nuovo sistema non entra negli slot di sistema di questa scheda. Usa ZyperOS Installer.
-vi = Hệ thống mới không vừa phân vùng hệ thống của thẻ này. Hãy dùng ZyperOS Installer.
-ko = 새 시스템이 카드의 시스템 영역보다 큽니다. ZyperOS Installer를 사용하세요.
-ru = Новая система не подходит для слотов этой карты. ZyperOS Установщик.
+en = The new system does not fit this card's system slots. Use the BrickShift Installer.
+zh-Hans = 新系统放不进这张存储卡的系统分区。请使用 BrickShift Installer。
+es = El nuevo sistema no cabe en las ranuras de sistema de esta tarjeta. Usa el BrickShift Installer.
+pt-BR = O novo sistema não cabe nos slots de sistema deste cartão. Use o BrickShift Installer.
+fr = Le nouveau système ne tient pas dans les emplacements système de cette carte. Utilisez BrickShift Installer.
+de = Das neue System passt nicht in die Systemslots dieser Karte. Nutze den BrickShift Installer.
+ja = 新しいシステムがこのカードのシステム領域に収まりません。BrickShift Installer をお使いください。
+it = Il nuovo sistema non entra negli slot di sistema di questa scheda. Usa BrickShift Installer.
+vi = Hệ thống mới không vừa phân vùng hệ thống của thẻ này. Hãy dùng BrickShift Installer.
+ko = 새 시스템이 카드의 시스템 영역보다 큽니다. BrickShift Installer를 사용하세요.
+ru = Новая система не подходит для слотов этой карты. BrickShift Установщик.
 
 [web.update.battery]
 en = Charge the handheld to 25%% first.
@@ -2560,17 +2560,17 @@ ko = 최신 배포 버전 확인 중...
 ru = В поисках новейшего релиза...
 
 [web.update.no_release]
-en = ZyperOS has no release on GitHub yet.
-zh-Hans = ZyperOS 在 GitHub 上还没有发布版本。
-es = ZyperOS aún no tiene una versión en GitHub.
-pt-BR = O ZyperOS ainda não tem uma versão no GitHub.
-fr = ZyperOS n'a pas encore de version sur GitHub.
-de = ZyperOS hat noch keine Version auf GitHub.
-ja = ZyperOS はまだ GitHub でリリースされていません。
-it = ZyperOS non ha ancora una versione su GitHub.
-vi = ZyperOS chưa có bản phát hành nào trên GitHub.
-ko = GitHub에 ZyperOS 배포 버전이 없습니다.
-ru = ZyperOS На GitHub пока нет релиза.
+en = BrickShift has no release on GitHub yet.
+zh-Hans = BrickShift 在 GitHub 上还没有发布版本。
+es = BrickShift aún no tiene una versión en GitHub.
+pt-BR = O BrickShift ainda não tem uma versão no GitHub.
+fr = BrickShift n'a pas encore de version sur GitHub.
+de = BrickShift hat noch keine Version auf GitHub.
+ja = BrickShift はまだ GitHub でリリースされていません。
+it = BrickShift non ha ancora una versione su GitHub.
+vi = BrickShift chưa có bản phát hành nào trên GitHub.
+ko = GitHub에 BrickShift 배포 버전이 없습니다.
+ru = BrickShift На GitHub пока нет релиза.
 
 [web.gh.answered_stop]
 note = Why the newest release could not be read: GitHub's HTTP status
@@ -2614,45 +2614,45 @@ ko = 최신 버전 %s에는 이 기기용 업데이트가 없습니다.
 ru = Новейшая версия, %sУ нас нет обновлений для этого портативного устройства.
 
 [web.update.newest]
-en = ZyperOS %s is the newest.
-zh-Hans = ZyperOS %s 已是最新版本。
-es = ZyperOS %s es la versión más reciente.
-pt-BR = O ZyperOS %s é a versão mais recente.
-fr = ZyperOS %s est la dernière version.
-de = ZyperOS %s ist die neueste Version.
-ja = ZyperOS %s が最新です。
-it = ZyperOS %s è la versione più recente.
-vi = ZyperOS %s là bản mới nhất.
-ko = ZyperOS %s가 최신 버전입니다.
-ru = ZyperOS %s Новейшая.
+en = BrickShift %s is the newest.
+zh-Hans = BrickShift %s 已是最新版本。
+es = BrickShift %s es la versión más reciente.
+pt-BR = O BrickShift %s é a versão mais recente.
+fr = BrickShift %s est la dernière version.
+de = BrickShift %s ist die neueste Version.
+ja = BrickShift %s が最新です。
+it = BrickShift %s è la versione più recente.
+vi = BrickShift %s là bản mới nhất.
+ko = BrickShift %s가 최신 버전입니다.
+ru = BrickShift %s Новейшая.
 
 [web.update.out]
 note = The newest release's version, then the handheld's
-en = ZyperOS %s is out. You have %s.
-zh-Hans = ZyperOS %s 已发布。你的版本是 %s。
-es = Ya salió ZyperOS %s. Tienes %s.
-pt-BR = O ZyperOS %s saiu. Você tem o %s.
-fr = ZyperOS %s est disponible. Vous avez %s.
-de = ZyperOS %s ist da. Du hast %s.
-ja = ZyperOS %s が公開されました。お使いのバージョンは %s です。
-it = È uscito ZyperOS %s. Hai la %s.
-vi = Đã có ZyperOS %s. Bạn đang có %s.
-ko = ZyperOS %s 출시. 현재 버전은 %s입니다.
-ru = ZyperOS %s Вышел из игры. %s.
+en = BrickShift %s is out. You have %s.
+zh-Hans = BrickShift %s 已发布。你的版本是 %s。
+es = Ya salió BrickShift %s. Tienes %s.
+pt-BR = O BrickShift %s saiu. Você tem o %s.
+fr = BrickShift %s est disponible. Vous avez %s.
+de = BrickShift %s ist da. Du hast %s.
+ja = BrickShift %s が公開されました。お使いのバージョンは %s です。
+it = È uscito BrickShift %s. Hai la %s.
+vi = Đã có BrickShift %s. Bạn đang có %s.
+ko = BrickShift %s 출시. 현재 버전은 %s입니다.
+ru = BrickShift %s Вышел из игры. %s.
 
 [web.update.out_system]
 note = The same when only the handheld's system image is older than the newest release (its ZyperOS folder has it already, on a card with two system slots): the newest release's version, then the system's
-en = ZyperOS %s is out. The handheld's system is %s.
-zh-Hans = ZyperOS %s 已发布。掌机的系统是 %s。
-es = Ya salió ZyperOS %s. El sistema de la consola es %s.
-pt-BR = O ZyperOS %s saiu. O sistema do console é o %s.
-fr = ZyperOS %s est disponible. Le système de la console est en version %s.
-de = ZyperOS %s ist da. Das System der Konsole hat Version %s.
-ja = ZyperOS %s が公開されました。本体のシステムは %s です。
-it = È uscito ZyperOS %s. Il sistema della console è alla %s.
-vi = Đã có ZyperOS %s. Hệ thống của máy là %s.
-ko = ZyperOS %s 출시. 기기 시스템은 %s입니다.
-ru = ZyperOS %s Система ручной работы отключена. %s.
+en = BrickShift %s is out. The handheld's system is %s.
+zh-Hans = BrickShift %s 已发布。掌机的系统是 %s。
+es = Ya salió BrickShift %s. El sistema de la consola es %s.
+pt-BR = O BrickShift %s saiu. O sistema do console é o %s.
+fr = BrickShift %s est disponible. Le système de la console est en version %s.
+de = BrickShift %s ist da. Das System der Konsole hat Version %s.
+ja = BrickShift %s が公開されました。本体のシステムは %s です。
+it = È uscito BrickShift %s. Il sistema della console è alla %s.
+vi = Đã có BrickShift %s. Hệ thống của máy là %s.
+ko = BrickShift %s 출시. 기기 시스템은 %s입니다.
+ru = BrickShift %s Система ручной работы отключена. %s.
 
 [web.update.download_text]
 note = Step 1, over a link for each file (its name): how many files (always two or four) and their size
@@ -2974,17 +2974,17 @@ ru = Переехали назад.
 
 [web.console.kept]
 note = A line on a console's own folder (GBA, NES... at the top of ROMs or Save States): in its row's menu, which has no Rename, Move or Delete, and as a toast when someone tries to drag or pick it
-en = Console folders stay where they are, so ZyperOS can find their games.
-zh-Hans = 主机文件夹会保留在原处，ZyperOS 才能找到其中的游戏。
-es = Las carpetas de consola se quedan donde están para que ZyperOS encuentre sus juegos.
-pt-BR = As pastas de console ficam onde estão para o ZyperOS achar os jogos.
-fr = Les dossiers des consoles restent en place pour que ZyperOS trouve leurs jeux.
-de = Konsolenordner bleiben, wo sie sind, damit ZyperOS ihre Spiele findet.
-ja = システムのフォルダは、ZyperOS がゲームを見つけられるようにそのまま残ります。
-it = Le cartelle delle console restano dove sono, così ZyperOS trova i loro giochi.
-vi = Thư mục hệ máy ở nguyên chỗ, để ZyperOS tìm thấy trò chơi.
+en = Console folders stay where they are, so BrickShift can find their games.
+zh-Hans = 主机文件夹会保留在原处，BrickShift 才能找到其中的游戏。
+es = Las carpetas de consola se quedan donde están para que BrickShift encuentre sus juegos.
+pt-BR = As pastas de console ficam onde estão para o BrickShift achar os jogos.
+fr = Les dossiers des consoles restent en place pour que BrickShift trouve leurs jeux.
+de = Konsolenordner bleiben, wo sie sind, damit BrickShift ihre Spiele findet.
+ja = システムのフォルダは、BrickShift がゲームを見つけられるようにそのまま残ります。
+it = Le cartelle delle console restano dove sono, così BrickShift trova i loro giochi.
+vi = Thư mục hệ máy ở nguyên chỗ, để BrickShift tìm thấy trò chơi.
 ko = 게임을 찾을 수 있도록 시스템 폴더의 위치는 유지됩니다.
-ru = Консольные папки остаются там, где они есть. ZyperOS Они могут найти свои игры.
+ru = Консольные папки остаются там, где они есть. BrickShift Они могут найти свои игры.
 
 [web.sel.count]
 note = The bar at the foot of the list while rows are picked: how many files and folders are picked (followed by their size when they are all files)

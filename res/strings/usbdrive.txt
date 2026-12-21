@@ -297,14 +297,14 @@ ru = Возможно, компьютер ещё копирует файлы н�
 
 [usbdrive.installer]
 note = Under the eject line on Flash Drive, quieter: ZyperOS Installer on the computer puts an update on the card over this mode (docs/updates.md, "Over Flash Drive"). Up to two balanced lines.
-en = To update, open ZyperOS Installer on the computer.
-zh-Hans = 要更新，请在电脑上打开 ZyperOS 安装器。
-es = Para actualizar, abre el instalador de ZyperOS en la computadora.
-pt-BR = Para atualizar, abra o instalador do ZyperOS no computador.
-fr = Pour mettre à jour, ouvrez l'installateur ZyperOS sur l'ordinateur.
-de = Zum Aktualisieren öffne den ZyperOS Installer am Computer.
-ja = 更新するには、パソコンで ZyperOS Installer を開いてください。
-it = Per aggiornare, apri l'installer di ZyperOS sul computer.
-vi = Để cập nhật, hãy mở ZyperOS Installer trên máy tính.
-ko = 업데이트하려면 컴퓨터에서 ZyperOS Installer를 여세요.
+en = To update, open BrickShift Installer on the computer.
+zh-Hans = 要更新，请在电脑上打开 BrickShift 安装器。
+es = Para actualizar, abre el instalador de BrickShift en la computadora.
+pt-BR = Para atualizar, abra o instalador do BrickShift no computador.
+fr = Pour mettre à jour, ouvrez l'installateur BrickShift sur l'ordinateur.
+de = Zum Aktualisieren öffne den BrickShift Installer am Computer.
+ja = 更新するには、パソコンで BrickShift Installer を開いてください。
+it = Per aggiornare, apri l'installer di BrickShift sul computer.
+vi = Để cập nhật, hãy mở BrickShift Installer trên máy tính.
+ko = 업데이트하려면 컴퓨터에서 BrickShift Installer를 여세요.
 ru = Для обновления откройте BrickShift на ПК.

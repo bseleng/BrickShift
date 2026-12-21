@@ -639,7 +639,7 @@ bool plat_video_init(void)
 	int ww = scaled ? pw : ZYPEROS_SCREEN_W;
 	int wh = scaled ? ph : ZYPEROS_SCREEN_H;
 
-	win = SDL_CreateWindow("ZyperOS", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, ww, wh,
+	win = SDL_CreateWindow("BrickShift", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, ww, wh,
 	                       headless ? SDL_WINDOW_HIDDEN : SDL_WINDOW_OPENGL | SDL_WINDOW_SHOWN);
 	if (!win) {
 		fprintf(stderr, "window: %s\n", SDL_GetError());

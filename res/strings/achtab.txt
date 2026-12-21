@@ -38,31 +38,31 @@ ru = %d / %d · %d Ждем отправки
 
 [achtab.not_system]
 note = Where the list would be, for a game of a system whose games ZyperOS cannot identify for RetroAchievements (the Sega CD, the Saturn, ...). One or two sentences, balanced onto up to four lines.
-en = ZyperOS cannot yet identify this system's games for RetroAchievements.
-zh-Hans = ZyperOS 暂时无法为 RetroAchievements 识别此系统的游戏。
-es = ZyperOS aún no puede identificar los juegos de este sistema para RetroAchievements.
-pt-BR = O ZyperOS ainda não consegue identificar os jogos deste sistema para o RetroAchievements.
-fr = ZyperOS ne sait pas encore identifier les jeux de ce système pour RetroAchievements.
-de = ZyperOS kann die Spiele dieses Systems noch nicht für RetroAchievements erkennen.
-ja = ZyperOS はまだこのシステムのゲームを RetroAchievements 用に識別できません。
-it = ZyperOS non sa ancora riconoscere i giochi di questo sistema per RetroAchievements.
-vi = ZyperOS chưa nhận diện được trò chơi của hệ máy này cho RetroAchievements.
+en = BrickShift cannot yet identify this system's games for RetroAchievements.
+zh-Hans = BrickShift 暂时无法为 RetroAchievements 识别此系统的游戏。
+es = BrickShift aún no puede identificar los juegos de este sistema para RetroAchievements.
+pt-BR = O BrickShift ainda não consegue identificar os jogos deste sistema para o RetroAchievements.
+fr = BrickShift ne sait pas encore identifier les jeux de ce système pour RetroAchievements.
+de = BrickShift kann die Spiele dieses Systems noch nicht für RetroAchievements erkennen.
+ja = BrickShift はまだこのシステムのゲームを RetroAchievements 用に識別できません。
+it = BrickShift non sa ancora riconoscere i giochi di questo sistema per RetroAchievements.
+vi = BrickShift chưa nhận diện được trò chơi của hệ máy này cho RetroAchievements.
 ko = ZyperOS는 아직 이 시스템의 게임을 RetroAchievements용으로 식별할 수 없습니다.
-ru = ZyperOS Невозможно определить игры этой системы для RetroAchievements.
+ru = BrickShift Невозможно определить игры этой системы для RetroAchievements.
 
 [achtab.not_file]
 note = The same, for a game in a kind of file ZyperOS cannot identify, on a system where another kind works (a PlayStation .ccd)
-en = ZyperOS cannot identify games in this kind of file for RetroAchievements. Another kind of file may work.
-zh-Hans = ZyperOS 无法为 RetroAchievements 识别这种文件中的游戏。换成其他文件类型也许可以。
-es = ZyperOS no puede identificar juegos en este tipo de archivo para RetroAchievements. Otro tipo de archivo puede funcionar.
-pt-BR = O ZyperOS não consegue identificar jogos neste tipo de arquivo para o RetroAchievements. Outro tipo de arquivo pode funcionar.
-fr = ZyperOS ne sait pas identifier les jeux dans ce type de fichier pour RetroAchievements. Un autre type de fichier peut marcher.
-de = ZyperOS kann Spiele in dieser Dateiart nicht für RetroAchievements erkennen. Eine andere Dateiart geht vielleicht.
-ja = ZyperOS はこの種類のファイルのゲームを RetroAchievements 用に識別できません。別の種類のファイルなら使えるかもしれません。
-it = ZyperOS non sa riconoscere i giochi in questo tipo di file per RetroAchievements. Un altro tipo di file potrebbe funzionare.
-vi = ZyperOS không nhận diện được trò chơi ở loại tệp này cho RetroAchievements. Loại tệp khác có thể dùng được.
+en = BrickShift cannot identify games in this kind of file for RetroAchievements. Another kind of file may work.
+zh-Hans = BrickShift 无法为 RetroAchievements 识别这种文件中的游戏。换成其他文件类型也许可以。
+es = BrickShift no puede identificar juegos en este tipo de archivo para RetroAchievements. Otro tipo de archivo puede funcionar.
+pt-BR = O BrickShift não consegue identificar jogos neste tipo de arquivo para o RetroAchievements. Outro tipo de arquivo pode funcionar.
+fr = BrickShift ne sait pas identifier les jeux dans ce type de fichier pour RetroAchievements. Un autre type de fichier peut marcher.
+de = BrickShift kann Spiele in dieser Dateiart nicht für RetroAchievements erkennen. Eine andere Dateiart geht vielleicht.
+ja = BrickShift はこの種類のファイルのゲームを RetroAchievements 用に識別できません。別の種類のファイルなら使えるかもしれません。
+it = BrickShift non sa riconoscere i giochi in questo tipo di file per RetroAchievements. Un altro tipo di file potrebbe funzionare.
+vi = BrickShift không nhận diện được trò chơi ở loại tệp này cho RetroAchievements. Loại tệp khác có thể dùng được.
 ko = 이 파일 형식은 RetroAchievements용으로 식별할 수 없습니다. 다른 형식의 파일을 사용해 보세요.
-ru = ZyperOS не может идентифицировать игры в этом файле для RetroAchievementsДругой тип файла может работать.
+ru = BrickShift не может идентифицировать игры в этом файле для RetroAchievementsДругой тип файла может работать.
 
 [achtab.signed_out]
 note = Where the list would be, when nobody is signed in to RetroAchievements and the card has no set for the game. MENU is the button's name; Downloads is the MENU row (downloads.heading), Settings its last row (home.settings).

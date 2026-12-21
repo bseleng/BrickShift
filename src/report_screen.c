@@ -32,7 +32,7 @@
 
 /* The address the screen shows under its line, to type where a code
  * cannot be read: the Board's, without its scheme */
-#define REPORT_ADDR "zyperos.com/board"
+#define REPORT_ADDR "github.com/bseleng/BrickShift/issues"
 /* What a logs ticket looks like in the link, for the tile's size (the
  * longest the link becomes, src/reportpanel.h) */
 #define REPORT_TICKET_SHAPE "abcdefghjk"

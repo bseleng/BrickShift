@@ -11,17 +11,17 @@
 
 [tour.welcome.title]
 note = Zyper's first words, in his big bubble at title size. tight: the bubble is at most about English's width, so a greeting with his name may not fit. review: pt-BR without the article ("Sou o Zyper" is too wide)
-en = Hi! I'm Zyper.
-zh-Hans = 我是 Zyper！
-es = ¡Soy Zyper!
-pt-BR = Oi! Sou Zyper.
-fr = Je suis Zyper\u00a0!
-de = Ich bin Zyper!
-ja = Zyper です！
-it = Sono Zyper!
-vi = Chào! Tớ là Zyper.
-ko = 안녕! 저는 Zyper예요.
-ru = Добро пожаловать в BrickShift!
+en = BrickShift
+zh-Hans = BrickShift
+es = BrickShift
+pt-BR = BrickShift
+fr = BrickShift
+de = BrickShift
+ja = BrickShift
+it = BrickShift
+vi = BrickShift
+ko = BrickShift
+ru = Привет!
 
 [tour.welcome.lines]
 note = The two lines under his bubble; \n is where the second starts.
@@ -1323,7 +1323,7 @@ ru = Сейчас играет
 
 [tour.demo.mix]
 note = The stand-in MP4 screen's album: a playlist of Zyper's. tight: at label size inside the stage.
-en = Zyper's Mix
+en = BrickShift Mix
 zh-Hans = Zyper 的歌单
 es = Mix de Zyper
 pt-BR = Mix do Zyper

@@ -75,31 +75,31 @@ ru = Эта система была создана без обновления �
 
 [update.unsupported_how]
 note = Where the bar goes, on that handheld: what to do, in up to two lines. One update with the ZyperOS Installer (the computer app that writes a card) switches System Update on
-en = Update once with the ZyperOS Installer on a computer to turn it on. After that, updates come over Wi-Fi.
-zh-Hans = 请先在电脑上用 ZyperOS 安装器更新一次以启用此功能，之后即可通过 Wi-Fi 更新。
-es = Actualiza una vez con el instalador de ZyperOS en un ordenador para activarla. Después, las actualizaciones llegan por Wi-Fi.
-pt-BR = Atualize uma vez pelo instalador do ZyperOS em um computador para ativar. Depois, as atualizações chegam pelo Wi-Fi.
-fr = Mettez à jour une fois avec l'installateur ZyperOS sur un ordinateur pour l'activer. Ensuite, les mises à jour arrivent par Wi-Fi.
-de = Aktualisiere einmal mit dem ZyperOS Installer an einem Computer, um es einzuschalten. Danach kommen Updates per WLAN.
-ja = パソコンで ZyperOS Installer を使って一度アップデートすると有効になります。以降は Wi-Fi で更新できます。
-it = Aggiorna una volta con l'installer di ZyperOS su un computer per attivarlo. Poi gli aggiornamenti arrivano via Wi-Fi.
-vi = Hãy cập nhật một lần bằng ZyperOS Installer trên máy tính để bật tính năng này. Sau đó, bản cập nhật sẽ đến qua Wi-Fi.
-ko = PC의 ZyperOS Installer로 한 번 업데이트하면 이후에는 Wi-Fi로 업데이트할 수 있습니다.
-ru = Обновление один раз с помощью ZyperOS Установщик на компьютере, чтобы включить его. После этого появляются обновления Wi-Fi.
+en = Update once with the BrickShift Installer on a computer to turn it on. After that, updates come over Wi-Fi.
+zh-Hans = 请先在电脑上用 BrickShift 安装器更新一次以启用此功能，之后即可通过 Wi-Fi 更新。
+es = Actualiza una vez con el instalador de BrickShift en un ordenador para activarla. Después, las actualizaciones llegan por Wi-Fi.
+pt-BR = Atualize uma vez pelo instalador do BrickShift em um computador para ativar. Depois, as atualizações chegam pelo Wi-Fi.
+fr = Mettez à jour une fois avec l'installateur BrickShift sur un ordinateur pour l'activer. Ensuite, les mises à jour arrivent par Wi-Fi.
+de = Aktualisiere einmal mit dem BrickShift Installer an einem Computer, um es einzuschalten. Danach kommen Updates per WLAN.
+ja = パソコンで BrickShift Installer を使って一度アップデートすると有効になります。以降は Wi-Fi で更新できます。
+it = Aggiorna una volta con l'installer di BrickShift su un computer per attivarlo. Poi gli aggiornamenti arrivano via Wi-Fi.
+vi = Hãy cập nhật một lần bằng BrickShift Installer trên máy tính để bật tính năng này. Sau đó, bản cập nhật sẽ đến qua Wi-Fi.
+ko = PC의 BrickShift Installer로 한 번 업데이트하면 이후에는 Wi-Fi로 업데이트할 수 있습니다.
+ru = Обновление один раз с помощью BrickShift Установщик на компьютере, чтобы включить его. После этого появляются обновления Wi-Fi.
 
 [update.use_installer]
 note = Where the bar goes: the ZyperOS Installer is the computer app that writes a card
-en = Use the ZyperOS Installer.
-zh-Hans = 请使用 ZyperOS 安装器。
+en = Use the BrickShift Installer.
+zh-Hans = 请使用 BrickShift 安装器。
 es = Usa el instalador de ZyperOS.
 pt-BR = Use o instalador do ZyperOS.
 fr = Utilisez l'installateur ZyperOS.
-de = Nutze den ZyperOS Installer.
-ja = ZyperOS Installer をお使いください。
+de = Nutze den BrickShift Installer.
+ja = BrickShift Installer をお使いください。
 it = Usa l'installer di ZyperOS.
-vi = Hãy dùng ZyperOS Installer.
-ko = ZyperOS Installer를 사용하세요.
-ru = Используйте ZyperOS Установщик.
+vi = Hãy dùng BrickShift Installer.
+ko = BrickShift Installer를 사용하세요.
+ru = Используйте BrickShift Установщик.
 
 [update.not_looked]
 note = The line under the version before it has ever looked for an update
@@ -228,17 +228,17 @@ ru = Вновь посмотреть
 
 [update.size_system]
 note = The line under the versions for a system update (the system and ZyperOS together): %s is its download size ("120 MB")
-en = System and ZyperOS · %s
-zh-Hans = 系统和 ZyperOS · %s
-es = Sistema y ZyperOS · %s
-pt-BR = Sistema e ZyperOS · %s
-fr = Système et ZyperOS · %s
-de = System und ZyperOS · %s
-ja = システムと ZyperOS · %s
-it = Sistema e ZyperOS · %s
-vi = Hệ thống và ZyperOS · %s
-ko = 시스템·ZyperOS · %s
-ru = Система и ZyperOS · %s
+en = System and BrickShift · %s
+zh-Hans = 系统和 BrickShift · %s
+es = Sistema y BrickShift · %s
+pt-BR = Sistema e BrickShift · %s
+fr = Système et BrickShift · %s
+de = System und BrickShift · %s
+ja = システムと BrickShift · %s
+it = Sistema e BrickShift · %s
+vi = Hệ thống và BrickShift · %s
+ko = 시스템·BrickShift · %s
+ru = Система и BrickShift · %s
 
 [update.size_both]
 note = The line under the versions: what downloads, then the new version's whole size ("14 MB to download · 168 MB in all")
@@ -648,17 +648,17 @@ ru = Обновление с компьютера не было установл
 
 [update.drive_bad]
 note = The problem said in full, once, when the files ZyperOS Installer put on the card over Flash Drive did not pass the handheld's checks (signature or checksums), so they were removed
-en = Its files did not pass the checks, so they were removed. Copy them again with the ZyperOS Installer.
-zh-Hans = 它的文件未通过检查，已被删除。请用 ZyperOS 安装器重新复制。
+en = Its files did not pass the checks, so they were removed. Copy them again with the BrickShift Installer.
+zh-Hans = 它的文件未通过检查，已被删除。请用 BrickShift 安装器重新复制。
 es = Sus archivos no pasaron las comprobaciones, así que se borraron. Cópialos de nuevo con el instalador de ZyperOS.
 pt-BR = Os arquivos dela não passaram nas verificações e foram apagados. Copie de novo com o instalador do ZyperOS.
 fr = Ses fichiers n'ont pas passé les vérifications, ils ont donc été supprimés. Copiez-les à nouveau avec l'installateur ZyperOS.
-de = Seine Dateien haben die Prüfung nicht bestanden und wurden gelöscht. Kopiere sie mit dem ZyperOS Installer erneut.
-ja = ファイルがチェックを通らなかったため、削除しました。ZyperOS Installer でもう一度コピーしてください。
+de = Seine Dateien haben die Prüfung nicht bestanden und wurden gelöscht. Kopiere sie mit dem BrickShift Installer erneut.
+ja = ファイルがチェックを通らなかったため、削除しました。BrickShift Installer でもう一度コピーしてください。
 it = I suoi file non hanno superato i controlli, quindi sono stati eliminati. Copiali di nuovo con l'installer di ZyperOS.
-vi = Các tệp không qua được kiểm tra, nên đã bị xóa. Hãy chép lại bằng ZyperOS Installer.
-ko = 파일 검사에 실패해 해당 파일을 지웠어요. ZyperOS Installer로 다시 복사하세요.
-ru = Его файлы не прошли проверку, поэтому они были удалены. ZyperOS Установщик.
+vi = Các tệp không qua được kiểm tra, nên đã bị xóa. Hãy chép lại bằng BrickShift Installer.
+ko = 파일 검사에 실패해 해당 파일을 지웠어요. BrickShift Installer로 다시 복사하세요.
+ru = Его файлы не прошли проверку, поэтому они были удалены. BrickShift Установщик.
 
 [update.card_full]
 note = The problem, said in full
@@ -760,31 +760,31 @@ ru = Или он возвращается в следующем старте.
 
 [update.rollback_stays]
 note = The problem, said in full, while a Roll Back to the system in the other slot waits for the restart: %s is this ZyperOS folder's version, which stays as it is, as it runs on that system too (the player may expect it to go back with the system)
-en = ZyperOS %s stays: it runs on that system too.
-zh-Hans = ZyperOS %s 保持不变：它也能在该系统上运行。
-es = ZyperOS %s se queda: también funciona con ese sistema.
-pt-BR = O ZyperOS %s continua: ele também roda nesse sistema.
-fr = ZyperOS %s reste : il fonctionne aussi sur ce système.
-de = ZyperOS %s bleibt: Es läuft auch auf diesem System.
-ja = ZyperOS %s はそのまま残ります。そのシステムでも動作します。
-it = ZyperOS %s resta: funziona anche su quel sistema.
-vi = ZyperOS %s vẫn giữ: nó cũng chạy trên hệ thống đó.
-ko = ZyperOS %s는 그 시스템에서도 실행되므로 그대로 유지돼요.
-ru = ZyperOS %s И он тоже работает по этой системе.
+en = BrickShift %s stays: it runs on that system too.
+zh-Hans = BrickShift %s 保持不变：它也能在该系统上运行。
+es = BrickShift %s se queda: también funciona con ese sistema.
+pt-BR = O BrickShift %s continua: ele também roda nesse sistema.
+fr = BrickShift %s reste : il fonctionne aussi sur ce système.
+de = BrickShift %s bleibt: Es läuft auch auf diesem System.
+ja = BrickShift %s はそのまま残ります。そのシステムでも動作します。
+it = BrickShift %s resta: funziona anche su quel sistema.
+vi = BrickShift %s vẫn giữ: nó cũng chạy trên hệ thống đó.
+ko = BrickShift %s는 그 시스템에서도 실행되므로 그대로 유지돼요.
+ru = BrickShift %s И он тоже работает по этой системе.
 
 [update.no_rollback]
 note = The problem, said in full, when Roll Back to the system in the other slot is refused: the first %s is this ZyperOS folder's version, the second the other slot's system, which it does not run on (it needs a newer one)
-en = ZyperOS %s does not run on system %s, so there is no Roll Back to it.
-zh-Hans = ZyperOS %s 无法在系统 %s 上运行，因此不能回退到该系统。
-es = ZyperOS %s no funciona con el sistema %s, así que no se puede revertir a él.
-pt-BR = O ZyperOS %s não roda no sistema %s, então não dá para reverter para ele.
-fr = ZyperOS %s ne fonctionne pas sur le système %s, il n'est donc pas possible d'y revenir.
-de = ZyperOS %s läuft nicht auf System %s, daher ist kein Zurückstufen darauf möglich.
-ja = ZyperOS %s はシステム %s では動作しないため、そこへは戻せません。
-it = ZyperOS %s non funziona sul sistema %s, quindi non si può tornare a quello.
-vi = ZyperOS %s không chạy trên hệ thống %s, nên không thể quay về.
-ko = ZyperOS %s는 시스템 %s에서 실행되지 않아 그 버전으로 되돌릴 수 없어요.
-ru = ZyperOS %s Не работает в системе %sТак что возврата к нему нет.
+en = BrickShift %s does not run on system %s, so there is no Roll Back to it.
+zh-Hans = BrickShift %s 无法在系统 %s 上运行，因此不能回退到该系统。
+es = BrickShift %s no funciona con el sistema %s, así que no se puede revertir a él.
+pt-BR = O BrickShift %s não roda no sistema %s, então não dá para reverter para ele.
+fr = BrickShift %s ne fonctionne pas sur le système %s, il n'est donc pas possible d'y revenir.
+de = BrickShift %s läuft nicht auf System %s, daher ist kein Zurückstufen darauf möglich.
+ja = BrickShift %s はシステム %s では動作しないため、そこへは戻せません。
+it = BrickShift %s non funziona sul sistema %s, quindi non si può tornare a quello.
+vi = BrickShift %s không chạy trên hệ thống %s, nên không thể quay về.
+ko = BrickShift %s는 시스템 %s에서 실행되지 않아 그 버전으로 되돌릴 수 없어요.
+ru = BrickShift %s Не работает в системе %sТак что возврата к нему нет.
 
 [update.back_on]
 note = The line under the version: a new version did not start, and %s is the version it is on again
@@ -802,17 +802,17 @@ ru = Назад %s
 
 [update.went_back_itself]
 note = The problem, said in full: the first %s is the version that did not start, the second the one it went back to
-en = %s did not start twice, so ZyperOS went back to %s by itself.
-zh-Hans = %s 两次未能启动，ZyperOS 已自动回到 %s。
-es = %s no arrancó dos veces, así que ZyperOS volvió solo a %s.
-pt-BR = %s não iniciou duas vezes, então o ZyperOS voltou sozinho para %s.
-fr = %s n'a pas démarré deux fois, ZyperOS est donc revenu de lui-même à %s.
-de = %s ist zweimal nicht gestartet, daher ist ZyperOS von selbst zu %s zurückgekehrt.
-ja = %s が 2 回起動しなかったため、ZyperOS は自動で %s に戻りました。
-it = %s non si è avviato due volte, quindi ZyperOS è tornato da solo a %s.
-vi = %s hai lần không khởi động được, nên ZyperOS tự quay về %s.
+en = %s did not start twice, so BrickShift went back to %s by itself.
+zh-Hans = %s 两次未能启动，BrickShift 已自动回到 %s。
+es = %s no arrancó dos veces, así que BrickShift volvió solo a %s.
+pt-BR = %s não iniciou duas vezes, então o BrickShift voltou sozinho para %s.
+fr = %s n'a pas démarré deux fois, BrickShift est donc revenu de lui-même à %s.
+de = %s ist zweimal nicht gestartet, daher ist BrickShift von selbst zu %s zurückgekehrt.
+ja = %s が 2 回起動しなかったため、BrickShift は自動で %s に戻りました。
+it = %s non si è avviato due volte, quindi BrickShift è tornato da solo a %s.
+vi = %s hai lần không khởi động được, nên BrickShift tự quay về %s.
 ko = %s 부팅에 두 번 실패하여 자동으로 %s로 복원했습니다.
-ru = %s не начиналось дважды, поэтому ZyperOS Вернуться назад на %s Сама по себе.
+ru = %s не начиналось дважды, поэтому BrickShift Вернуться назад на %s Сама по себе.
 
 [update.back]
 note = The B button's label at the foot of the page
@@ -858,45 +858,45 @@ ru = Он идет оттуда, где остановился, когда Wi-Fi
 
 [update.news_available]
 note = Zyper's bubble on the shelf, or a notice over a game, the first time a look finds a new release: %s is its version. Sentence case, no full stop.
-en = ZyperOS %s is ready to download
-zh-Hans = ZyperOS %s 可以下载了
-es = ZyperOS %s está listo para descargar
-pt-BR = O ZyperOS %s está pronto para baixar
-fr = ZyperOS %s est prêt à télécharger
-de = ZyperOS %s kann geladen werden
-ja = ZyperOS %s をダウンロードできます
-it = ZyperOS %s è pronto da scaricare
-vi = ZyperOS %s sẵn sàng để tải
-ko = ZyperOS %s 다운로드 가능
-ru = ZyperOS %s Готовы к загрузке
+en = BrickShift %s is ready to download
+zh-Hans = BrickShift %s 可以下载了
+es = BrickShift %s está listo para descargar
+pt-BR = O BrickShift %s está pronto para baixar
+fr = BrickShift %s est prêt à télécharger
+de = BrickShift %s kann geladen werden
+ja = BrickShift %s をダウンロードできます
+it = BrickShift %s è pronto da scaricare
+vi = BrickShift %s sẵn sàng để tải
+ko = BrickShift %s 다운로드 가능
+ru = BrickShift %s Готовы к загрузке
 
 [update.news_ready]
 note = Zyper's bubble on the shelf, or a notice over a game, when a download in the background is done and checked: %s is its version. Sentence case, no full stop.
-en = ZyperOS %s is ready to install
-zh-Hans = ZyperOS %s 可以安装了
-es = ZyperOS %s está listo para instalar
-pt-BR = O ZyperOS %s está pronto para instalar
-fr = ZyperOS %s est prêt à installer
-de = ZyperOS %s kann installiert werden
-ja = ZyperOS %s をインストールできます
-it = ZyperOS %s è pronto da installare
-vi = ZyperOS %s sẵn sàng để cài
-ko = ZyperOS %s 설치 준비 완료
-ru = ZyperOS %s Готовы к установке
+en = BrickShift %s is ready to install
+zh-Hans = BrickShift %s 可以安装了
+es = BrickShift %s está listo para instalar
+pt-BR = O BrickShift %s está pronto para instalar
+fr = BrickShift %s est prêt à installer
+de = BrickShift %s kann installiert werden
+ja = BrickShift %s をインストールできます
+it = BrickShift %s è pronto da installare
+vi = BrickShift %s sẵn sàng để cài
+ko = BrickShift %s 설치 준비 완료
+ru = BrickShift %s Готовы к установке
 
 [update.news_drive]
 note = Zyper's bubble on the shelf, or a notice over a game, the first time the launcher finds an update ZyperOS Installer put on the card over Flash Drive: %s is its version. Short: the bubble's first line breaks onto two at most, and update.news_where under it says where to install it. Sentence case, no full stop.
-en = ZyperOS %s is on the card
-zh-Hans = ZyperOS %s 已在卡上
-es = ZyperOS %s está en la tarjeta
-pt-BR = O ZyperOS %s está no cartão
-fr = ZyperOS %s est sur la carte
-de = ZyperOS %s ist auf der Karte
-ja = ZyperOS %s がカードにあります
-it = ZyperOS %s è sulla scheda
-vi = ZyperOS %s đã có trên thẻ nhớ
-ko = 카드에 ZyperOS %s가 있어요
-ru = ZyperOS %s находится на карточке
+en = BrickShift %s is on the card
+zh-Hans = BrickShift %s 已在卡上
+es = BrickShift %s está en la tarjeta
+pt-BR = O BrickShift %s está no cartão
+fr = BrickShift %s est sur la carte
+de = BrickShift %s ist auf der Karte
+ja = BrickShift %s がカードにあります
+it = BrickShift %s è sulla scheda
+vi = BrickShift %s đã có trên thẻ nhớ
+ko = 카드에 BrickShift %s가 있어요
+ru = BrickShift %s находится на карточке
 
 [update.news_where]
 note = The second line of Zyper's bubble (and of the notice over a game) under update.news_available or update.news_ready: where to go, the MENU row by its name there (sysmenu.update, the short form).

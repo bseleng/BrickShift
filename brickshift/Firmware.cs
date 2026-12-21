@@ -31,8 +31,6 @@ internal class Medium {
     }
 }
 internal sealed class Firmware : IDisposable {
-    const string ImageUrl="https://github.com/tarikbc/ZyperOS/releases/download/v1.1.2/ZyperOS-v1.1.2-brick.img.xz";
-    const string ImageHash="1cf860079b4ec29b8876334c6747365839bdd8781c10a4f795683d8e6ae3b74c";
     readonly string engine,dir;
     readonly Action<string> status;
     internal Firmware(string cache,Action<string> callback) {
@@ -73,7 +71,7 @@ internal sealed class Firmware : IDisposable {
             string temp=path+"."+Guid.NewGuid().ToString("N")+".tmp";
             try {
                 using(var web=new WebClient()){
-                    web.Headers[HttpRequestHeader.UserAgent]="BrickShift/0.3";
+                    web.Headers[HttpRequestHeader.UserAgent]="BrickShift/0.4";
                     int previous=-1;
                     web.DownloadProgressChanged+=(s,e)=>{if(e.ProgressPercentage!=previous) {
                         previous=e.ProgressPercentage;status(label+"   "+previous+"%");}};
@@ -85,14 +83,8 @@ internal sealed class Firmware : IDisposable {
         }
         await Task.Run(()=>Card.VerifyFile(path,sha));
     }
-    static void Unpack(ZipArchive z,string name,string path,string expected){
-        using(var input=z.GetEntry("plorpOS/"+name).Open())
-        using(var f=new FileStream(path,FileMode.CreateNew,FileAccess.Write))input.CopyTo(f);
-        Card.VerifyFile(path,expected);
-    }
-    internal async Task<string> Prepare(string mode,Channel channel,string output){
-        status("Проверка компонентов");
-        await Get(ImageUrl,Path.Combine(dir,"base.img.xz"),ImageHash,"Базовый Linux");
+    internal async Task<string> Prepare(string mode,string output){
+        status("Проверка драйверов Brick");
         using(var r=new StreamReader(Assembly.GetExecutingAssembly().GetManifestResourceStream("drivers"))){
             int i=0;
             while(!r.EndOfStream){
@@ -100,26 +92,25 @@ internal sealed class Firmware : IDisposable {
                 await Get(f[4],Path.Combine(dir,"driver",f[3]),f[1],"Драйверы  "+(++i)+" / 14");
             }
         }
-        if(mode!="stock"){
-            string zip=Path.Combine(dir,Path.GetFileName(channel.Package));
-            await Get(channel.Package,zip,channel.ZipHash,"Flycastrophe");
+        string stage=Path.Combine(dir,Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(stage);
+        string file=Path.Combine(stage,"source.img.xz");
+        try {
+            status("Проверка встроенного образа BrickShift");
+            var asm=Assembly.GetExecutingAssembly();
             await Task.Run(()=>{
-                using(var source=File.OpenRead(zip)){
-                    Card.Verify(source,channel.ZipHash);source.Position=0;
-                    using(var z=new ZipArchive(source,ZipArchiveMode.Read)){
-                        string so=Path.Combine(dir,"flycastrophe_libretro.so"), txt=Path.Combine(dir,"LICENSE-flycastrophe.txt");
-                        string suffix=Guid.NewGuid().ToString("N");
-                        Unpack(z,"cores/flycastrophe_libretro.so",so+suffix,channel.Hash);
-                        Unpack(z,"LICENSE-flycastrophe.txt",txt+suffix,Card.Licence);
-                        if(File.Exists(so))File.Replace(so+suffix,so,null);else File.Move(so+suffix,so);
-                        if(File.Exists(txt))File.Replace(txt+suffix,txt,null);else File.Move(txt+suffix,txt);
-                    }
-                }
+                using(var data=asm.GetManifestResourceStream("source"))
+                using(var dst=new FileStream(file,FileMode.CreateNew,FileAccess.Write))data.CopyTo(dst);
+                using(var h=new StreamReader(asm.GetManifestResourceStream("source.sha256")))Card.VerifyFile(file,h.ReadToEnd().Trim());
             });
+            string msg=await Run("prepare",stage,mode,output,dir);
+            if(msg==null || !msg.StartsWith("SHA ") || msg.Length!=68) throw new IOException("Образ не проверен.");
+            return msg.Substring(4);
+        } finally {
+            File.Delete(file);
+            File.Delete(Path.Combine(stage,"source.img"));
+            Directory.Delete(stage);
         }
-        string msg=await Run("prepare",dir,mode,output);
-        if(msg==null || !msg.StartsWith("SHA ") || msg.Length!=68) throw new IOException("Образ не проверен.");
-        return msg.Substring(4);
     }
     internal async Task Flash(Medium card,string file,string sha) {
         // Reconfirm the physical identity after preparing the image. UAC only for raw I/O.

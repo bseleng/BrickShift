@@ -6,6 +6,29 @@ on:
 permissions:
   contents: read
 jobs:
+  splash:
+    if: github.ref_name != 'brickshift/ui'
+    runs-on: ubuntu-24.04
+    container: ubuntu:22.04
+    steps:
+      - run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git python3-pip ca-certificates libfribidi0
+          python3 -m pip install --only-binary=:all: Pillow==9.0.1
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 tools/genbootslow.py
+          python3 tools/genclosed.py
+          python3 tools/genbootslow.py --check
+          python3 tools/genclosed.py --check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: splash-text
+          path: |
+            plastron/buildroot/package/splash/slow/brick/*.bin
+            plastron/buildroot/package/splash/closed-missing*.bin
   interface:
     runs-on: ubuntu-24.04
     steps:
@@ -34,6 +57,7 @@ jobs:
             vendor/LICENSE-flycastrophe.txt
           if-no-files-found: error
   system:
+    needs: [flycastrophe, splash]
     if: github.ref_name != 'brickshift/ui'
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 300
@@ -46,6 +70,10 @@ jobs:
           sudo apt-get install -y squashfs-tools
           bash brickshift/dependencies.sh
           make -C plastron brick-fetch builder
+      - uses: actions/download-artifact@v4
+        with:
+          name: splash-text
+          path: plastron/buildroot/package/splash
       - run: make -C plastron brick-bootloader
       - run: make -C plastron brick-kernel
       - uses: actions/download-artifact@v4
@@ -55,6 +83,44 @@ jobs:
       - run: |
           sha256sum -c brickshift/vendor.sha256
           sh mk/core-stamp.sh check
+          df -h .
           make -C plastron brick
           bash brickshift/check-image.sh plastron/out/brick-sdcard.img
+          xz -T2 -6 -c plastron/out/brick-sdcard.img > BrickShift.img.xz
+          xz -t BrickShift.img.xz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-system
+          path: BrickShift.img.xz
+          compression-level: 0
+          retention-days: 2
+  windows:
+    needs: [system, interface, flycastrophe]
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: source-system
+      - shell: pwsh
+        run: |
+          ./brickshift/build.ps1 -SourceImage ./BrickShift.img.xz -Tests
+          if ($LASTEXITCODE) {throw "build"}
+          & "$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe" /nologo /out:smoke.exe brickshift/Smoke.cs
+          if ($LASTEXITCODE) {throw "smoke build"}
+          ./smoke.exe brickshift/bin/BrickShift.exe cache both prepared.img
+          if ($LASTEXITCODE) {throw "installer"}
+          ./brickshift/engine/target/release/brickshift-engine.exe bench prepared.img mock.bin
+          if ($LASTEXITCODE) {throw "verification"}
+          (Get-FileHash brickshift/bin/BrickShift.exe).Hash | Set-Content brickshift/bin/SHA256SUMS.txt -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BrickShift-0.4.0-dev
+          path: |
+            brickshift/bin/BrickShift.exe
+            brickshift/bin/SHA256SUMS.txt
+          compression-level: 0
+          retention-days: 5
 

@@ -67,7 +67,8 @@ cp "$MP4D_ELF" "$P/mp4d"                  # the audio player's engine; MP4 canno
 [ -n "$BTPLAYER_ELF" ] && cp "$BTPLAYER_ELF" "$P/btplayer"   # a headset's keys and volume
 [ -n "${PORTKEYS_ELF:-}" ] && cp "$PORTKEYS_ELF" "$P/portkeys" # the volume keys during a port
 [ -n "${ZYHOME_ELF:-}" ] && cp "$ZYHOME_ELF" "$P/zyhome"     # MENU+START, back to the home (src/device/<id>_build.c)
-[ -n "${UPDATE_ELF:-}" ] && cp "$UPDATE_ELF" "$P/zyperos-update"  # System Update (update/, docs/updates.md)
+# BrickShift updates via the Windows master. Retain the Linux staged
+# switch for recovery, but never offer an upstream OTA on the fork.
 # NES Player 2's server, where the launcher looks for it: beside itself, at
 # P_ROOT/p2d (src/main.c's p2_setup). It serves the page from res/web/play,
 # below.
@@ -182,7 +183,7 @@ cp "$ROOT/TRADEMARK.md" "$OUT/Licenses/ZyperOS-TRADEMARK.md"
 cp "$ROOT/LICENSES/MIT-TortOS.txt" "$OUT/Licenses/"
 # ...and the Open Font License of the font that is on the card for itself,
 # Caveat, which its license says goes with it
-cp "$ROOT/res/fonts/OFL-NotoSansKR.txt" "$OUT/Licenses/"
+cp "$ROOT/res/fonts/OFL-NotoSans.txt" "$ROOT/res/fonts/OFL.txt" "$ROOT/res/fonts/OFL-NotoSansKR.txt" "$OUT/Licenses/"
 cp "$ROOT/LICENSES/OFL-Caveat.txt" "$OUT/Licenses/"
 # ...and the licenses of the menu music's tracks, which it names
 for f in "$ROOT"/res/bgm/LICENSE-*.txt; do

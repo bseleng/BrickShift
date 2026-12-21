@@ -5,44 +5,44 @@
 
 [sysupdate.no_program]
 note = The File Transfer web page: this card has no update program. ZyperOS Installer is the computer app's name. tight: 160 bytes.
-en = This card has no update program. Use the ZyperOS Installer.
-zh-Hans = 此存储卡没有更新程序。请使用 ZyperOS Installer。
-es = Esta tarjeta no tiene programa de actualización. Usa ZyperOS Installer.
-pt-BR = Este cartão não tem o programa de atualização. Use o ZyperOS Installer.
-fr = Cette carte n'a pas de programme de mise à jour. Utilisez ZyperOS Installer.
-de = Diese Karte hat kein Updateprogramm. Nutze den ZyperOS Installer.
-ja = このカードには更新プログラムがありません。ZyperOS Installer をお使いください。
-it = Questa scheda non ha un programma di aggiornamento. Usa ZyperOS Installer.
-vi = Thẻ nhớ này không có chương trình cập nhật. Hãy dùng ZyperOS Installer.
-ko = 카드에 업데이트 프로그램이 없습니다. ZyperOS Installer를 사용하세요.
+en = This card has no update program. Use the BrickShift Installer.
+zh-Hans = 此存储卡没有更新程序。请使用 BrickShift Installer。
+es = Esta tarjeta no tiene programa de actualización. Usa BrickShift Installer.
+pt-BR = Este cartão não tem o programa de atualização. Use o BrickShift Installer.
+fr = Cette carte n'a pas de programme de mise à jour. Utilisez BrickShift Installer.
+de = Diese Karte hat kein Updateprogramm. Nutze den BrickShift Installer.
+ja = このカードには更新プログラムがありません。BrickShift Installer をお使いください。
+it = Questa scheda non ha un programma di aggiornamento. Usa BrickShift Installer.
+vi = Thẻ nhớ này không có chương trình cập nhật. Hãy dùng BrickShift Installer.
+ko = 카드에 업데이트 프로그램이 없습니다. BrickShift Installer를 사용하세요.
 ru = На карте нет программы обновления. Используйте BrickShift на ПК.
 
 [sysupdate.no_system_update]
 note = The page: the system on this card cannot update itself. "System Update" is the feature's name (the glossary's). tight: 160 bytes.
-en = This system image has no System Update. Use the ZyperOS Installer.
-zh-Hans = 此系统镜像不支持系统更新。请使用 ZyperOS Installer。
-es = Esta imagen del sistema no tiene Actualización del sistema. Usa ZyperOS Installer.
-pt-BR = Esta imagem do sistema não tem Atualização do sistema. Use o ZyperOS Installer.
-fr = Cette image système n'a pas de Mise à jour du système. Utilisez ZyperOS Installer.
-de = Dieses Systemimage hat kein Systemupdate. Nutze den ZyperOS Installer.
-ja = このシステムイメージはシステムアップデートに対応していません。ZyperOS Installer をお使いください。
-it = Questa immagine di sistema non ha Aggiornamento di sistema. Usa ZyperOS Installer.
-vi = Hệ thống này không có Cập nhật hệ thống. Hãy dùng ZyperOS Installer.
-ko = 이 시스템 이미지에는 업데이트 기능이 없습니다. ZyperOS Installer를 사용하세요.
+en = This system image has no System Update. Use the BrickShift Installer.
+zh-Hans = 此系统镜像不支持系统更新。请使用 BrickShift Installer。
+es = Esta imagen del sistema no tiene Actualización del sistema. Usa BrickShift Installer.
+pt-BR = Esta imagem do sistema não tem Atualização do sistema. Use o BrickShift Installer.
+fr = Cette image système n'a pas de Mise à jour du système. Utilisez BrickShift Installer.
+de = Dieses Systemimage hat kein Systemupdate. Nutze den BrickShift Installer.
+ja = このシステムイメージはシステムアップデートに対応していません。BrickShift Installer をお使いください。
+it = Questa immagine di sistema non ha Aggiornamento di sistema. Usa BrickShift Installer.
+vi = Hệ thống này không có Cập nhật hệ thống. Hãy dùng BrickShift Installer.
+ko = 이 시스템 이미지에는 업데이트 기능이 없습니다. BrickShift Installer를 사용하세요.
 ru = Обновление с консоли недоступно. Используйте BrickShift на ПК.
 
 [sysupdate.no_release_key]
 note = The page: the system has no key to check an update's signature with. tight: 160 bytes, accents count two.
-en = This system image has no release key yet, so it cannot check that an update is real. Use the ZyperOS Installer.
-zh-Hans = 此系统镜像还没有发布密钥，无法验证更新的真伪。请使用 ZyperOS Installer。
-es = Esta imagen aún no tiene clave de versión y no puede verificar que una actualización sea real. Usa ZyperOS Installer.
-pt-BR = Esta imagem ainda não tem chave de versão e não pode verificar se uma atualização é real. Use o ZyperOS Installer.
-fr = Cette image n'a pas encore de clé de version et ne peut pas vérifier une mise à jour. Utilisez ZyperOS Installer.
-de = Dieses Systemimage hat noch keinen Release-Schlüssel und kann Updates nicht prüfen. Nutze den ZyperOS Installer.
-ja = まだリリースキーがないため、アップデートを検証できません。ZyperOS Installer をお使いください。
-it = Questa immagine non ha ancora una chiave di rilascio e non può verificare gli aggiornamenti. Usa ZyperOS Installer.
-vi = Hệ thống này chưa có khóa phát hành, nên không kiểm tra được bản cập nhật. Hãy dùng ZyperOS Installer.
-ko = 배포 검증 키가 없어 업데이트의 진위를 확인할 수 없습니다. ZyperOS Installer를 사용하세요.
+en = This system image has no release key yet, so it cannot check that an update is real. Use the BrickShift Installer.
+zh-Hans = 此系统镜像还没有发布密钥，无法验证更新的真伪。请使用 BrickShift Installer。
+es = Esta imagen aún no tiene clave de versión y no puede verificar que una actualización sea real. Usa BrickShift Installer.
+pt-BR = Esta imagem ainda não tem chave de versão e não pode verificar se uma atualização é real. Use o BrickShift Installer.
+fr = Cette image n'a pas encore de clé de version et ne peut pas vérifier une mise à jour. Utilisez BrickShift Installer.
+de = Dieses Systemimage hat noch keinen Release-Schlüssel und kann Updates nicht prüfen. Nutze den BrickShift Installer.
+ja = まだリリースキーがないため、アップデートを検証できません。BrickShift Installer をお使いください。
+it = Questa immagine non ha ancora una chiave di rilascio e non può verificare gli aggiornamenti. Usa BrickShift Installer.
+vi = Hệ thống này chưa có khóa phát hành, nên không kiểm tra được bản cập nhật. Hãy dùng BrickShift Installer.
+ko = 배포 검증 키가 없어 업데이트의 진위를 확인할 수 없습니다. BrickShift Installer를 사용하세요.
 ru = В сборке нет ключа для проверки обновлений. Используйте BrickShift на ПК.
 
 [sysupdate.busy]

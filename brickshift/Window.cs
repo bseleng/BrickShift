@@ -8,7 +8,7 @@ using System.Net;
 using System.Threading.Tasks;
 using System.Reflection;
 [assembly: AssemblyTitle("BrickShift")]
-[assembly: AssemblyVersion("0.3.0.0")]
+[assembly: AssemblyVersion("0.4.0.0")]
 namespace BrickShift {
 internal class Window : Form {
     readonly ComboBox drives = new ComboBox(), profile=new ComboBox();
@@ -38,11 +38,11 @@ internal class Window : Form {
         Box(b,x,y,w,42);
     }
     internal Window() {
-        Text="BrickShift   /   TrimUI Brick"; StartPosition=FormStartPosition.CenterScreen;
+        Text="BrickShift 0.4.0   /   TrimUI Brick"; StartPosition=FormStartPosition.CenterScreen;
         AutoScaleDimensions=new SizeF(96,96); AutoScaleMode=AutoScaleMode.Dpi;
         ClientSize=new Size(650,634); FormBorderStyle=FormBorderStyle.FixedDialog; MaximizeBox=false;
         BackColor=ink; ForeColor=Color.White; Font=new Font("Segoe UI",10);
-        TextAt("BRICKSHIFT    /    TRIMUI BRICK   TG3040                          0.3.0   BETA",22,10,mint);
+        TextAt("BRICKSHIFT    /    TRIMUI BRICK   TG3040                          0.4.0   BETA",22,10,mint);
         TextAt("Установка системы",54,22,Color.White);
         TextAt("01    Карта microSD",115,11,mint);
         drives.DropDownStyle=ComboBoxStyle.DropDownList; Box(drives,28,155,435,36);
@@ -50,7 +50,7 @@ internal class Window : Form {
         TextAt("02    Эмулятор Dreamcast",212,11,mint);
         profile.DropDownStyle=ComboBoxStyle.DropDownList;
         profile.Items.AddRange(new string[]{"Flycastrophe   ·   скорость","Flycastrophe + Flycast2021   ·   выбор на консоли","Flycast2021   ·   совместимость"});
-        profile.SelectedIndex=0;
+        profile.SelectedIndex=1;
         Box(profile,28,249,594,36);
         Box(status,28,301,594,79);status.ForeColor=Color.FromArgb(210,222,235);
         Box(bar,28,384,594,6);
@@ -109,25 +109,7 @@ internal class Window : Form {
             }
         }
     }
-    static string Cache { get {return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"BrickShift","0.1.0");} }
-    static Channel Cached() {
-        string path=Path.Combine(Cache,"cores.txt");
-        return File.Exists(path)?Channel.Parse(File.ReadAllText(path)):new Channel();
-    }
-    async Task<Channel> Latest() {
-        using(var web=new WebClient()) {
-            web.Headers[HttpRequestHeader.UserAgent]="BrickShift/0.3";
-            string data=await web.DownloadStringTaskAsync(new Uri(Channel.Url));
-            Channel c=Channel.Parse(data);
-            if(!c.Versions.ContainsKey(Cached().Hash)) throw new InvalidDataException("Каталог устарел.");
-            Directory.CreateDirectory(Cache);
-            string file=Path.Combine(Cache,"cores.txt");
-            string tmp=file+Guid.NewGuid().ToString("N");
-            File.WriteAllText(tmp,data);
-            if(File.Exists(file)) File.Replace(tmp,file,null); else File.Move(tmp,file);
-            return c;
-        }
-    }
+    static string Cache { get {return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"BrickShift","0.4.0");} }
     bool Confirm(Medium m){
         string message=m.Update?"Обновить загрузчик и систему? Игры, BIOS и сохранения останутся на месте. Не извлекайте карту до конца проверки.":
             "Все разделы и данные на карте будут удалены. Убедитесь, что выбрана нужная microSD.";
@@ -161,22 +143,15 @@ internal class Window : Form {
                 }
                 string kind=new[]{"speed","both","stock"}[profile.SelectedIndex];
                 string file=null;
-                if(mode==2)using(var d=new SaveFileDialog {FileName="BrickShift-0.3.0-"+kind+".img",Filter="Образ microSD|*.img"}){
+                if(mode==2)using(var d=new SaveFileDialog {FileName="BrickShift-0.4.0-"+kind+".img",Filter="Образ microSD|*.img"}){
                     if(d.ShowDialog(this)!=DialogResult.OK)return;
                     if(File.Exists(d.FileName) || new DriveInfo(Path.GetPathRoot(d.FileName)).DriveType!=DriveType.Fixed)
                         throw new IOException("Выберите новое имя на локальном диске ПК.");
                     file=d.FileName;
                 }
                 if(mode==1 && !Confirm(m)){Hint();return;}
-                var feed=Cached();
-                if(kind!="stock"){
-                    status.Text="Проверка обновлений Flycastrophe…";
-                    try{feed=await Latest();}catch(WebException){
-                        if(MessageBox.Show(this,"Каталог недоступен. Использовать версию "+feed.Version+"?",Text,MessageBoxButtons.YesNo)!=DialogResult.Yes){Hint();return;}
-                    }
-                }
                 temp=Path.Combine(file==null?Cache:Path.GetDirectoryName(file),Guid.NewGuid().ToString("N")+".img");
-                string digest=await fw.Prepare(kind,feed,temp);
+                string digest=await fw.Prepare(kind,temp);
                 if(file!=null) {
                     File.Move(temp,file);temp=null;
                     status.Text="Готово. Локальный образ с выбранным ядром и драйверами:\n"+file;

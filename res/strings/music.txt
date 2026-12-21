@@ -32,17 +32,17 @@ ru = Громкость
 
 [music.builtin]
 note = Menu Music's row: whether ZyperOS's own tracks play along with yours. On or Off.
-en = ZyperOS Tracks
-zh-Hans = ZyperOS 曲目
-es = Pistas de ZyperOS
-pt-BR = Faixas do ZyperOS
-fr = Pistes ZyperOS
-de = ZyperOS-Titel
-ja = ZyperOS の曲
-it = Tracce di ZyperOS
-vi = Nhạc ZyperOS
-ko = ZyperOS 음악
-ru = ZyperOS Следы
+en = BrickShift Tracks
+zh-Hans = BrickShift 曲目
+es = Pistas de BrickShift
+pt-BR = Faixas do BrickShift
+fr = Pistes BrickShift
+de = BrickShift-Titel
+ja = BrickShift の曲
+it = Tracce di BrickShift
+vi = Nhạc BrickShift
+ko = BrickShift 음악
+ru = BrickShift Следы
 
 [music.track]
 note = Menu Music's row: Shuffle, or one track over and over
@@ -130,23 +130,23 @@ ru = Никаких следов
 
 [music.mine_and_builtin]
 note = A note under the rows: how many of the card's own tracks play (those in its Menu Music folder), then how many of ZyperOS's. Plural by the first number.
-en.one = %d of yours, %d ZyperOS
-en.other = %d of yours, %d ZyperOS
-zh-Hans = 你的 %d 首，ZyperOS %d 首
-es.one = %d tuya, %d de ZyperOS
-es.other = %d tuyas, %d de ZyperOS
-pt-BR.one = %d sua, %d do ZyperOS
-pt-BR.other = %d suas, %d do ZyperOS
-fr.one = %d des vôtres, %d de ZyperOS
-fr.other = %d des vôtres, %d de ZyperOS
-de.one = %d eigener, %d von ZyperOS
-de.other = %d eigene, %d von ZyperOS
-ja = 自分の曲 %d 曲、ZyperOS %d 曲
-it.one = %d tua, %d di ZyperOS
-it.other = %d tue, %d di ZyperOS
-vi = %d bài của bạn, %d của ZyperOS
-ko = 내 음악 %d · ZyperOS %d
-ru = %d из ваших, %d ZyperOS
+en.one = %d of yours, %d BrickShift
+en.other = %d of yours, %d BrickShift
+zh-Hans = 你的 %d 首，BrickShift %d 首
+es.one = %d tuya, %d de BrickShift
+es.other = %d tuyas, %d de BrickShift
+pt-BR.one = %d sua, %d do BrickShift
+pt-BR.other = %d suas, %d do BrickShift
+fr.one = %d des vôtres, %d de BrickShift
+fr.other = %d des vôtres, %d de BrickShift
+de.one = %d eigener, %d von BrickShift
+de.other = %d eigene, %d von BrickShift
+ja = 自分の曲 %d 曲、BrickShift %d 曲
+it.one = %d tua, %d di BrickShift
+it.other = %d tue, %d di BrickShift
+vi = %d bài của bạn, %d của BrickShift
+ko = 내 음악 %d · BrickShift %d
+ru = %d из ваших, %d BrickShift
 
 [music.mine_count]
 note = A note under the rows: how many of the card's own tracks play, ZyperOS's left out

@@ -203,15 +203,15 @@ ru = Сброс
 
 [hotkeys.reset_every]
 note = The question Reset Hotkeys asks on MENU > System > Hotkeys, or with Applies To on Every Game. Wrapped to the panel.
-en = Put back ZyperOS's hotkeys for every game?
-zh-Hans = 恢复所有游戏的 ZyperOS 默认快捷键？
-es = ¿Volver a los atajos de ZyperOS en todos los juegos?
-pt-BR = Voltar aos atalhos do ZyperOS em todos os jogos?
-fr = Remettre les raccourcis de ZyperOS pour tous les jeux ?
-de = Die Schnelltasten von ZyperOS für alle Spiele zurückholen?
-ja = すべてのゲームのホットキーを ZyperOS の初期設定に戻しますか？
-it = Ripristinare le scorciatoie di ZyperOS per tutti i giochi?
-vi = Trả phím tắt của ZyperOS cho mọi trò chơi?
+en = Put back BrickShift's hotkeys for every game?
+zh-Hans = 恢复所有游戏的 BrickShift 默认快捷键？
+es = ¿Volver a los atajos de BrickShift en todos los juegos?
+pt-BR = Voltar aos atalhos do BrickShift em todos os jogos?
+fr = Remettre les raccourcis de BrickShift pour tous les jeux ?
+de = Die Schnelltasten von BrickShift für alle Spiele zurückholen?
+ja = すべてのゲームのホットキーを BrickShift の初期設定に戻しますか？
+it = Ripristinare le scorciatoie di BrickShift per tutti i giochi?
+vi = Trả phím tắt của BrickShift cho mọi trò chơi?
 ko = 모든 게임의 단축키를 기본값으로 돌릴까요?
 ru = Вернуть исходные команды для всех игр?
 

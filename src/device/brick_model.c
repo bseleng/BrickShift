@@ -68,7 +68,7 @@ static const td_flat brick_flat = {
 	.margin_x = 6.0f, .margin_top = 4.0f, .margin_bottom = 2.5f,
 	.glass = { 0, 25.4f, 69.6f, 55.6f }, .glass_r = 1.6f,
 	.screen = { 0, 26.4f, 65.0f, 48.8f },
-	.word = "ZyperOS", .word_y = -0.3f,
+	.word = "BrickShift", .word_y = -0.3f,
 	.dpad_arm = 3.5f,
 	.side_out = 0.8f, .side_w = 3.0f, .shoulder_rise = 0.65f, .shoulder_h = 3.6f,
 	.body_hi = 0x4B4F56, .body = 0x3B3E44, .body_lo = 0x2C2E33, .recess_c = 0x26282C,

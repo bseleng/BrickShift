@@ -485,7 +485,7 @@ de = Handheld hinzufügen
 ja = 本体を追加
 it = Aggiungi una console
 vi = Thêm máy cầm tay
-ko = ZyperOS 기기 추가
+ko = BrickShift 기기 추가
 ru = Добавить Handheld
 
 [sync.add_computer]
@@ -555,7 +555,7 @@ de = Suche nach Handhelds
 ja = 本体を探しています
 it = Cerco console
 vi = Đang tìm máy cầm tay
-ko = ZyperOS 기기를 찾는 중
+ko = BrickShift 기기를 찾는 중
 ru = Ищете карманные
 
 [sync.looking_handhelds_line]

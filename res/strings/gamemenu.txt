@@ -642,15 +642,15 @@ ru = Вернуть кнопки %s в %s?
 
 [gamemenu.reset_buttons_all]
 note = Reset Buttons' question while Applies To says the system, wrapped to the confirm panel as Delete Game's is, over gamemenu.reset_buttons_yes and Cancel: %s is the system's name (PlayStation). Every game of it without buttons of its own goes back to ZyperOS's.
-en = Put back ZyperOS's buttons for every %s game?
-zh-Hans = 将所有 %s 游戏恢复为 ZyperOS 的按键？
-es = ¿Volver a los botones de ZyperOS en todos los juegos de %s?
-pt-BR = Voltar aos botões do ZyperOS em todos os jogos de %s?
-fr = Remettre les boutons de ZyperOS pour tous les jeux %s ?
-de = ZyperOS-Tasten für alle %s-Spiele wiederherstellen?
-ja = すべての %s ゲームのボタンを ZyperOS の設定に戻しますか？
-it = Ripristinare i pulsanti di ZyperOS in tutti i giochi %s?
-vi = Trả nút bấm của ZyperOS cho mọi trò chơi %s?
+en = Put back BrickShift's buttons for every %s game?
+zh-Hans = 将所有 %s 游戏恢复为 BrickShift 的按键？
+es = ¿Volver a los botones de BrickShift en todos los juegos de %s?
+pt-BR = Voltar aos botões do BrickShift em todos os jogos de %s?
+fr = Remettre les boutons de BrickShift pour tous les jeux %s ?
+de = BrickShift-Tasten für alle %s-Spiele wiederherstellen?
+ja = すべての %s ゲームのボタンを BrickShift の設定に戻しますか？
+it = Ripristinare i pulsanti di BrickShift in tutti i giochi %s?
+vi = Trả nút bấm của BrickShift cho mọi trò chơi %s?
 ko = 모든 %s 게임의 버튼을 기본값으로 돌릴까요?
 ru = Сбросить кнопки для всех игр %s?
 

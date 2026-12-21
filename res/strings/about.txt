@@ -4,16 +4,16 @@
 
 [about.heading]
 note = The heading of About's first two pages.
-en = About ZyperOS
-zh-Hans = 关于 ZyperOS
-es = Acerca de ZyperOS
-pt-BR = Sobre o ZyperOS
-fr = À propos de ZyperOS
-de = Über ZyperOS
-ja = ZyperOS について
-it = Informazioni su ZyperOS
-vi = Giới thiệu ZyperOS
-ko = ZyperOS 정보
+en = About BrickShift
+zh-Hans = 关于 BrickShift
+es = Acerca de BrickShift
+pt-BR = Sobre o BrickShift
+fr = À propos de BrickShift
+de = Über BrickShift
+ja = BrickShift について
+it = Informazioni su BrickShift
+vi = Giới thiệu BrickShift
+ko = BrickShift 정보
 ru = О BrickShift
 
 [about.version]
