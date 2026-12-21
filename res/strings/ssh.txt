@@ -13,7 +13,7 @@ ja = 待機中
 it = In attesa
 vi = Đang chờ
 ko = 대기 중
-ru = Ждать
+ru = Ожидание
 
 [ssh.signed_in]
 note = How many are signed in over SSH right now
@@ -33,7 +33,7 @@ it.one = %d connesso
 it.other = %d connessi
 vi = %d đã đăng nhập
 ko = %d명 로그인
-ru = %d подписанный
+ru = Подключений — %d
 
 [ssh.dev_image]
 note = A development image runs its own SSH, so this one does not start
@@ -47,7 +47,7 @@ ja = 開発用イメージ
 it = Immagine di sviluppo
 vi = Bản phát triển
 ko = 개발용 이미지
-ru = Изображение Dev
+ru = Сборка для разработчиков
 
 [ssh.locked]
 note = Five wrong PINs: SSH stops until the screen opens again
@@ -61,7 +61,7 @@ ja = ロック中
 it = Bloccato
 vi = Đã khóa
 ko = 잠김
-ru = Запертый
+ru = Заблокировано
 
 [ssh.not_with_wifi]
 note = review: pt-BR "indisponível com Wi-Fi". SSH over the cable does not run while Wi-Fi is up
@@ -75,7 +75,7 @@ ja = Wi-Fi 使用時は不可
 it = Non con Wi-Fi attivo
 vi = Không khi có Wi-Fi
 ko = Wi-Fi 연결 불가
-ru = Не с тем Wi-Fi
+ru = Без доступа по Wi-Fi
 
 [ssh.needs_key]
 note = SSH over Wi-Fi takes keys only, and the card has none yet, so it does not start

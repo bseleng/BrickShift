@@ -14,7 +14,7 @@ ja = オンにしています…
 it = Attivazione...
 vi = Đang bật...
 ko = 켜는 중...
-ru = Включаю...
+ru = Включение…
 
 [bt.turning_off]
 note = A wait panel under the heading "Bluetooth", after A on the toggle row
@@ -28,7 +28,7 @@ ja = オフにしています…
 it = Disattivazione...
 vi = Đang tắt...
 ko = 끄는 중...
-ru = Выключить...
+ru = Выключение…
 
 [bt.not_up]
 note = The note under the list when Bluetooth was switched on and its stack did not start
@@ -42,7 +42,7 @@ ja = Bluetooth を起動できませんでした
 it = Il Bluetooth non si è attivato
 vi = Bluetooth không khởi động được
 ko = Bluetooth를 켜지 못했습니다
-ru = Bluetooth Не поднимался
+ru = Не удалось включить Bluetooth
 
 [bt.on]
 note = The note under the list after Bluetooth is switched on
@@ -84,7 +84,7 @@ ja = 切断中…
 it = Disconnessione...
 vi = Đang ngắt kết nối...
 ko = 연결 해제 중...
-ru = Отключение...
+ru = Отключение…
 
 [bt.disconnected]
 note = The note under the list after a headset is disconnected
@@ -98,7 +98,7 @@ ja = 切断しました
 it = Disconnesso
 vi = Đã ngắt kết nối
 ko = 연결 해제됨
-ru = Отключенный
+ru = Отключено
 
 [bt.pairing]
 note = A wait panel: a new headset being paired
@@ -112,7 +112,7 @@ ja = ペアリング中…
 it = Associazione...
 vi = Đang ghép nối...
 ko = 페어링 중...
-ru = Спаривание...
+ru = Сопряжение…
 
 [bt.connecting]
 note = A wait panel: a headset being connected
@@ -140,7 +140,7 @@ ja = 接続しました。もう一方はペアリング済みです
 it = Connesso. L'altro auricolare ora è solo associato
 vi = Đã kết nối. Tai nghe kia trở về trạng thái đã ghép nối
 ko = 연결됨. 다른 헤드셋도 등록되었습니다
-ru = Другая гарнитура теперь в паре
+ru = Подключено. Другая гарнитура осталась в списке сопряжённых.
 
 [bt.connected]
 note = The note under the list after a headset is connected
@@ -154,7 +154,7 @@ ja = 接続しました
 it = Connesso
 vi = Đã kết nối
 ko = 연결됨
-ru = Подключенный
+ru = Подключено
 
 [bt.forgetting]
 note = A wait panel: a paired headset being forgotten (unpaired), with X
@@ -168,7 +168,7 @@ ja = 登録解除中…
 it = Dissociazione...
 vi = Đang hủy ghép nối...
 ko = 등록 해제 중...
-ru = Забыть...
+ru = Удаление сопряжения…
 
 [bt.forget_heading]
 note = The heading of the question X asks on a paired headset (bt.forget_ask), as Wi-Fi's Forget asks. A heading, the action.
@@ -182,7 +182,7 @@ ja = ヘッドセットの登録を解除
 it = Dissocia auricolare
 vi = Hủy ghép nối tai nghe
 ko = 헤드셋 등록 해제
-ru = Забудьте о гарнитуре
+ru = Забыть гарнитуру
 
 [bt.forget_ask]
 note = The question X asks on a paired headset, under bt.forget_heading: %s is the headset's name. Cancel and bt.forget under it, the cursor on Cancel. Wrapped to the panel.
@@ -196,7 +196,7 @@ ja = %s の登録を解除しますか？使うにはもう一度ペアリング
 it = Dissociare %s? Associalo di nuovo per usarlo.
 vi = Hủy ghép nối %s? Muốn dùng lại thì phải ghép nối lại.
 ko = %s 등록을 해제할까요? 다시 쓰려면 페어링해야 합니다.
-ru = Забудь. %sСовместите это снова, чтобы использовать.
+ru = Забыть %s? Для подключения потребуется повторное сопряжение.
 
 [bt.forget]
 note = The yes of bt.forget_ask: the headset is unpaired, as bt.forgetting says it. A button, short.
@@ -224,7 +224,7 @@ ja = 登録を解除しました
 it = Dissociato
 vi = Đã hủy ghép nối
 ko = 등록 해제됨
-ru = Забытый
+ru = Сопряжение удалено
 
 [bt.not_unpaired]
 note = The note under the list when forgetting a headset failed
@@ -238,4 +238,4 @@ ja = 登録を解除できませんでした
 it = Impossibile dissociarlo
 vi = Không hủy ghép nối được
 ko = 등록을 해제하지 못했습니다
-ru = Это не было бы несправедливо
+ru = Не удалось удалить сопряжение

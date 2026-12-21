@@ -43,7 +43,7 @@ ja = 低音
 it = Bassi
 vi = Âm trầm
 ko = 저음
-ru = Басс
+ru = Бас
 
 [eq.voice]
 note = An equalizer preset: words and singing brought forward (the middle notes). As a phone's equalizer names it.
@@ -71,7 +71,7 @@ ja = 高音
 it = Alti
 vi = Âm cao
 ko = 고음
-ru = Трепетать
+ru = Высокие частоты
 
 [eq.custom]
 note = An equalizer preset: the player's own five bands, set on the page's band rows.
@@ -85,7 +85,7 @@ ja = カスタム
 it = Personalizzato
 vi = Tùy chỉnh
 ko = 사용자 설정
-ru = Обычай
+ru = Свой профиль
 
 [eq.note_off]
 note = Under the equalizer's list of presets, for Off: the sound goes out as it is. A sentence.
@@ -99,7 +99,7 @@ ja = フィルターなし。
 it = Nessun filtro.
 vi = Không lọc âm.
 ko = 필터를 적용하지 않습니다.
-ru = Никакого фильтра вообще.
+ru = Звук без обработки.
 
 [eq.note_bass]
 note = Under the equalizer's list of presets, for Bass: more low notes; the handheld's small speaker cannot play the lowest of them, so this preset is for headphones most of all. Two short sentences.
@@ -113,7 +113,7 @@ ja = 低音を強めます。小さなスピーカーではすべては鳴りま
 it = Più bassi. L'altoparlante piccolo non li riproduce tutti.
 vi = Thêm âm trầm. Loa nhỏ không phát hết được.
 ko = 저음을 높입니다. 작은 스피커에서는 일부 소리가 들리지 않을 수 있습니다.
-ru = Более низкие ноты. Маленький оратор не может играть их все.
+ru = Усиливает басы. Встроенный динамик воспроизводит их лишь частично.
 
 [eq.note_voice]
 note = Under the equalizer's list of presets, for Voice: words and singing come forward. A sentence.
@@ -127,7 +127,7 @@ ja = 話し声や歌声が前に出ます。
 it = Parole e canto risaltano.
 vi = Lời nói và giọng hát rõ hơn.
 ko = 대사와 노랫소리를 강조합니다.
-ru = Слова и пение идут вперед.
+ru = Делает речь и вокал отчётливее.
 
 [eq.note_treble]
 note = Under the equalizer's list of presets, for Treble: more of the high notes. A sentence.
@@ -141,7 +141,7 @@ ja = 高音を強めます。
 it = Più alti.
 vi = Thêm âm cao.
 ko = 고음을 높입니다.
-ru = Больше высоких нот.
+ru = Усиливает высокие частоты.
 
 [eq.note_custom]
 note = Under the equalizer's list of presets, for Custom: the player's own five bands, set on the rows under it. A sentence.
@@ -155,5 +155,5 @@ ja = 自分で決めた5つの帯域です。
 it = Le tue cinque bande.
 vi = Năm dải âm của riêng bạn.
 ko = 5개 대역을 직접 조절합니다.
-ru = Собственные пять групп.
+ru = Настройте пять полос вручную.
 

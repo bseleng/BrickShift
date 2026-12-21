@@ -69,7 +69,7 @@ ja = スキャン中…
 it = Scansione...
 vi = Đang quét...
 ko = 검색 중...
-ru = Поиск сетей…
+ru = Сканирование…
 
 # Zyper's pop-up while a start reads the card again (src/libpop.h, DESIGN.md
 # 11.79): its large line, the games found so far over it, and at its end what
@@ -181,7 +181,7 @@ ja = ゲーム一覧に反映しました
 it = Ora negli elenchi giochi
 vi = Đã có trong danh sách
 ko = 현재 게임 목록
-ru = Теперь на полках
+ru = Библиотека обновлена
 
 [library.no_new]
 note = Zyper's pop-up at the read's end, its large line, when it was up and the card had no game the shelves did not show. Under library.as_shown. tight: 700 units
@@ -195,7 +195,7 @@ ja = 新しいゲームはありません
 it = Nessun nuovo gioco
 vi = Không có trò chơi mới
 ko = 새 게임 없음
-ru = Нет новых игр
+ru = Новых игр нет
 
 [library.as_shown]
 note = Zyper's pop-up at the read's end, the small line over library.no_new: the games on the card are the ones the shelves (the lists of games) already show, so they are up to date. tight: 700 units
@@ -209,4 +209,4 @@ ja = カードとゲーム一覧は同じです
 it = Gli elenchi giochi sono aggiornati
 vi = Thẻ nhớ khớp với danh sách
 ko = 카드와 게임 목록이 일치해요
-ru = Карта как полки показывают ее
+ru = Все игры на карте уже в библиотеке

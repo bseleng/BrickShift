@@ -27,7 +27,7 @@ ja = 終わるときはパソコンで取り出してください。
 it = Espellilo sul computer per finire.
 vi = Hãy tháo ổ trên máy tính để kết thúc.
 ko = 끝나면 컴퓨터에서 안전하게 꺼내세요.
-ru = Завершите работу через безопасное извлечение на ПК.
+ru = Для завершения извлеките накопитель на компьютере.
 
 [usbdrive.two_drives]
 note = Under the two tiles on a handheld with a second card slot, when the second card goes to the computer too, as a second drive. The first %s is the system card's drive as the computer names it (ZYPEROS), the second the second card's own name (its label, for example GAMES), or "the second card" (usbdrive.second_card) when it has none. Both stay names, in this order. Up to two balanced lines.
@@ -41,7 +41,7 @@ ja = パソコンに 2 つのドライブ：%s と %s。
 it = Il computer vede due unità: %s e %s.
 vi = Máy tính thấy hai ổ: %s và %s.
 ko = 컴퓨터에 드라이브 두 개가 표시돼요: %s, %s.
-ru = На ПК доступны два диска — %s и %s.
+ru = На компьютере видны два диска — %s и %s.
 
 [usbdrive.second_card]
 note = The second card's drive named in running text when its card has no label of its own: the second %s of usbdrive.two_drives ("The computer sees two drives: ZYPEROS and the second card."). Lower case, as in a sentence; the glossary's Second Card.
@@ -111,7 +111,7 @@ ja = カードは本体に残ります。少しして、もう一度お試しく
 it = Resta sulla console. Riprova tra un momento.
 vi = Thẻ vẫn ở trên máy. Hãy thử lại sau giây lát.
 ko = 카드가 기기에 연결된 상태입니다. 잠시 후 다시 시도하세요.
-ru = Карта используется консолью. Повторите попытку позже.
+ru = Карта пока доступна только на консоли. Попробуйте чуть позже.
 
 [usbdrive.stop]
 note = POWER's button hint at the foot while the card is the computer's: the card is let go safely, then the handheld turns off. Two or three words.
@@ -139,7 +139,7 @@ ja = .
 it = ,
 vi = ,
 ko = .
-ru = ,
+ru = .
 
 [usbdrive.unit_b]
 note = Bytes, the unit after a number ("0 B"). The language's own abbreviation.
@@ -293,7 +293,7 @@ ja = パソコンがまだカードにコピー中かもしれません。
 it = Il computer potrebbe ancora copiare sulla scheda.
 vi = Máy tính có thể vẫn đang chép vào thẻ.
 ko = 컴퓨터에서 카드로 복사 중일 수 있습니다.
-ru = Возможно, компьютер ещё копирует файлы на карту.
+ru = Компьютер может ещё записывать файлы на карту.
 
 [usbdrive.installer]
 note = Under the eject line on Flash Drive, quieter: ZyperOS Installer on the computer puts an update on the card over this mode (docs/updates.md, "Over Flash Drive"). Up to two balanced lines.
@@ -307,4 +307,4 @@ ja = 更新するには、パソコンで BrickShift Installer を開いてく�
 it = Per aggiornare, apri l'installer di BrickShift sul computer.
 vi = Để cập nhật, hãy mở BrickShift Installer trên máy tính.
 ko = 업데이트하려면 컴퓨터에서 BrickShift Installer를 여세요.
-ru = Для обновления откройте BrickShift на ПК.
+ru = Для обновления откройте установщик BrickShift на компьютере.

@@ -83,4 +83,4 @@ ja = ネットワークが応答しなくなりました
 it = La rete ha smesso di rispondere
 vi = Mạng không còn phản hồi
 ko = 네트워크 응답이 끊겼습니다
-ru = Сеть перестала отвечать
+ru = Нет ответа по сети

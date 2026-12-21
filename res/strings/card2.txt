@@ -32,7 +32,7 @@ ja = 2枚目のカード
 it = Seconda scheda
 vi = Thẻ thứ hai
 ko = 두 번째 카드
-ru = Вторая карточка
+ru = Вторая карта
 
 # ---- a card the launcher has not seen: the question, once for each card ----
 
@@ -48,7 +48,7 @@ ja = %s に2枚目のカードがあります
 it = C'è una seconda scheda in %s
 vi = Có thẻ thứ hai trong %s
 ko = %s에 두 번째 카드가 있어요
-ru = Вторая карта находится в %s
+ru = В слоте %s обнаружена вторая карта
 
 [card2.ask_facts]
 note = The question's first sentence: the card's size ("256 GB"), its format ("exFAT") and how many games are on it (card2.ask_games), joined by a middle dot.
@@ -82,7 +82,7 @@ it.one = %d gioco in %s/
 it.other = %d giochi in %s/
 vi = %d trò chơi trong %s/
 ko = %d개 게임 (%s/ 폴더)
-ru = %d игры в %s/
+ru = Игр — %d, папка %s/
 
 [card2.ask_games_top]
 note = The same count when the games are in system folders at the card's top, with no folder of games around them.
@@ -116,7 +116,7 @@ ja = このカードのゲームをライブラリに追加しますか？
 it = Aggiungere i suoi giochi alla libreria?
 vi = Thêm trò chơi trong thẻ vào thư viện?
 ko = 이 카드의 게임을 라이브러리에 추가할까요?
-ru = Добавить игры в библиотеку?
+ru = Добавить игры с неё в библиотеку?
 
 [card2.not_now]
 note = The question's left answer: the card's games do not join now (MENU > System > Storage can add them later). tight
@@ -130,7 +130,7 @@ ja = 今はしない
 it = Non ora
 vi = Để sau
 ko = 나중에
-ru = Не сейчас
+ru = Позже
 
 [card2.add]
 note = The question's right answer, where the cursor starts: the second card's games join the shelves. tight
@@ -144,7 +144,7 @@ ja = ゲームを追加
 it = Aggiungi i giochi
 vi = Thêm trò chơi
 ko = 게임 추가
-ru = Добавьте свои игры
+ru = Добавить игры
 
 # ---- the pop-ups at the top (src/ds/pop.h) ----------------------------------
 
@@ -166,7 +166,7 @@ it.one = %d gioco aggiunto dalla seconda scheda
 it.other = %d giochi aggiunti dalla seconda scheda
 vi = Đã thêm %d trò chơi từ thẻ thứ hai
 ko = 두 번째 카드에서 게임 %d개를 추가했어요
-ru = %d Игры, объединённые со второй карты
+ru = Добавлено игр со второй карты — %d
 
 [card2.pop_unread]
 note = A further line of the pop-up when a second card's games join ("9 games joined from the second card", "Second card ready", "Second card back"): %d is how many of the folders the listing reads the card cannot read (a damaged card's), %s their names joined by ", " as the card spells them ("gba, megadrive"), three at most.
@@ -186,7 +186,7 @@ it.one = %d cartella della scheda non si può leggere: %s
 it.other = %d cartelle della scheda non si possono leggere: %s
 vi = Không đọc được %d thư mục trong thẻ: %s
 ko = 읽을 수 없는 폴더 %d개: %s
-ru = %d папки на нем не могут быть прочитаны: %s
+ru = Не удалось прочитать папки (%d) — %s
 
 [card2.pop_unread_some]
 note = card2.pop_unread when more than three folders cannot be read: %d is how many, always more than three (so the plural in each language), %s the first three's names joined by ", ".
@@ -200,7 +200,7 @@ ja = 読み込めないフォルダが %d 個あります（%s など）
 it = %d cartelle della scheda non si possono leggere, tra cui %s
 vi = Không đọc được %d thư mục trong thẻ, có cả %s
 ko = 읽을 수 없는 폴더 %d개 (예: %s)
-ru = %d Надписи на нем не читаются, %s Среди них есть и те,
+ru = Недоступно папок — %d, в том числе %s
 
 [card2.pop_put_in]
 note = The last line of the pop-up for a second card put in while the handheld runs ("9 games joined from the second card", "Second card back", "Not now"), or the pop-up's one line for a card whose games are not used: the slots share their power, and the system card resets when a card touches the second slot. Never said for a card in at the start. "it" is the second card (feminine in es, fr, de, it; masculine cartão in pt-BR); the handheld is "console" in es, pt-BR, fr, it, "Konsole" in de, "本体" in ja, "掌机" in zh-Hans, as hare.txt has them.
@@ -214,7 +214,7 @@ ja = 次からは本体の電源を切ってから入れてください。
 it = La prossima volta, inseriscila con la console spenta.
 vi = Lần sau, hãy lắp thẻ khi máy đang tắt.
 ko = 다음에는 기기를 끈 상태에서 넣어 주세요.
-ru = В следующий раз положите его с ручной кладкой.
+ru = В следующий раз вставляйте карту при выключенной консоли.
 
 [card2.pop_not_now]
 note = A pop-up after Not Now: the second card's games are not on the shelves; MENU > System > Storage (storage.title's word) can add them.
@@ -228,7 +228,7 @@ ja = 今はしません：あとでストレージから追加できます
 it = Non ora: Archiviazione può aggiungerla dopo
 vi = Để sau: có thể thêm trong Bộ nhớ
 ko = 나중에 저장 공간 메뉴에서 추가할 수 있어요
-ru = Не сейчас: Хранилище может добавить его позже
+ru = Карту можно добавить позже в разделе «Память»
 
 [card2.pop_out]
 note = A pop-up when the second card leaves its slot: its games stay on the shelves, grey.
@@ -242,7 +242,7 @@ ja = 2枚目のカードが抜かれました
 it = Seconda scheda rimossa
 vi = Đã rút thẻ thứ hai
 ko = 두 번째 카드가 빠졌어요
-ru = Вторая карточка
+ru = Вторая карта извлечена
 
 [card2.pop_put_back]
 note = A pop-up when A is pressed on a grey game, one of the second card's while it is out; %s is the slot's name as printed ("TF2").
@@ -256,7 +256,7 @@ ja = 2枚目のカードを %s に戻してください
 it = Rimetti la seconda scheda in %s
 vi = Hãy lắp lại thẻ thứ hai vào %s
 ko = 두 번째 카드를 %s에 다시 넣어 주세요
-ru = Верните вторую карту обратно %s
+ru = Вставьте вторую карту в слот %s
 
 [card2.pop_back]
 note = A pop-up when a second card whose games are used is in its slot again: its games are on the shelves (no longer grey).
@@ -270,7 +270,7 @@ ja = 2枚目のカードが戻りました：ゲームがあります
 it = Seconda scheda di nuovo dentro: i suoi giochi ci sono
 vi = Thẻ thứ hai đã về: trò chơi đã có lại
 ko = 두 번째 카드가 돌아왔어요: 게임을 사용할 수 있어요
-ru = Вторую карту вернули: ее игры в
+ru = Вторая карта на месте. Игры снова доступны
 
 [card2.pop_ready]
 note = A pop-up a moment after the start, when the second card was in its slot: %d is how many of its games joined the shelves.
@@ -290,7 +290,7 @@ it.one = Seconda scheda pronta: %d gioco aggiunto
 it.other = Seconda scheda pronta: %d giochi aggiunti
 vi = Thẻ thứ hai sẵn sàng: đã thêm %d trò chơi
 ko = 두 번째 카드 준비 완료: 게임 %d개 추가
-ru = Вторая открытка готова: %d Игры присоединяются
+ru = Вторая карта готова. Добавлено игр — %d
 
 # ---- a game on the second card -----------------------------------------------
 
@@ -306,7 +306,7 @@ ja = プレイ (カードなし)
 it = Gioca (scheda rimossa)
 vi = Chơi (đã rút thẻ)
 ko = 실행 (카드 없음)
-ru = Играть (открыт)
+ru = Играть (нет карты)
 
 [card2.card]
 note = The game details' row that says which card the game is on: System Card or Second Card (card2.system_card, card2.second_card), on a handheld with two card slots.
@@ -334,4 +334,4 @@ ja = %s (未挿入)
 it = %s (fuori)
 vi = %s (đã rút)
 ko = %s (빠짐)
-ru = %s (вне)
+ru = %s (извлечена)

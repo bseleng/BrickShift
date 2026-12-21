@@ -13,7 +13,7 @@ ja = ロック中
 it = Bloccato
 vi = Đã khóa
 ko = 잠김
-ru = Запертый
+ru = Заблокировано
 
 [mp4.hold_unlock]
 note = The lock screen's panel, under mp4.locked: %s is the pair SELECT + START, drawn as two button glyphs with a + between
@@ -27,7 +27,7 @@ ja = %s 長押しでロック解除
 it = Tieni premuto %s per sbloccare
 vi = Giữ %s để mở khóa
 ko = %s 길게 눌러 잠금 해제
-ru = Держись. %s разблокировать
+ru = Для разблокировки удерживайте %s
 
 [mp4.hold_off]
 note = The lock screen's panel, under mp4.hold_unlock and its bar, only while music or a video plays: POWER held turns the handheld off then, even when MENU > Power Button is Press. %s is the POWER key, drawn as its button glyph. Same words as mp4.hold_unlock and controls.turn_off.
@@ -41,7 +41,7 @@ ja = %s 長押しで電源オフ
 it = Tieni premuto %s per spegnere
 vi = Giữ %s để tắt máy
 ko = %s 길게 눌러 끄기
-ru = Держись. %s выключать
+ru = Для выключения удерживайте %s
 
 [mp4.hint_lock]
 note = The word by the X hint on a video: X locks the screen
@@ -55,7 +55,7 @@ ja = ロック
 it = Blocca
 vi = Khóa
 ko = 잠금
-ru = Замок
+ru = Заблокировать
 
 [mp4.hint_video]
 note = The word by a hint on a video, when the folder has more than one: L1/R1 go to the video before or after
@@ -83,7 +83,7 @@ ja = 大きすぎて、ここでは\nなめらかに再生できません。
 it = Troppo grande per una riproduzione fluida qui.
 vi = Video quá nặng để phát mượt trên máy này.
 ko = 영상이 너무 커서 원활히 재생할 수 없습니다.
-ru = Слишком большой, чтобы играть здесь гладко.
+ru = Разрешение слишком велико для плавного воспроизведения.
 
 [mp4.no_picture]
 note = A notice over a video's black picture box (DESIGN.md 11.14), when nothing on this handheld decodes its picture's format (in the line above: "ProRes · 1920x1080"). The sound plays on. Up to two lines, balanced; Chinese and Japanese set their own break (a line break) where the two lines part.
@@ -97,7 +97,7 @@ ja = この動画の映像は、\nここでは再生できません。
 it = L'immagine di questo video non si può riprodurre qui.
 vi = Hình của video này không phát được trên máy này.
 ko = 이 영상의 화면을 재생할 수 없습니다.
-ru = Фотография этого видео не может воспроизводиться здесь.
+ru = Этот формат видео не поддерживается.
 
 # MP4's music and books (src/main.c): Now Playing, an album's tracks and Album
 # Art. MP4 is the player's name and is never translated. A key legend is
@@ -115,7 +115,7 @@ ja = 第 %d 章 / 全 %d 章
 it = Capitolo %d / %d
 vi = Chương %d / %d
 ko = 챕터 %d / %d
-ru = Глава %d / %d
+ru = Глава %d из %d
 
 [mp4.chapter]
 note = A chapter's name when the book gives it only a number or none: %d is its number
@@ -143,7 +143,7 @@ ja = 一時停止中
 it = In pausa
 vi = Tạm dừng
 ko = 일시 정지
-ru = Задержанный
+ru = Пауза
 
 [mp4.playing]
 note = Now Playing in the Classic look, beside the play mark over the large clock: music is playing (paused and stopped say mp4.paused and mp4.stopped there)
@@ -157,7 +157,7 @@ ja = 再生中
 it = In riproduzione
 vi = Đang phát
 ko = 재생 중
-ru = Играть
+ru = Воспроизведение
 
 [mp4.stopped]
 note = Now Playing, between the two times under the bar: nothing is playing
@@ -171,7 +171,7 @@ ja = 停止中
 it = Interrotto
 vi = Đã dừng
 ko = 정지
-ru = Остановиться
+ru = Остановлено
 
 [mp4.finished]
 note = Now Playing, between the two times under the bar: a book was played to its end
@@ -185,7 +185,7 @@ ja = 再生完了
 it = Terminato
 vi = Đã hết
 ko = 완료
-ru = Закончено
+ru = Завершено
 
 [mp4.next]
 note = Now Playing, the last line beside the cover: %s is what plays next (a song, a chapter or a file)
@@ -199,7 +199,7 @@ ja = 次：%s
 it = A seguire: %s
 vi = Tiếp theo: %s
 ko = 다음: %s
-ru = Следующий: %s
+ru = Далее — %s
 
 [mp4.hint_play]
 note = The word by the A hint on Now Playing, while paused or stopped: A plays
@@ -213,7 +213,7 @@ ja = 再生
 it = Riproduci
 vi = Phát
 ko = 재생
-ru = Играть
+ru = Воспроизвести
 
 [mp4.hint_pause]
 note = The word by the A hint on Now Playing, while playing: A pauses
@@ -241,7 +241,7 @@ ja = 曲
 it = Traccia
 vi = Bài
 ko = 트랙
-ru = Следы
+ru = Дорожка
 
 [mp4.hint_chapter]
 note = The word by a hint on Now Playing, for a book with chapters: L1/R1 go to the chapter before or after
@@ -283,7 +283,7 @@ ja = 巻き戻し/早送り
 it = Scorri
 vi = Tua
 ko = 탐색
-ru = Искать
+ru = Перемотка
 
 [mp4.hint_speed]
 note = The word by a hint on Now Playing, for a book: Y changes the playing speed
@@ -325,7 +325,7 @@ ja = 再生中
 it = In riproduzione
 vi = Đang phát
 ko = 재생 중
-ru = Играть
+ru = Воспроизведение
 
 [mp4.row_paused]
 note = An album's tracks: the value beside the track that is paused (a status, begun with a capital)
@@ -339,7 +339,7 @@ ja = 一時停止中
 it = In pausa
 vi = Tạm dừng
 ko = 일시 정지
-ru = Задержанный
+ru = Пауза
 
 [mp4.paused_note]
 note = An album's tracks, the note under the list while what plays is paused: %s is the title, artist and times ("Song · Artist · 1:26 / 3:40")
@@ -353,7 +353,7 @@ ja = 一時停止中：%s
 it = In pausa: %s
 vi = Tạm dừng: %s
 ko = 일시 정지: %s
-ru = Приостановился: %s
+ru = На паузе — %s
 
 [mp4.art_title]
 note = Album Art (MENU on the music shelf): the heading of its panel, and of the message when there is no network. Covers for albums, from MusicBrainz.
@@ -367,7 +367,7 @@ ja = アルバムアート
 it = Copertine album
 vi = Ảnh album
 ko = 앨범 표지
-ru = Обложка альбома
+ru = Обложки альбомов
 
 [mp4.art_starting]
 note = Album Art: the line under the heading before the first album is asked about
@@ -381,7 +381,7 @@ ja = 開始中
 it = avvio
 vi = đang bắt đầu
 ko = 시작 중
-ru = начинать
+ru = запуск
 
 [mp4.art_all_crisp]
 note = Album Art: the line under the heading when no album needs a cover (every one has a sharp, large one already)
@@ -395,7 +395,7 @@ ja = 全アルバムのアートが鮮明です
 it = Ogni album ha una copertina nitida
 vi = Album nào cũng có ảnh bìa rõ nét
 ko = 모든 앨범에 선명한 표지가 있습니다
-ru = Каждый альбом имеет хрустальную обложку
+ru = У всех альбомов есть обложки высокого качества
 
 [mp4.art_done]
 note = Album Art: the line under the heading when it has finished
@@ -451,7 +451,7 @@ ja = %d 件取得 · %d 件なし
 it = %d trovate · %d non trovate
 vi = %d tìm thấy · %d không thấy
 ko = 찾음 %d · 없음 %d
-ru = %d найденный %d не найдено
+ru = Найдено — %d · Не найдено — %d
 
 [mp4.art_counts_failed]
 note = Album Art: the Covers row's value with failures: covers found, not found, and asks that failed
@@ -465,5 +465,5 @@ ja = %d 件取得 · %d 件なし · %d 件失敗
 it = %d trovate · %d non trovate · %d errori
 vi = %d tìm thấy · %d không thấy · %d lỗi
 ko = 찾음 %d · 없음 %d · 실패 %d
-ru = %d найденный %d не найдено; %d неудачный
+ru = Найдено — %d · Не найдено — %d · Ошибок — %d
 

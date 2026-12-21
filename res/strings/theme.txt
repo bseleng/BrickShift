@@ -55,7 +55,7 @@ ja = 昼も夜もライトです。
 it = Chiaro di giorno e di notte.
 vi = Sáng, cả ngày lẫn đêm.
 ko = 항상 밝은 테마를 사용합니다.
-ru = Свет, день и ночь.
+ru = Всегда светлая тема.
 
 [theme.dark_note]
 note = Under Appearance's list, for Dark: what it does. One short line
@@ -69,7 +69,7 @@ ja = 昼も夜もダークです。
 it = Scuro di giorno e di notte.
 vi = Tối, cả ngày lẫn đêm.
 ko = 항상 어두운 테마를 사용합니다.
-ru = Тьма, день и ночь.
+ru = Всегда тёмная тема.
 
 [theme.auto_note]
 note = Under Appearance's list, for Auto: dark in Night Mode's hours (its page's Night From to Until, sysmenu.night_mode's words), light the rest of the day. Two short lines at most; Chinese and Japanese one line
@@ -83,4 +83,4 @@ ja = ナイトモードの時間だけダーク。
 it = Scuro nelle ore della Modalità notte, chiaro di giorno.
 vi = Tối trong giờ của Chế độ ban đêm, sáng vào thời gian còn lại.
 ko = 야간 모드 시간에는 어둡게, 그 외에는 밝게 표시합니다.
-ru = Темнота в ночном режиме, свет в остальное время дня.
+ru = В часы ночного режима включается тёмная тема, в остальное время — светлая.

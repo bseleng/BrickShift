@@ -42,7 +42,7 @@ ja = BrickShift の曲
 it = Tracce di BrickShift
 vi = Nhạc BrickShift
 ko = BrickShift 음악
-ru = BrickShift Следы
+ru = Треки BrickShift
 
 [music.track]
 note = Menu Music's row: Shuffle, or one track over and over
@@ -56,7 +56,7 @@ ja = 曲
 it = Traccia
 vi = Bài nhạc
 ko = 트랙
-ru = Следы
+ru = Трек
 
 [music.popup]
 note = review: Menu Music's row: whether Zyper says each new song's name on the shelf
@@ -70,7 +70,7 @@ ja = 曲名ポップアップ
 it = Avviso brano
 vi = Thông báo bài hát
 ko = 곡 알림
-ru = Песня Pop-up
+ru = Уведомление о треке
 
 [music.playing]
 note = Menu Music's row: what plays now; A on it is the next track
@@ -84,7 +84,7 @@ ja = 再生中
 it = In riproduzione
 vi = Đang phát
 ko = 재생 중
-ru = Играть
+ru = Сейчас играет
 
 [music.shuffle]
 note = Track's value: every track, in a random order
@@ -98,7 +98,7 @@ ja = シャッフル
 it = Casuale
 vi = Ngẫu nhiên
 ko = 무작위 재생
-ru = Перетасовка
+ru = Вперемешку
 
 [music.nothing]
 note = Playing's value when nothing plays. Begun with a capital.
@@ -112,7 +112,7 @@ ja = なし
 it = Niente
 vi = Không có gì
 ko = 없음
-ru = Ничего.
+ru = Ничего
 
 [music.no_tracks]
 note = MENU > Menu Music's value when the folder has no tracks. Begun with a capital.
@@ -126,7 +126,7 @@ ja = 曲なし
 it = Nessuna traccia
 vi = Chưa có bài
 ko = 곡 없음
-ru = Никаких следов
+ru = Нет треков
 
 [music.mine_and_builtin]
 note = A note under the rows: how many of the card's own tracks play (those in its Menu Music folder), then how many of ZyperOS's. Plural by the first number.
@@ -146,7 +146,7 @@ it.one = %d tua, %d di BrickShift
 it.other = %d tue, %d di BrickShift
 vi = %d bài của bạn, %d của BrickShift
 ko = 내 음악 %d · BrickShift %d
-ru = %d из ваших, %d BrickShift
+ru = Ваших треков — %d, встроенных — %d
 
 [music.mine_count]
 note = A note under the rows: how many of the card's own tracks play, ZyperOS's left out
@@ -166,7 +166,7 @@ it.one = %d traccia tua
 it.other = %d tracce tue
 vi = %d bài của bạn
 ko = 내 음악 %d곡
-ru = %d Ваши следы
+ru = Ваших треков — %d
 
 [music.put_files]
 note = The note under the rows while none of the card's own tracks play: what to put where. %s is Menu Music, the folder at the top of the card: its name on the card, never translated. Short: the note sits in one line of the panel.
@@ -180,4 +180,4 @@ ja = MP3 か OGG を %s へ
 it = Metti MP3 o OGG in %s
 vi = Thêm MP3/OGG vào %s
 ko = %s에 MP3·OGG 추가
-ru = Добавить MP3 или OGG %s
+ru = Скопируйте MP3 или OGG в %s

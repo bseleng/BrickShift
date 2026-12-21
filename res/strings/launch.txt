@@ -41,7 +41,7 @@ ja = Bios/%s（%s）を削除すると %s が使われます
 it = Bios/%s è di %s; eliminalo per usare %s
 vi = Bios/%s có %s; hãy xóa nó để dùng %s
 ko = Bios/%s 크기: %s·삭제하면 %s 사용 가능
-ru = Bios/%s — %s. Удалите для использования %s
+ru = Bios/%s — %s. Чтобы использовать %s, удалите этот файл
 
 [launch.bios_bytes]
 note = A size under 1 KB in launch.bios_size: how many bytes a firmware file has ("0 bytes", "10 bytes"). French writes octets
@@ -75,7 +75,7 @@ ja = Bios/%s を修正しました（元のファイルは残してあります�
 it = Bios/%s corretto, l'originale è conservato
 vi = Đã sửa Bios/%s, bản gốc vẫn được giữ
 ko = Bios/%s 수정됨, 원본은 보관돼요
-ru = Bios/%s исправлен, оригинал сохранён
+ru = Файл Bios/%s исправлен, оригинал сохранён
 
 [launch.bios_fixed_many]
 note = launch.bios_fixed when more than one firmware file was fixed at once: how many, then that the originals are kept. Keep it short
@@ -95,7 +95,7 @@ it.one = %d file firmware corretto, l'originale è conservato
 it.other = %d file firmware corretti, gli originali sono conservati
 vi = Đã sửa %d tệp firmware, bản gốc vẫn được giữ
 ko = 펌웨어 파일 %d개 수정됨, 원본은 보관돼요
-ru = Исправлено файлов прошивки — %d. Оригиналы сохранены
+ru = Исправлено файлов BIOS — %d. Оригиналы сохранены
 
 [launch.game_empty]
 note = A message under the game's name when the game's own file on the card is 0 bytes (a copy that failed, a placeholder): the shelf says so instead of starting a core that would crash on it
@@ -165,7 +165,7 @@ ja = %s を読み込めませんでした（64 ビット ARM Linux 用ではあ�
 it = Impossibile caricare %s: non è una versione per Linux ARM a 64 bit
 vi = Không tải được %s: đây không phải bản dựng Linux ARM 64-bit
 ko = %s 로드 실패: 64비트 ARM Linux 빌드가 아닙니다
-ru = %s требует сборки Linux ARM64
+ru = Не удалось загрузить %s. Нужна версия для Linux ARM64
 
 [launch.core_library]
 note = A message under the game's name when its core would not load because a library it needs (a file with .so in its name) is not on the system: the core's file name and the library's file name (libfoo.so.2), both never translated. Drawn on up to five lines

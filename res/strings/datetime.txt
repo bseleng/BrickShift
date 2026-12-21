@@ -27,7 +27,7 @@ ja = Wi-Fi 接続時に時計を自動で合わせます
 it = Il Wi-Fi imposta l'ora quando è connesso
 vi = Wi-Fi sẽ chỉnh đồng hồ khi có kết nối
 ko = Wi-Fi 연결 시 시간을 맞춥니다
-ru = Wi-Fi Часы устанавливаются при подключении
+ru = При подключении к Wi-Fi время синхронизируется
 
 [datetime.auto_note]
 note = The message as Time Zone is set to Auto: to find the zone, the handheld asks an internet service (ipwho.is), which sees its public address. One short sentence, on up to two lines
@@ -41,4 +41,4 @@ ja = 自動は現在地をオンラインで調べます
 it = Automatico chiede online dove ti trovi
 vi = Tự động sẽ hỏi một dịch vụ trực tuyến bạn đang ở đâu
 ko = 자동 설정은 온라인으로 위치를 확인합니다
-ru = Авто запрашивает онлайн-сервис, где вы находитесь
+ru = Автовыбор часового пояса использует онлайн-сервис

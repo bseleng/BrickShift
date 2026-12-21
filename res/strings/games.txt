@@ -27,7 +27,7 @@ ja = プレイ時間 %s
 it = Tempo di gioco: %s
 vi = Đã chơi %s
 ko = 플레이 %s
-ru = Сыграно %s
+ru = В игре %s
 
 [games.achievements]
 note = Under the game's name: achievements earned of the game's set (Achievements 4 / 54)
@@ -41,7 +41,7 @@ ja = 実績 %d / %d
 it = Obiettivi %d / %d
 vi = Thành tích %d / %d
 ko = 도전 과제 %d / %d
-ru = Достижения %d / %d
+ru = Достижения · %d из %d
 
 [games.resume]
 note = The hint by A: it goes on from where the game was left

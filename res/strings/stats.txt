@@ -14,7 +14,7 @@ ja = 全期間
 it = Da sempre
 vi = Mọi lúc
 ko = 전체 기간
-ru = Все время
+ru = За всё время
 
 [stats.this_year]
 note = The play time screen's window
@@ -98,7 +98,7 @@ ja = %ld 秒
 it = %lds
 vi = %lds
 ko = %ld초
-ru = %lds
+ru = %ld с
 
 [stats.mins_secs]
 note = A time played under an hour (7m 12s). tight
@@ -112,7 +112,7 @@ ja = %ld 分 %ld 秒
 it = %ldm %lds
 vi = %ldp %lds
 ko = %ld분 %ld초
-ru = %ldм %lds
+ru = %ld мин %ld с
 
 [stats.hours_mins]
 note = A time played of an hour or more (12h 34m). tight
@@ -126,7 +126,7 @@ ja = %ld 時間 %ld 分
 it = %ldh %ldm
 vi = %ldh %ldp
 ko = %ld시간 %ld분
-ru = %ldh %ldм
+ru = %ld ч %ld мин
 
 [stats.today]
 note = When a game was last played: today. Lowercase. tight
@@ -168,7 +168,7 @@ ja = %ld 日前
 it = %ld g fa
 vi = %ld ngày trước
 ko = %ld일 전
-ru = %ldдавным-давно
+ru = %ld дн. назад
 
 [stats.weeks_ago]
 note = When a game was last played: 1 to 8 weeks ago (2w ago), so a short unit with no plural. tight
@@ -182,7 +182,7 @@ ja = %ld 週前
 it = %ld sett. fa
 vi = %ld tuần trước
 ko = %ld주 전
-ru = %ldкогда-то
+ru = %ld нед. назад
 
 [stats.months_ago]
 note = When a game was last played: 2 months ago or more (3mo ago). tight
@@ -196,4 +196,4 @@ ja = %ld か月前
 it = %ld mesi fa
 vi = %ld tháng trước
 ko = %ld개월 전
-ru = %ldМоу
+ru = %ld мес. назад

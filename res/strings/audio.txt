@@ -14,7 +14,7 @@ ja = スピーカー
 it = Altoparlante
 vi = Loa
 ko = 스피커
-ru = Спикер
+ru = Динамик
 
 [audio.wired]
 note = Audio Output's value: headphones on the jack
@@ -28,7 +28,7 @@ ja = 有線
 it = Cuffie con filo
 vi = Tai nghe dây
 ko = 유선
-ru = Проводной
+ru = Проводные наушники
 
 [audio.bluetooth]
 note = review: Audio Output's value: a Bluetooth headset. As the glossary writes it: 蓝牙 in zh, where the MENU row keeps Bluetooth; the name's capital elsewhere, where English's value is lowercase.
@@ -70,7 +70,7 @@ ja = ステレオ
 it = Stereo
 vi = Stereo
 ko = 스테레오
-ru = Стереотип
+ru = Стерео
 
 [audio.mono]
 note = Audio Channels' value: both channels as one, in both ears
@@ -98,7 +98,7 @@ ja = モノラル（左）
 it = Mono sinistra
 vi = Mono trái
 ko = 왼쪽 모노
-ru = Моно ушел
+ru = Моно слева
 
 [audio.mono_right]
 note = Audio Channels' value: mono in the right ear only
@@ -112,4 +112,4 @@ ja = モノラル（右）
 it = Mono destra
 vi = Mono phải
 ko = 오른쪽 모노
-ru = Моно правильно
+ru = Моно справа

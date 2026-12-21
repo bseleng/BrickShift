@@ -240,7 +240,7 @@ ja = 24 時間表示
 it = 24 ore
 vi = 24 giờ
 ko = 24시간제
-ru = 24 часа
+ru = 24-часовой
 
 [sysmenu.clock_12h]
 note = Clock's value
@@ -254,7 +254,7 @@ ja = 12 時間表示
 it = 12 ore
 vi = 12 giờ
 ko = 12시간제
-ru = 12 часов
+ru = 12-часовой
 
 [sysmenu.auto_off]
 note = A MENU row: the handheld turns itself off after this long with nothing pressed
@@ -380,7 +380,7 @@ ja = 充電上限
 it = Limite di carica
 vi = Giới hạn sạc
 ko = 충전 한도
-ru = Лимит заряда
+ru = Ограничение заряда
 
 [sysmenu.side_lights]
 note = A MENU row: what the handheld's LEDs show
@@ -534,7 +534,7 @@ ja = ホームのシステム
 it = Sistemi in Home
 vi = Hệ máy trên màn hình chính
 ko = 홈의 시스템
-ru = Системы на главной
+ru = Системы на главном экране
 
 [sysmenu.home_systems_all]
 note = Home Systems' value when every shelf is on the home. Short, as a value is
@@ -604,7 +604,7 @@ ja = バッテリーアイコン
 it = Icona della batteria
 vi = Biểu tượng pin
 ko = 배터리 표시
-ru = Значок батареи
+ru = Индикатор заряда
 
 [sysmenu.battery_bars]
 note = Battery Icon's value: the mark alone, its bars
@@ -646,7 +646,7 @@ ja = 残り時間
 it = Tempo
 vi = Thời gian còn lại
 ko = 남은 시간
-ru = Осталось времени
+ru = Оставшееся время
 
 [sysmenu.appearance]
 note = A MENU row: Light, Dark or Auto
@@ -716,7 +716,7 @@ ja = チュートリアルを見る
 it = Mostra tutorial
 vi = Xem hướng dẫn
 ko = 사용 안내
-ru = Показать обучение
+ru = Пройти обучение
 
 [sysmenu.developer]
 note = A MENU row on a development image
@@ -744,7 +744,7 @@ ja = 開発者ツール
 it = Strumenti sviluppatore
 vi = Công cụ nhà phát triển
 ko = 개발자 도구
-ru = Для разработчика
+ru = Инструменты разработчика
 
 [sysmenu.update]
 note = A MENU row, and the heading of the notice over a game that says an update is there. tight: the row's value beside it is the news (update.value_available, update.value_restart_update, update.value_restart_back, update.value_downloading), and a row's label and its value share the panel's 864 units, so the glossary's short form of System Update where the feature's whole name leaves a value no room (es "Actualización del sistema" is 601 units, which leaves 227 for "0.1.1 disponible"'s 358). The page's own heading is updatepage.title, the whole name
@@ -900,7 +900,7 @@ ja = 暖色の強さ
 it = Intensità notturna
 vi = Độ ấm ban đêm
 ko = 야간 색온도
-ru = Теплота цвета
+ru = Теплота оттенка
 
 [sysmenu.theme]
 note = A MENU row: the accent, background tones, corners and Zyper
@@ -1140,7 +1140,7 @@ ja = なめらか
 it = Fluida
 vi = Mượt
 ko = 부드럽게
-ru = Плавно
+ru = Плавность
 
 [sysmenu.pace_exact]
 note = Timing's other value: the game at the console's own speed, for timers and rhythm, with a frame shown twice about every 3 seconds
@@ -1154,7 +1154,7 @@ ja = 正確
 it = Esatta
 vi = Chính xác
 ko = 정확하게
-ru = Точно
+ru = Точность
 
 [sysmenu.pace_smooth_note]
 note = What Smooth does, under the picture beside Timing's list (sysmenu.pace_smooth): a new game frame each screen refresh, so motion is even, the game a little faster than the console. Six short lines at most in a narrow column, about 70 letters: keep it short, no long words
@@ -1252,7 +1252,7 @@ ja = 実機の速さ。リズムやタイマー向け：ときどき1フレー�
 it = La velocità della console, per ritmo e tempi: a volte un fotogramma si ripete.
 vi = Đúng tốc độ của máy gốc, cho đồng hồ và nhịp điệu: thỉnh thoảng một khung bị lặp.
 ko = 타이머·리듬을 위해 원래 속도를 유지합니다. 가끔 프레임이 반복됩니다.
-ru = Скорость оригинальной консоли для таймеров и ритм-игр. Иногда кадр повторяется.
+ru = Игра идёт с исходной скоростью. Это важно для таймеров и ритм-игр. Иногда кадр повторяется.
 
 [sysmenu.sort_by]
 note = A system menu row: the shelf's order
@@ -1295,7 +1295,7 @@ ja = フォルダを再スキャン
 it = Ripeti scansione cartella
 vi = Quét lại thư mục
 ko = 폴더 다시 검색
-ru = Обновить папку
+ru = Пересканировать папку
 
 # ---- MP4's shelf menu (music, audiobooks, videos) ---------------------------
 
@@ -2205,7 +2205,7 @@ ja = 最大
 it = Massimo
 vi = Lớn nhất
 ko = 원래 음량
-ru = На полную
+ru = Полная громкость
 
 [sysmenu.sn_delete]
 note = Video Snaps' last row: delete every snap on the card; its value is the room they take
@@ -2363,7 +2363,7 @@ ja = 確認する
 it = Chiedi
 vi = Hỏi
 ko = 연결 시 묻기
-ru = Спросить
+ru = Спрашивать
 
 [sysmenu.usb_auto]
 note = USB Accessories' value: accessories get power without a question, two seconds after they go in.
@@ -2391,7 +2391,7 @@ ja = アクセサリーにはすぐ給電します。まだ接続していない
 it = Gli accessori ricevono subito corrente. Un computer non collegato riceve circa 2 secondi di corrente prima di essere rilevato.
 vi = Phụ kiện được cấp điện ngay. Máy tính chưa kết nối sẽ được cấp điện khoảng 2 giây cho đến khi được nhận ra.
 ko = 주변기기에 즉시 전원을 공급합니다. PC도 인식되기 전 약 2초간 전원을 받을 수 있습니다.
-ru = Питание подаётся сразу. При подключении ПК консоль подаёт питание и на него, пока не распознает его. Это занимает около двух секунд.
+ru = Питание подаётся сразу. Если подключён ПК, консоль распознает его и отключит питание примерно через две секунды.
 
 [sysmenu.usb_device]
 note = A MENU row at the top while something on the USB port waits for an answer: A asks "What did you plug in?" again for it, so an answer given wrong, or a plug made during a game, can be answered. Title Case in English.

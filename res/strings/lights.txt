@@ -14,7 +14,7 @@ ja = 充電ゲージ
 it = Barra di carica
 vi = Thanh sạc
 ko = 충전 표시줄
-ru = Бар зарядки
+ru = Индикатор зарядки
 
 [lights.low]
 note = An LED Lights row: the lights warn of a low battery
@@ -28,7 +28,7 @@ ja = バッテリー低下
 it = Batteria scarica
 vi = Pin yếu
 ko = 배터리 부족
-ru = Низкая батарея
+ru = Низкий заряд
 
 [lights.battery]
 note = An LED Lights row: the lights show the battery level all the time (the words of the L2+R2 hint, controls.battery)
@@ -42,7 +42,7 @@ ja = バッテリー残量
 it = Livello batteria
 vi = Mức pin
 ko = 배터리 잔량
-ru = Уровень батареи
+ru = Уровень заряда
 
 [lights.level]
 note = An LED Lights row: the lights show the level while it changes
@@ -56,7 +56,7 @@ ja = 音量と明るさ
 it = Volume e luminosità
 vi = Âm lượng và độ sáng
 ko = 음량·밝기
-ru = Объем и яркость
+ru = Громкость и яркость
 
 [lights.done]
 note = review: an LED Lights row: the lights move while files go to or from the card, and flash when a file transfer or a cover fetch ends. Files and covers, with no word for done or moving: the row is both.
@@ -98,7 +98,7 @@ ja = すべてオン
 it = Tutte attive
 vi = Bật hết
 ko = 모두 켜짐
-ru = Всюду
+ru = Всё включено
 
 [lights.some_on]
 note = MENU > LED Lights' value: how many parts are on, 1 to 4 (es, pt-BR, fr: las luces, as luzes, les lumières). tight: 15 bytes at most. English has one form for both.
@@ -146,7 +146,7 @@ ja = グリーンまたはブルー
 it = Verde o blu
 vi = Xanh lá hoặc xanh dương
 ko = 초록 또는 파랑
-ru = Зеленый или синий
+ru = Зелёный или синий
 
 [lights.color_theme]
 note = LED Lights' Color: the first choice, the theme's own accent (MENU > Display > Theme > Accent), followed when that accent changes; the accents' names come after it. A value, begun with a capital. Say it as the glossary's Accent is said, with the theme
@@ -160,7 +160,7 @@ ja = テーマのアクセント
 it = Accento del tema
 vi = Màu nhấn của chủ đề
 ko = 테마 강조색
-ru = Тематический акцент
+ru = Акцентный цвет темы
 
 [lights.effect]
 note = A row of MENU > LED Lights, under Color: how the lights show that color at rest, Off (menu.off_title, as it ships: dark), Steady or Breathe. A opens the list. Title Case in English
@@ -188,7 +188,7 @@ ja = 点灯
 it = Fisso
 vi = Cố định
 ko = 고정
-ru = Стойкий
+ru = Постоянный свет
 
 [lights.breathe]
 note = LED Lights' Effect: the color fading slowly in and out, about one breath in four seconds. A value, begun with a capital
@@ -202,7 +202,7 @@ ja = 呼吸
 it = Respiro
 vi = Nhịp thở
 ko = 숨쉬기
-ru = Дышать
+ru = Пульсация
 
 [lights.off_note]
 note = Under LED Lights' Effect list, for Off: what it does. At most the list's two note lines (760 units each at the menu's size): the panel drops a third
@@ -216,7 +216,7 @@ ja = ほかに表示がないときは消灯します。
 it = Spente quando non mostrano altro.
 vi = Tắt khi không có gì khác hiển thị.
 ko = 다른 표시가 없을 때는 꺼져요.
-ru = Темнота, когда больше ничего не видно.
+ru = Без уведомлений подсветка выключена.
 
 [lights.steady_note]
 note = Under LED Lights' Effect list, for Steady: what it does
@@ -230,7 +230,7 @@ ja = ほかに表示がないとき、その色で点灯します。
 it = Il colore, fisso, quando non mostrano altro.
 vi = Màu đứng yên, khi không có gì khác hiển thị.
 ko = 다른 표시가 없을 때 색이 그대로 켜져요.
-ru = Цвет, когда больше ничего не видно.
+ru = Без уведомлений подсветка горит постоянно.
 
 [lights.breathe_note]
 note = Under LED Lights' Effect list, for Breathe: what it does
@@ -244,7 +244,7 @@ ja = ほかに表示がないとき、その色がゆっくり明滅します。
 it = Il colore, che va e viene piano, quando non mostrano altro.
 vi = Màu sáng dần rồi tối dần, khi không có gì khác hiển thị.
 ko = 다른 표시가 없을 때 색이 천천히 밝아졌다 어두워져요.
-ru = Цвет медленно входит и выходит, когда больше ничего не видно.
+ru = Без уведомлений подсветка плавно загорается и гаснет.
 
 [lights.glow]
 note = A row of MENU > LED Lights, under Effect: how bright every light is, the parts' and the color's alike: Low, Medium (as it ships) or High. A opens the list. Title Case in English; the glossary's brightness
@@ -272,7 +272,7 @@ ja = 低
 it = Bassa
 vi = Thấp
 ko = 낮음
-ru = Низкий
+ru = Низкая
 
 [lights.glow_medium]
 note = LED Lights' Brightness: the middle one, the brightness the lights always had. A value, begun with a capital, agreeing as lights.glow_low does
@@ -286,7 +286,7 @@ ja = 中
 it = Media
 vi = Vừa
 ko = 중간
-ru = Средний
+ru = Средняя
 
 [lights.glow_high]
 note = LED Lights' Brightness: the brightest the handheld's lights are driven (TrimUI's own limit). A value, begun with a capital, agreeing as lights.glow_low does
@@ -300,7 +300,7 @@ ja = 高
 it = Alta
 vi = Cao
 ko = 높음
-ru = Высокий
+ru = Высокая
 
 [lights.glow_note]
 note = Under LED Lights' Brightness list, the same under each choice: what the row is for
@@ -314,7 +314,7 @@ ja = バッテリー表示も含め、ライトが表示するすべてに。
 it = Per tutto ciò che mostrano le luci, anche la batteria.
 vi = Cho mọi thứ đèn hiển thị, cả mức pin.
 ko = 조명이 보여 주는 모든 것에 적용돼요. 배터리 표시도요.
-ru = Для всего, что показывают огни, батарея тоже.
+ru = Общая яркость подсветки и индикатора заряда.
 
 [lights.zone_center]
 note = A row of MENU > LED Lights, under Brightness, On or Off (menu.on_title, menu.off_title), on the TrimUI Smart Pro: the light at the bottom centre, three dots, shows the color at rest or stays dark. Title Case in English
@@ -328,7 +328,7 @@ ja = 中央のライト
 it = Luce centrale
 vi = Đèn giữa
 ko = 가운데 조명
-ru = Центр света
+ru = Центральный индикатор
 
 [lights.zone_top]
 note = A row of MENU > LED Lights, under Brightness, On or Off (menu.on_title, menu.off_title), on the TrimUI Brick Pro: the two lights at the top of its face, between the D-pad and the face buttons, show the color at rest or stay dark. Title Case in English
@@ -342,7 +342,7 @@ ja = 上部のライト
 it = Luci superiori
 vi = Đèn trên
 ko = 위쪽 조명
-ru = Лучшие огни
+ru = Верхние индикаторы
 
 [lights.zone_left]
 note = A row of MENU > LED Lights, On or Off, on the TrimUI Smart Pro and Brick Pro: the ring of lights round the left stick shows the color at rest or stays dark. Title Case in English
@@ -356,7 +356,7 @@ ja = 左スティックのリング
 it = Anello sinistro
 vi = Vòng cần trái
 ko = 왼쪽 스틱 링
-ru = Кольцо левой палки
+ru = Кольцо левого стика
 
 [lights.zone_right]
 note = A row of MENU > LED Lights, On or Off, on the TrimUI Smart Pro and Brick Pro: the ring of lights round the right stick shows the color at rest or stays dark. Title Case in English
@@ -370,7 +370,7 @@ ja = 右スティックのリング
 it = Anello destro
 vi = Vòng cần phải
 ko = 오른쪽 스틱 링
-ru = Кольцо правой палки
+ru = Кольцо правого стика
 
 [lights.zone_back]
 note = A row of MENU > LED Lights, the last, On or Off, on the TrimUI Brick Pro: its lights that are not on its face (TrimUI's rear and middle ones) show the color at rest or stay dark. Title Case in English
@@ -384,4 +384,4 @@ ja = 背面のライト
 it = Luci posteriori
 vi = Đèn mặt sau
 ko = 뒷면 조명
-ru = Задние огни
+ru = Задняя подсветка

@@ -15,7 +15,7 @@ ja = 再起動で更新
 it = Riavvia e installa
 vi = Cần khởi động lại
 ko = 재시작하여 업데이트
-ru = Перезагрузить для обновления
+ru = Перезапустите для обновления
 
 [update.value_restart_back]
 note = MENU's System Update row, its value: going back to the version before waits for a restart. tight: beside sysmenu.update in the panel's 864 units, as update.value_restart_update
@@ -29,7 +29,7 @@ ja = 再起動で戻す
 it = Riavvia e torna
 vi = Khởi động lại để quay về
 ko = 재시작하여 복원
-ru = Перезагрузить, чтобы вернуться
+ru = Перезапустите для отката
 
 [update.value_downloading]
 note = MENU's System Update row, its value while an update downloads. tight: beside sysmenu.update in the panel's 864 units
@@ -43,7 +43,7 @@ ja = ダウンロード中
 it = Download in corso
 vi = Đang tải
 ko = 다운로드 중
-ru = Загрузить
+ru = Загрузка
 
 [update.value_available]
 note = MENU's System Update row, its value: %s is the new version ("0.2.0 available"). tight: beside sysmenu.update in the panel's 864 units
@@ -57,7 +57,7 @@ ja = %s が利用可能
 it = %s disponibile
 vi = Có bản %s
 ko = %s 업데이트 가능
-ru = %s доступный
+ru = Доступна версия %s
 
 [update.unsupported]
 note = The line under the version, on a handheld whose install was made before System Update existed (it may wrap to two lines)
@@ -71,7 +71,7 @@ ja = このシステムにはシステムアップデートが入っていませ
 it = Questo sistema è stato creato senza Aggiornamento di sistema.
 vi = Hệ thống này được tạo khi chưa có Cập nhật hệ thống.
 ko = 이 시스템에는 업데이트 기능이 없습니다.
-ru = Эта система была создана без обновления системы.
+ru = В этой сборке нет встроенного обновления.
 
 [update.unsupported_how]
 note = Where the bar goes, on that handheld: what to do, in up to two lines. One update with the ZyperOS Installer (the computer app that writes a card) switches System Update on
@@ -85,7 +85,7 @@ ja = パソコンで BrickShift Installer を使って一度アップデート�
 it = Aggiorna una volta con l'installer di BrickShift su un computer per attivarlo. Poi gli aggiornamenti arrivano via Wi-Fi.
 vi = Hãy cập nhật một lần bằng BrickShift Installer trên máy tính để bật tính năng này. Sau đó, bản cập nhật sẽ đến qua Wi-Fi.
 ko = PC의 BrickShift Installer로 한 번 업데이트하면 이후에는 Wi-Fi로 업데이트할 수 있습니다.
-ru = Обновление один раз с помощью BrickShift Установщик на компьютере, чтобы включить его. После этого появляются обновления Wi-Fi.
+ru = Один раз обновите систему через установщик BrickShift на ПК. Затем можно обновляться по Wi-Fi.
 
 [update.use_installer]
 note = Where the bar goes: the ZyperOS Installer is the computer app that writes a card
@@ -99,7 +99,7 @@ ja = BrickShift Installer をお使いください。
 it = Usa l'installer di ZyperOS.
 vi = Hãy dùng BrickShift Installer.
 ko = BrickShift Installer를 사용하세요.
-ru = Используйте BrickShift Установщик.
+ru = Используйте установщик BrickShift.
 
 [update.not_looked]
 note = The line under the version before it has ever looked for an update
@@ -113,7 +113,7 @@ ja = まだアップデートを確認していません
 it = Non hai ancora cercato aggiornamenti
 vi = Chưa tìm bản cập nhật
 ko = 아직 업데이트를 확인하지 않았습니다
-ru = Обновлений пока не искали
+ru = Проверки обновлений ещё не было
 
 [update.look]
 note = The A button's label at the foot of the page
@@ -127,7 +127,7 @@ ja = アップデートを確認
 it = Cerca aggiornamenti
 vi = Tìm bản cập nhật
 ko = 업데이트 확인
-ru = Ищите обновления
+ru = Проверить обновления
 
 [update.need_wifi_look]
 note = The line under the version, with no network
@@ -141,7 +141,7 @@ ja = 確認するには Wi-Fi に接続してください。
 it = Connettiti al Wi-Fi per cercare aggiornamenti.
 vi = Hãy kết nối Wi-Fi để tìm bản cập nhật.
 ko = 업데이트 확인을 위해 Wi-Fi에 연결하세요.
-ru = Подключиться к Wi-Fi Чтобы искать обновления.
+ru = Подключитесь к Wi-Fi для проверки обновлений.
 
 [update.looking]
 note = The line under the version while it asks the update server
@@ -155,7 +155,7 @@ ja = アップデートを確認中…
 it = Ricerca di aggiornamenti…
 vi = Đang tìm bản cập nhật…
 ko = 업데이트 확인 중…
-ru = В поисках обновлений...
+ru = Поиск обновлений…
 
 [update.updated_from]
 note = The line under the version just after an update: %s is the version it came from
@@ -169,7 +169,7 @@ ja = %s から更新しました
 it = Aggiornato da %s
 vi = Đã cập nhật từ %s
 ko = 이전 버전: %s
-ru = Обновлено из %s
+ru = Обновлено с версии %s
 
 [update.went_back_from]
 note = review: pt-BR "Revertido de", or "Voltou da versão"? The line under the version just after going back: %s is the version it left
@@ -183,7 +183,7 @@ ja = %s から戻しました
 it = Tornato indietro da %s
 vi = Đã quay về từ %s
 ko = %s에서 이전 버전으로 복원됨
-ru = Возвращался из %s
+ru = Откат с версии %s
 
 [update.up_to_date_checked]
 note = The line under the version: %s is the time it last looked ("9:41 AM")
@@ -197,7 +197,7 @@ ja = 最新です · %s に確認
 it = Aggiornato · verificato alle %s
 vi = Đã mới nhất · kiểm tra lúc %s
 ko = 최신 버전 · 확인 %s
-ru = До настоящего времени · проверено %s
+ru = Установлена последняя версия · проверено %s
 
 [update.up_to_date]
 en = Up to date
@@ -210,7 +210,7 @@ ja = 最新です
 it = Aggiornato
 vi = Đã mới nhất
 ko = 최신 버전
-ru = До настоящего времени
+ru = Установлена последняя версия
 
 [update.look_again]
 note = The A button's label when it is up to date
@@ -224,7 +224,7 @@ ja = もう一度確認
 it = Cerca di nuovo
 vi = Tìm lại
 ko = 다시 확인
-ru = Вновь посмотреть
+ru = Проверить снова
 
 [update.size_system]
 note = The line under the versions for a system update (the system and ZyperOS together): %s is its download size ("120 MB")
@@ -252,7 +252,7 @@ ja = ダウンロード %s · 合計 %s
 it = %s da scaricare · %s in totale
 vi = %s cần tải · tổng %s
 ko = 다운로드 %s · 전체 %s
-ru = %s скачать · %s во всем
+ru = Скачать %s · всего %s
 
 [update.size_download]
 note = The line under the versions: what downloads ("14 MB to download")
@@ -266,7 +266,7 @@ ja = ダウンロード %s
 it = %s da scaricare
 vi = %s cần tải
 ko = 다운로드 %s
-ru = %s скачать
+ru = Скачать %s
 
 [update.size_drive]
 note = The line under the versions for an update ZyperOS Installer put on the card over Flash Drive: %s is its size ("From the computer · 300 MB")
@@ -294,7 +294,7 @@ ja = %llu バイト
 it = %llu byte
 vi = %llu byte
 ko = %llu바이트
-ru = %llu Б
+ru = %llu байт
 
 [update.download]
 note = The A button's label when an update is there
@@ -322,7 +322,7 @@ ja = インストール
 it = Installa
 vi = Cài đặt
 ko = 설치
-ru = Устанавливать
+ru = Установить
 
 [update.need_wifi_download]
 note = Where the bar goes, when an update is there but there is no network
@@ -336,7 +336,7 @@ ja = ダウンロードには Wi-Fi が必要です。
 it = Connettiti al Wi-Fi per scaricare.
 vi = Hãy kết nối Wi-Fi để tải về.
 ko = 다운로드하려면 Wi-Fi에 연결하세요.
-ru = Подключиться к Wi-Fi Чтобы скачать.
+ru = Подключитесь к Wi-Fi для загрузки.
 
 [update.battery_low]
 note = The problem, said in full: %d%% is the battery's percent ("18%")
@@ -350,7 +350,7 @@ ja = バッテリー残量は %d%% です。アップデートをダウンロー
 it = La batteria è al %d%%. Collega il caricabatterie per scaricare l'aggiornamento.
 vi = Pin còn %d%%. Hãy cắm sạc để tải bản cập nhật.
 ko = 배터리 %d%%입니다. 충전기를 연결한 뒤 업데이트를 받으세요.
-ru = Аккумулятор находится в %d%%Подключите зарядное устройство, чтобы загрузить обновление.
+ru = Заряд %d%%. Для загрузки обновления подключите зарядное устройство.
 
 [update.preparing]
 note = Left of the bar: the files are being copied before the download
@@ -378,7 +378,7 @@ ja = %d / %d ファイル
 it = %d di %d file
 vi = %d / %d tệp
 ko = 파일 %d / %d
-ru = %d из %d файлы
+ru = Файлы — %d из %d
 
 [update.downloading]
 note = Left of the bar
@@ -392,7 +392,7 @@ ja = ダウンロード中
 it = Download
 vi = Đang tải
 ko = 다운로드 중
-ru = Загрузить
+ru = Загрузка
 
 [update.of_size]
 note = Right of the bar: what has downloaded of the whole ("6.1 of 14 MB"); the first %s is a number, the second a size
@@ -462,7 +462,7 @@ ja = バックグラウンドで続行
 it = Continua in background
 vi = Chạy nền
 ko = 백그라운드에서 계속
-ru = Продолжить в фоновом режиме
+ru = Продолжить в фоне
 
 [update.stopped]
 note = Left of the bar: a download that was cut short
@@ -476,7 +476,7 @@ ja = 停止
 it = Interrotto
 vi = Đã dừng
 ko = 중단됨
-ru = Остановиться
+ru = Остановлено
 
 [update.continue]
 note = The A button's label: the download that stopped goes on
@@ -504,7 +504,7 @@ ja = インストールと確認が完了
 it = Installato e verificato
 vi = Đã cài và kiểm tra
 ko = 설치·검사 완료
-ru = Устанавливается и проверяется
+ru = Установлено и проверено
 
 [update.downloaded_checked]
 note = The line under the versions: the update is downloaded and checked
@@ -518,7 +518,7 @@ ja = ダウンロードと確認が完了
 it = Scaricato e verificato
 vi = Đã tải và kiểm tra
 ko = 다운로드·검사 완료
-ru = Скачать и проверить
+ru = Скачано и проверено
 
 [update.goes_in_next_start]
 note = Where the bar goes: the update goes in at the next start if not restarted now
@@ -532,7 +532,7 @@ ja = または次回起動時に適用されます。
 it = Oppure si installa al prossimo avvio.
 vi = Hoặc sẽ cài ở lần khởi động sau.
 ko = 다음에 켤 때 적용해도 됩니다.
-ru = Или он вступает в следующий старт.
+ru = Можно дождаться установки при следующем запуске.
 
 [update.restart_now]
 note = The A button's label
@@ -546,7 +546,7 @@ ja = 今すぐ再起動
 it = Riavvia ora
 vi = Khởi động lại ngay
 ko = 지금 재시작
-ru = Перезагрузить сейчас
+ru = Перезапустить сейчас
 
 [update.later]
 note = The B button's label, beside Restart Now
@@ -574,7 +574,7 @@ ja = ダウンロードが完了しませんでした。Wi-Fi を確認して、
 it = Il download non è stato completato. Controlla il Wi-Fi e riprova.
 vi = Tải về chưa xong. Hãy kiểm tra Wi-Fi và thử lại.
 ko = 다운로드가 완료되지 않았습니다. Wi-Fi를 확인하고 다시 시도하세요.
-ru = Скачивание не закончилось. Wi-Fi И попробуй еще раз.
+ru = Загрузка прервалась. Проверьте Wi-Fi и повторите попытку.
 
 [update.try_again]
 note = The A button's label after a problem
@@ -588,7 +588,7 @@ ja = もう一度試す
 it = Riprova
 vi = Thử lại
 ko = 다시 시도
-ru = Попробуйте еще раз
+ru = Повторить
 
 [update.check_again]
 note = The A button's label when the card was too full for the update: it measures the free room again, and downloads if the update fits now
@@ -602,7 +602,7 @@ ja = 再確認
 it = Ricontrolla
 vi = Kiểm tra lại
 ko = 다시 확인
-ru = Проверить еще раз
+ru = Проверить снова
 
 [update.could_not_look]
 note = The line under the version when the update server did not answer
@@ -616,7 +616,7 @@ ja = アップデートを確認できませんでした
 it = Impossibile cercare aggiornamenti
 vi = Không tìm được bản cập nhật
 ko = 업데이트를 확인하지 못했습니다
-ru = Не удалось найти обновления
+ru = Проверить обновления не удалось
 
 [update.no_server]
 note = The problem, said in full
@@ -630,7 +630,7 @@ ja = アップデートサーバーに接続できませんでした。Wi-Fi を
 it = Impossibile raggiungere il server degli aggiornamenti. Controlla il Wi-Fi e riprova.
 vi = Không kết nối được máy chủ cập nhật. Hãy kiểm tra Wi-Fi và thử lại.
 ko = 업데이트 서버에 연결하지 못했습니다. Wi-Fi를 확인하고 다시 시도하세요.
-ru = Не удалось связаться с сервером обновления. Wi-Fi И попробуй еще раз.
+ru = Сервер обновлений недоступен. Проверьте Wi-Fi и повторите попытку.
 
 [update.drive_not_installed]
 note = The line under the version when the update ZyperOS Installer put on the card over Flash Drive was refused and removed (it may wrap to two lines)
@@ -644,7 +644,7 @@ ja = パソコンからの更新はインストールされませんでした
 it = L'aggiornamento dal computer non è stato installato
 vi = Bản cập nhật từ máy tính chưa được cài
 ko = 컴퓨터에서 가져온 업데이트가 설치되지 않았어요
-ru = Обновление с компьютера не было установлено
+ru = Обновление с компьютера не установлено
 
 [update.drive_bad]
 note = The problem said in full, once, when the files ZyperOS Installer put on the card over Flash Drive did not pass the handheld's checks (signature or checksums), so they were removed
@@ -658,7 +658,7 @@ ja = ファイルがチェックを通らなかったため、削除しました
 it = I suoi file non hanno superato i controlli, quindi sono stati eliminati. Copiali di nuovo con l'installer di ZyperOS.
 vi = Các tệp không qua được kiểm tra, nên đã bị xóa. Hãy chép lại bằng BrickShift Installer.
 ko = 파일 검사에 실패해 해당 파일을 지웠어요. BrickShift Installer로 다시 복사하세요.
-ru = Его файлы не прошли проверку, поэтому они были удалены. BrickShift Установщик.
+ru = Файлы не прошли проверку и были удалены. Скопируйте их заново через установщик BrickShift.
 
 [update.card_full]
 note = The problem, said in full
@@ -672,7 +672,7 @@ ja = カードの空き容量が足りません。空きを作ってから、も
 it = La scheda è troppo piena per l'aggiornamento. Libera spazio, poi riprova.
 vi = Thẻ nhớ quá đầy để cập nhật. Hãy dọn chỗ, rồi thử lại.
 ko = 카드 공간이 부족합니다. 공간을 확보한 뒤 다시 시도하세요.
-ru = Карта слишком полная для обновления. Освободите место на ней, а затем попробуйте еще раз.
+ru = На карте мало места для обновления. Освободите место и повторите попытку.
 
 [update.card_needs]
 note = The problem, said in full, when the card has too little free room for the update: the first %s is the room it needs free ("410 MB"), the second what is free now ("230 MB"). A then says Check Again.
@@ -686,7 +686,7 @@ ja = アップデートには、カードに %s の空きが必要です（い�
 it = La scheda deve avere %s liberi per l'aggiornamento e ne ha %s. Libera spazio, poi ricontrolla.
 vi = Thẻ nhớ cần trống %s để cập nhật, hiện có %s. Hãy dọn chỗ, rồi kiểm tra lại.
 ko = 업데이트에 %s가 필요하며 현재 %s가 남았습니다. 공간을 확보하고 다시 확인하세요.
-ru = Карта нуждается %s Бесплатно для обновления и имеет %sОсвободите место, а потом проверьте еще раз.
+ru = Для обновления нужно %s, свободно %s. Освободите место и повторите проверку.
 
 [update.needs_system]
 note = The line under the versions: %s is the new version, which needs a new system too
@@ -700,7 +700,7 @@ ja = %s ではシステムも変更されます
 it = %s cambia anche il sistema
 vi = %s cũng thay đổi hệ thống
 ko = %s는 시스템도 변경합니다
-ru = %s Также изменяется система
+ru = Версия %s также обновит систему
 
 [update.needs_fresh]
 note = The line under the versions: the update is too big for this card's slots
@@ -714,7 +714,7 @@ ja = 新規インストールが必要です
 it = Serve un'installazione da zero
 vi = Cần cài mới
 ko = 새로 설치해야 합니다
-ru = Нужна свежая установка
+ru = Нужна чистая установка
 
 [update.too_big]
 note = The problem, said in full: the card's two system slots are smaller than the new system
@@ -728,7 +728,7 @@ ja = このカードのシステム領域に収まりません。新規インス
 it = Troppo grande per gli slot di sistema di questa scheda. Un'installazione da zero cancella la scheda.
 vi = Quá lớn cho phân vùng hệ thống của thẻ này. Cài mới sẽ xóa sạch thẻ.
 ko = 카드의 시스템 영역에 들어가지 않습니다. 새로 설치하면 카드가 지워집니다.
-ru = Слишком большой для системных слотов этой карты. Новая установка стирает карту.
+ru = Образ не помещается в системные разделы. Чистая установка сотрёт все данные с карты.
 
 [update.going_back_to]
 note = The line under the versions: %s is the version it goes back to at the restart
@@ -742,7 +742,7 @@ ja = %s に戻します
 it = Ritorno a %s
 vi = Sẽ quay về %s
 ko = %s로 복원 예정
-ru = Возвращаясь к %s
+ru = Возврат к версии %s
 
 [update.goes_back_next_start]
 note = Where the bar goes: it goes back at the next start if not restarted now
@@ -756,7 +756,7 @@ ja = または次回起動時に戻ります。
 it = Oppure torna indietro al prossimo avvio.
 vi = Hoặc sẽ quay về ở lần khởi động sau.
 ko = 다음에 켤 때 복원해도 됩니다.
-ru = Или он возвращается в следующем старте.
+ru = Можно дождаться отката при следующем запуске.
 
 [update.rollback_stays]
 note = The problem, said in full, while a Roll Back to the system in the other slot waits for the restart: %s is this ZyperOS folder's version, which stays as it is, as it runs on that system too (the player may expect it to go back with the system)
@@ -770,7 +770,7 @@ ja = BrickShift %s はそのまま残ります。そのシステムでも動作�
 it = BrickShift %s resta: funziona anche su quel sistema.
 vi = BrickShift %s vẫn giữ: nó cũng chạy trên hệ thống đó.
 ko = BrickShift %s는 그 시스템에서도 실행되므로 그대로 유지돼요.
-ru = BrickShift %s И он тоже работает по этой системе.
+ru = BrickShift %s останется. Эта версия совместима с прежней системой.
 
 [update.no_rollback]
 note = The problem, said in full, when Roll Back to the system in the other slot is refused: the first %s is this ZyperOS folder's version, the second the other slot's system, which it does not run on (it needs a newer one)
@@ -784,7 +784,7 @@ ja = BrickShift %s はシステム %s では動作しないため、そこへは
 it = BrickShift %s non funziona sul sistema %s, quindi non si può tornare a quello.
 vi = BrickShift %s không chạy trên hệ thống %s, nên không thể quay về.
 ko = BrickShift %s는 시스템 %s에서 실행되지 않아 그 버전으로 되돌릴 수 없어요.
-ru = BrickShift %s Не работает в системе %sТак что возврата к нему нет.
+ru = BrickShift %s несовместим с системой %s. Откат невозможен.
 
 [update.back_on]
 note = The line under the version: a new version did not start, and %s is the version it is on again
@@ -798,7 +798,7 @@ ja = %s に戻りました
 it = Di nuovo su %s
 vi = Đã về lại %s
 ko = %s로 복원됨
-ru = Назад %s
+ru = Восстановлена версия %s
 
 [update.went_back_itself]
 note = The problem, said in full: the first %s is the version that did not start, the second the one it went back to
@@ -812,7 +812,7 @@ ja = %s が 2 回起動しなかったため、BrickShift は自動で %s に戻
 it = %s non si è avviato due volte, quindi BrickShift è tornato da solo a %s.
 vi = %s hai lần không khởi động được, nên BrickShift tự quay về %s.
 ko = %s 부팅에 두 번 실패하여 자동으로 %s로 복원했습니다.
-ru = %s не начиналось дважды, поэтому BrickShift Вернуться назад на %s Сама по себе.
+ru = После двух неудачных запусков %s BrickShift автоматически вернул версию %s.
 
 [update.back]
 note = The B button's label at the foot of the page
@@ -840,7 +840,7 @@ ja = %s に戻す
 it = Torna a %s
 vi = Quay về %s
 ko = %s로 복원
-ru = Вернуться назад на %s
+ru = Вернуться к версии %s
 
 [update.resumes]
 note = Under the versions on System Update, a download that was cut short (Wi-Fi gone, the handheld turned off) with no Wi-Fi now: it goes on by itself, from where it stopped, once Wi-Fi is back. Up to two balanced lines.
@@ -854,7 +854,7 @@ ja = Wi-Fi が戻ると、止まったところから続きます。
 it = Riprende da dove si è fermato quando torna il Wi-Fi.
 vi = Sẽ tải tiếp từ chỗ dừng khi có lại Wi-Fi.
 ko = Wi-Fi가 연결되면 중단한 곳부터 계속합니다.
-ru = Он идет оттуда, где остановился, когда Wi-Fi Он вернулся.
+ru = Когда Wi-Fi появится, загрузка продолжится с места остановки.
 
 [update.news_available]
 note = Zyper's bubble on the shelf, or a notice over a game, the first time a look finds a new release: %s is its version. Sentence case, no full stop.
@@ -868,7 +868,7 @@ ja = BrickShift %s をダウンロードできます
 it = BrickShift %s è pronto da scaricare
 vi = BrickShift %s sẵn sàng để tải
 ko = BrickShift %s 다운로드 가능
-ru = BrickShift %s Готовы к загрузке
+ru = BrickShift %s можно скачать
 
 [update.news_ready]
 note = Zyper's bubble on the shelf, or a notice over a game, when a download in the background is done and checked: %s is its version. Sentence case, no full stop.
@@ -882,7 +882,7 @@ ja = BrickShift %s をインストールできます
 it = BrickShift %s è pronto da installare
 vi = BrickShift %s sẵn sàng để cài
 ko = BrickShift %s 설치 준비 완료
-ru = BrickShift %s Готовы к установке
+ru = BrickShift %s готов к установке
 
 [update.news_drive]
 note = Zyper's bubble on the shelf, or a notice over a game, the first time the launcher finds an update ZyperOS Installer put on the card over Flash Drive: %s is its version. Short: the bubble's first line breaks onto two at most, and update.news_where under it says where to install it. Sentence case, no full stop.
@@ -896,7 +896,7 @@ ja = BrickShift %s がカードにあります
 it = BrickShift %s è sulla scheda
 vi = BrickShift %s đã có trên thẻ nhớ
 ko = 카드에 BrickShift %s가 있어요
-ru = BrickShift %s находится на карточке
+ru = BrickShift %s на карте
 
 [update.news_where]
 note = The second line of Zyper's bubble (and of the notice over a game) under update.news_available or update.news_ready: where to go, the MENU row by its name there (sysmenu.update, the short form).
@@ -910,7 +910,7 @@ ja = MENU > アップデートを開いてください。
 it = Apri MENU > Aggiornamento.
 vi = Hãy mở MENU > Cập nhật.
 ko = MENU > 시스템 업데이트를 여세요.
-ru = Открыть MENU Обновление системы.
+ru = Откройте MENU > Обновление системы.
 
 [update.channel]
 note = A MENU row under System Update (DESIGN.md 11.17): which releases System Update offers, Stable or Test. Also About ZyperOS's row while it is Test.
@@ -924,7 +924,7 @@ ja = アップデートチャンネル
 it = Canale di aggiornamento
 vi = Kênh cập nhật
 ko = 업데이트 채널
-ru = Обновление канала
+ru = Канал обновлений
 
 [update.channel_stable]
 note = update.channel's value: releases only, as it ships. A named choice, begun with a capital.
@@ -952,7 +952,7 @@ ja = テスト版
 it = Test
 vi = Thử nghiệm
 ko = 테스트판
-ru = Тест
+ru = Тестовый
 
 [update.test_heading]
 note = The heading of the question before Update Channel goes to Test, and its button that does it. Title Case in English, the action, never a question.
@@ -966,7 +966,7 @@ ja = テスト版に切り替え
 it = Passa a Test
 vi = Bật Thử nghiệm
 ko = 테스트판으로 전환
-ru = Переключитесь на тестирование
+ru = Перейти на тестовый
 
 [update.test_ask]
 note = The question under update.test_heading: what the Test channel means. Release candidates come before a release; the player's logs (Settings' log files) help find their bugs; Stable is the other value of update.channel.
@@ -980,7 +980,7 @@ ja = システムアップデートでテスト版（テスター向けのリリ
 it = Aggiornamento di sistema offrirà anche le versioni di prova, le candidate per chi fa i test. Possono avere errori, e i tuoi log aiutano a correggerli. Puoi tornare a Stabile in qualsiasi momento.
 vi = Cập nhật hệ thống sẽ đưa cả bản thử nghiệm, tức bản phát hành sơ bộ cho người thử. Chúng có thể có lỗi, và nhật ký của bạn giúp sửa lỗi. Bạn có thể quay về Ổn định bất cứ lúc nào.
 ko = 테스트용 출시 후보 빌드도 표시합니다. 오류가 있을 수 있으며 로그가 개선에 도움이 됩니다. 언제든 안정판 채널로 돌아갈 수 있습니다.
-ru = Обновление системы также предложит сборки тестов, кандидаты на выпуск тестировщиков. У них могут быть ошибки, и ваши журналы помогут их исправить. Вы можете вернуться в Stable в любое время.
+ru = Будут доступны и тестовые сборки. В них возможны ошибки. Журналы помогают их исправлять. Вернуться на стабильный канал можно в любой момент.
 
 [update.stable_waits]
 note = Where the bar goes, on Stable with a test build installed (%s, "1.1.1-rc.7"): Stable never goes back to an older version, so updates come again once a stable release is newer than it. A message, with a full stop.
@@ -994,7 +994,7 @@ ja = %s はテスト版です。これより新しい安定版が出ると、安
 it = %s è una versione di prova. Gli aggiornamenti stabili tornano con la prima versione stabile più recente.
 vi = %s là bản thử nghiệm. Bản Ổn định sẽ có lại khi có bản ổn định đầu tiên mới hơn nó.
 ko = %s는 테스트판입니다. 그보다 새로운 안정판이 나오면 다시 업데이트를 제공합니다.
-ru = %s Стабильные обновления приходят снова с первым стабильным выпуском, более новым, чем он.
+ru = %s — тестовая сборка. Стабильные обновления возобновятся с выходом более новой стабильной версии.
 
 [update.on_test]
 note = Where the bar goes, on the Test channel while nothing else is said there. A message, with a full stop.
@@ -1008,4 +1008,4 @@ ja = テストチャンネル：テスト版も提供されます。
 it = Canale di prova: vengono offerte anche le versioni di prova.
 vi = Kênh Thử nghiệm: có cả bản thử nghiệm.
 ko = 테스트판 채널: 테스트 빌드도 표시합니다.
-ru = Тестовый канал: также предлагаются тестовые сборки.
+ru = Тестовый канал включает и предварительные сборки.

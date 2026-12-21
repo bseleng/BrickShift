@@ -15,7 +15,7 @@ ja = このカードには更新プログラムがありません。BrickShift I
 it = Questa scheda non ha un programma di aggiornamento. Usa BrickShift Installer.
 vi = Thẻ nhớ này không có chương trình cập nhật. Hãy dùng BrickShift Installer.
 ko = 카드에 업데이트 프로그램이 없습니다. BrickShift Installer를 사용하세요.
-ru = На карте нет программы обновления. Используйте BrickShift на ПК.
+ru = На карте нет программы обновления. Используйте установщик BrickShift.
 
 [sysupdate.no_system_update]
 note = The page: the system on this card cannot update itself. "System Update" is the feature's name (the glossary's). tight: 160 bytes.
@@ -29,7 +29,7 @@ ja = このシステムイメージはシステムアップデートに対応し
 it = Questa immagine di sistema non ha Aggiornamento di sistema. Usa BrickShift Installer.
 vi = Hệ thống này không có Cập nhật hệ thống. Hãy dùng BrickShift Installer.
 ko = 이 시스템 이미지에는 업데이트 기능이 없습니다. BrickShift Installer를 사용하세요.
-ru = Обновление с консоли недоступно. Используйте BrickShift на ПК.
+ru = Этот образ системы не поддерживает обновление. Используйте установщик BrickShift.
 
 [sysupdate.no_release_key]
 note = The page: the system has no key to check an update's signature with. tight: 160 bytes, accents count two.
@@ -43,7 +43,7 @@ ja = まだリリースキーがないため、アップデートを検証でき
 it = Questa immagine non ha ancora una chiave di rilascio e non può verificare gli aggiornamenti. Usa BrickShift Installer.
 vi = Hệ thống này chưa có khóa phát hành, nên không kiểm tra được bản cập nhật. Hãy dùng BrickShift Installer.
 ko = 배포 검증 키가 없어 업데이트의 진위를 확인할 수 없습니다. BrickShift Installer를 사용하세요.
-ru = В сборке нет ключа для проверки обновлений. Используйте BrickShift на ПК.
+ru = В образе нет ключа для проверки подлинности обновления. Используйте установщик BrickShift.
 
 [sysupdate.busy]
 note = The page: an update is running; a file sent now would get in its way.
@@ -71,7 +71,7 @@ ja = この本体のアップデートファイルではありません。
 it = Non è uno dei file di aggiornamento di questa console.
 vi = Đó không phải tệp cập nhật của máy này.
 ko = 이 기기용 업데이트 파일이 아닙니다.
-ru = Этот файл обновления не подходит для консоли.
+ru = Этот файл обновления не подходит для вашей консоли.
 
 [sysupdate.name_too_long]
 note = The page: a file's name too long for the card. Lowercase, as English.
@@ -99,7 +99,7 @@ ja = すでにアップデートを実行中です。
 it = Un aggiornamento è già in corso.
 vi = Đã có bản cập nhật đang chạy.
 ko = 이미 업데이트가 진행 중입니다.
-ru = Обновление уже выполняется.
+ru = Обновление уже идёт.
 
 [sysupdate.send_files_first]
 note = The page: Check or Install before the update's files were sent.
@@ -127,4 +127,4 @@ ja = インストールできるアップデートがありません。
 it = Nessun aggiornamento pronto da installare.
 vi = Chưa có bản cập nhật nào sẵn sàng để cài.
 ko = 설치할 업데이트가 준비되지 않았습니다.
-ru = Нет готовых обновлений.
+ru = Нет обновлений, готовых к установке.
