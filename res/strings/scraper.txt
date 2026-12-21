@@ -48,7 +48,7 @@ it.one = %d mancante
 it.other = %d mancanti
 vi = Thiếu %d
 ko = 없는 항목 %d개
-ru = Отсутствует — %d
+ru = Не хватает — %d
 
 [scraper.on]
 note = The Videos row of the Scraper page's Settings: on (they play on the shelf), then the room the snaps take ("on · 1.2 GB"). A value, begun with a capital.
@@ -180,7 +180,7 @@ ja = 連携済み
 it = Collegato
 vi = Đã liên kết
 ko = 연결됨
-ru = Связанный
+ru = Привязано
 
 [scraper.unlink_account_ask]
 note = A yes/no question when A is pressed on MENU > Connections' ScreenScraper row with an account linked (and on ScreenScraper's page), under scraper.unlink_account_heading.
@@ -222,7 +222,7 @@ ja = 連携を解除
 it = Scollega
 vi = Hủy liên kết
 ko = 연결 해제
-ru = Ссылка
+ru = Отвязать
 
 [scraper.unlinked]
 note = The message after unlinking an account or a key.

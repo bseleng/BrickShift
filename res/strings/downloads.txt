@@ -98,7 +98,7 @@ it.one = %d mancante
 it.other = %d mancanti
 vi = Thiếu %d
 ko = 없는 항목 %d개
-ru = Отсутствует — %d
+ru = Не хватает — %d
 
 [downloads.needs_ss]
 note = The Videos and Names and Details rows' value when no ScreenScraper account is linked: both come only from ScreenScraper. A on the row opens the Connections sign-in. A value, begun with a capital.
@@ -562,7 +562,7 @@ ja = パッケージ画像
 it = Copertina
 vi = Ảnh bìa
 ko = 표지
-ru = Покрытие
+ru = Обложка
 
 [downloads.has_video]
 note = What a game has, in the list under a system's games, and a game's panel's row: its video snap.

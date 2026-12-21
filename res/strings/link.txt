@@ -285,7 +285,7 @@ ja = 通信中
 it = Collegato
 vi = Đã nối
 ko = 연결됨
-ru = Связанный
+ru = Привязано
 
 [link.value_lost]
 note = A value, begun with a capital: the Link Cable row's after the link was lost or the other one left; A opens the page to start again.

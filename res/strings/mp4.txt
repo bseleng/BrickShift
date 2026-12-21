@@ -367,7 +367,7 @@ ja = アルバムアート
 it = Copertine album
 vi = Ảnh album
 ko = 앨범 표지
-ru = Альбом: Art
+ru = Обложка альбома
 
 [mp4.art_starting]
 note = Album Art: the line under the heading before the first album is asked about

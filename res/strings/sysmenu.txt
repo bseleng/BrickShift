@@ -478,7 +478,7 @@ ja = タグなし：Final Fantasy VII
 it = Senza le etichette: Final Fantasy VII
 vi = Không có nhãn: Final Fantasy VII
 ko = 태그 제외: Final Fantasy VII
-ru = Оригинальное название: Final Fantasy VII
+ru = Без меток — Final Fantasy VII
 
 [sysmenu.names_file_note]
 note = What File Name does, under Game Names' list (sysmenu.names_file): each game by its file's whole name, with every tag in brackets (region, revision, disc, version). Two short lines at most: keep the words before the example short, and the example name as it is
@@ -492,7 +492,7 @@ ja = タグもすべて：Final Fantasy VII (USA) (Disc 1)
 it = Con tutte le etichette: Final Fantasy VII (USA) (Disc 1)
 vi = Có mọi nhãn: Final Fantasy VII (USA) (Disc 1)
 ko = 모든 태그 포함: Final Fantasy VII (USA) (Disc 1)
-ru = Final Fantasy VII (США) (диск 1)
+ru = С метками — Final Fantasy VII (USA) (Disc 1)
 
 [sysmenu.order_az]
 note = System Order's value: by name
@@ -590,7 +590,7 @@ ja = システムは 1 つ残ります。
 it = Un sistema resta sulla Home.
 vi = Cần giữ lại một hệ máy.
 ko = 시스템을 하나 이상 남겨 주세요.
-ru = Одна система остается дома.
+ru = Оставьте хотя бы одну систему.
 
 [sysmenu.battery_icon]
 note = A MENU row: how the status corner shows the battery
@@ -604,7 +604,7 @@ ja = バッテリーアイコン
 it = Icona della batteria
 vi = Biểu tượng pin
 ko = 배터리 표시
-ru = Икона батареи
+ru = Значок батареи
 
 [sysmenu.battery_bars]
 note = Battery Icon's value: the mark alone, its bars
@@ -660,7 +660,7 @@ ja = 外観
 it = Aspetto
 vi = Giao diện
 ko = 꾸미기
-ru = Внешний вид
+ru = Оформление
 
 [sysmenu.cheevos]
 note = A row of MENU > Downloads and of the game menus: RetroAchievements' achievements, and the page the row opens. Called Achievements in English, and by each language's own word for them (not Cheevos, RetroAchievements' slang).
@@ -716,7 +716,7 @@ ja = チュートリアルを見る
 it = Mostra tutorial
 vi = Xem hướng dẫn
 ko = 사용 안내
-ru = Показать учебник
+ru = Показать обучение
 
 [sysmenu.developer]
 note = A MENU row on a development image
@@ -744,7 +744,7 @@ ja = 開発者ツール
 it = Strumenti sviluppatore
 vi = Công cụ nhà phát triển
 ko = 개발자 도구
-ru = Инструменты разработчика
+ru = Для разработчика
 
 [sysmenu.update]
 note = A MENU row, and the heading of the notice over a game that says an update is there. tight: the row's value beside it is the news (update.value_available, update.value_restart_update, update.value_restart_back, update.value_downloading), and a row's label and its value share the panel's 864 units, so the glossary's short form of System Update where the feature's whole name leaves a value no room (es "Actualización del sistema" is 601 units, which leaves 227 for "0.1.1 disponible"'s 358). The page's own heading is updatepage.title, the whole name
@@ -816,7 +816,7 @@ ja = サウンド
 it = Audio
 vi = Âm thanh
 ko = 소리
-ru = Звучит
+ru = Звук
 
 [sysmenu.tab_connections]
 note = A MENU tab: Wi-Fi, Bluetooth, USB, File Transfer
@@ -830,7 +830,7 @@ ja = 接続
 it = Connessioni
 vi = Kết nối
 ko = 연결
-ru = Связь
+ru = Подключения
 
 [sysmenu.tab_system]
 note = A MENU tab: date and time, language, battery, storage, updates
@@ -886,7 +886,7 @@ ja = 時間指定
 it = Per orario
 vi = Theo giờ
 ko = 시간에 따라
-ru = По часам
+ru = По расписанию
 
 [sysmenu.night_warmth]
 note = A row of Night Mode's page, under Night Mode, quiet while it is Off: how much warmer Night Mode makes the screen, 1 to 10 (8 as it ships). Its value is the number alone
@@ -900,7 +900,7 @@ ja = 暖色の強さ
 it = Intensità notturna
 vi = Độ ấm ban đêm
 ko = 야간 색온도
-ru = Ночная жара
+ru = Теплота экрана
 
 [sysmenu.theme]
 note = A MENU row: the accent, background tones, corners and Zyper
@@ -958,7 +958,7 @@ ja = コア設定
 it = Impostazioni core
 vi = Cài đặt lõi
 ko = 코어 설정
-ru = Основные настройки
+ru = Настройки ядра
 
 [sysmenu.core_settings_empty]
 note = Core Settings when this core has nothing to configure (no options, or none known yet)
@@ -972,7 +972,7 @@ ja = オプションはありません。
 it = Nessuna opzione.
 vi = Không có tùy chọn.
 ko = 옵션 없음.
-ru = Никаких вариантов.
+ru = Нет параметров.
 
 [sysmenu.core_settings_reset]
 note = Core Settings' last row: puts every option of the running core back to its default for the whole system (a pick of the player's is forgotten). Live only while some option has a pick of its own. Also the heading of its question's panel (the confirm panel Delete Game uses).
@@ -986,7 +986,7 @@ ja = コア設定をリセット
 it = Ripristina impostazioni core
 vi = Đặt lại cài đặt lõi
 ko = 코어 설정 초기화
-ru = Перезагрузка основных настроек
+ru = Сброс настроек ядра
 
 [sysmenu.core_settings_reset_q]
 note = Reset Core Settings' question, wrapped to the confirm panel as Delete Game's is, over sysmenu.core_settings_reset_yes and Cancel: %s is the system's name (PlayStation). Every game of it goes back to the core's settings as ZyperOS sets them.
@@ -1000,7 +1000,7 @@ ja = すべての %s ゲームのコア設定をデフォルトに戻します�
 it = Ripristinare le impostazioni core predefinite in tutti i giochi %s?
 vi = Trả cài đặt lõi về mặc định cho mọi trò chơi %s?
 ko = 모든 %s 게임의 코어 설정을 기본값으로 돌릴까요?
-ru = Верните основные настройки по умолчанию для каждого %s Игра?
+ru = Сбросить настройки ядра для всех игр %s?
 
 [sysmenu.core_settings_reset_after]
 note = Joined after sysmenu.core_settings_reset_q in the same panel: some core options are read only when the game starts, so they change at the in-game menu's Reset (gamemenu.reset, the same word) or the next start.
@@ -1014,7 +1014,7 @@ ja = 一部はリセット後に有効になります。
 it = Alcune valgono solo dopo Riavvia.
 vi = Một số chỉ có hiệu lực sau khi Chơi lại.
 ko = 일부는 다시 시작한 뒤에 적용됩니다.
-ru = Некоторые вступают в силу только после перезагрузки.
+ru = Для части настроек нужен перезапуск игры.
 
 [sysmenu.core_settings_reset_yes]
 note = The yes answer to Reset Core Settings' question, above Cancel: put the options back. Not gamemenu.reset, which starts the game over (a restart in Spanish, Portuguese, German and Italian).
@@ -1070,7 +1070,7 @@ ja = Super Game Boy
 it = Super Game Boy
 vi = Super Game Boy
 ko = Super Game Boy
-ru = Суперигровой мальчик
+ru = Super Game Boy
 
 [sysmenu.sgb_games]
 note = Super Game Boy's value: only the games made for the Super Game Boy start as on one, with their own colors and border
@@ -1084,7 +1084,7 @@ ja = 対応ソフト
 it = I suoi giochi
 vi = Trò chơi hỗ trợ
 ko = 지원 게임만
-ru = Его игры
+ru = Игры для него
 
 [sysmenu.sgb_off_note]
 note = What Off does, under the picture beside Super Game Boy's list (menu.off_title): games start as before, in the shelf's colors and with no border. Six short lines at most in a narrow column, about 70 letters
@@ -1098,7 +1098,7 @@ ja = これまでどおり：この棚の色で、枠はありません。
 it = Come prima: il gioco nei colori dello scaffale, senza cornice.
 vi = Như trước: trò chơi theo màu của danh sách, không có viền.
 ko = 테두리 없이 게임 목록에 설정한 색상으로 표시합니다.
-ru = Как и раньше: игра в цветах полки, без границ.
+ru = Стандартные цвета системы, без рамки.
 
 [sysmenu.sgb_games_note]
 note = What Its Games does, under the picture beside Super Game Boy's list (sysmenu.sgb_games): a game made for the Super Game Boy shows its own colors and its own border, which the game sends itself, so no BIOS file is needed; other games as with Off. Six short lines at most in a narrow column, about 70 letters
@@ -1112,7 +1112,7 @@ ja = 対応ソフトは自分の色と枠で表示されます。BIOS は不要�
 it = Un gioco fatto per lui mostra i suoi colori e la sua cornice. Senza BIOS.
 vi = Trò chơi làm cho Super Game Boy hiện màu và viền riêng. Không cần BIOS.
 ko = 지원 게임은 전용 색상과 테두리를 표시합니다. BIOS는 필요 없습니다.
-ru = Игра, созданная для него, показывает свои собственные цвета и границы. BIOS необходимо.
+ru = Поддерживаемые игры используют свои цвета и рамки. BIOS не требуется.
 
 [sysmenu.pace]
 note = A system menu row, on the GBA, Game Boy, Game Boy Color, Nintendo DS and Genesis shelves: how the games are paced against the screen (sysmenu.pace_smooth or sysmenu.pace_exact). Short: the value column beside it holds "Smooth" or "Exact"
@@ -1126,7 +1126,7 @@ ja = タイミング
 it = Cadenza
 vi = Nhịp khung hình
 ko = 실행 타이밍
-ru = Срок
+ru = Частота кадров
 
 [sysmenu.pace_smooth]
 note = Timing's value, the default on these shelves: one game frame each screen refresh, so motion is even, and the game runs up to 0.6% faster than the console
@@ -1140,7 +1140,7 @@ ja = なめらか
 it = Fluida
 vi = Mượt
 ko = 부드럽게
-ru = Гладкая
+ru = Плавно
 
 [sysmenu.pace_exact]
 note = Timing's other value: the game at the console's own speed, for timers and rhythm, with a frame shown twice about every 3 seconds
@@ -1154,7 +1154,7 @@ ja = 正確
 it = Esatta
 vi = Chính xác
 ko = 정확하게
-ru = Точный
+ru = Точно
 
 [sysmenu.pace_smooth_note]
 note = What Smooth does, under the picture beside Timing's list (sysmenu.pace_smooth): a new game frame each screen refresh, so motion is even, the game a little faster than the console. Six short lines at most in a narrow column, about 70 letters: keep it short, no long words
@@ -1168,7 +1168,7 @@ ja = 更新ごとに新しいフレーム：動きが均一、ゲームは少し
 it = Un fotogramma nuovo a ogni ciclo: moto uniforme, gioco un po' veloce.
 vi = Một khung mới mỗi lần làm mới: chuyển động đều, trò chơi hơi nhanh.
 ko = 화면 갱신마다 새 프레임을 표시합니다. 움직임이 일정하지만 게임이 조금 빨라집니다.
-ru = Каждый новый кадр обновляется: даже движение, игра немного быстрая.
+ru = Новый кадр при каждом обновлении экрана. Игра идёт чуть быстрее.
 
 [sysmenu.card_picture]
 note = A row of the Recents shelf's menu, under View: what each of its cards shows, the game's cover or the screen it was left on. Two values (sysmenu.card_picture_cover, sysmenu.card_picture_screen); A opens them as a list with a picture
@@ -1182,7 +1182,7 @@ ja = ゲームの画像
 it = Immagine
 vi = Hình trên thẻ
 ko = 카드 이미지
-ru = Карточная фотография
+ru = Карточка игры
 
 [sysmenu.card_picture_cover]
 note = Card Picture's first value: each Recents card is the game's cover (box art), as before
@@ -1196,7 +1196,7 @@ ja = パッケージ
 it = Copertina
 vi = Ảnh bìa
 ko = 표지
-ru = Покрытие
+ru = Обложка
 
 [sysmenu.card_picture_screen]
 note = Card Picture's second value: each Recents card is the screen the game was left on, its resume point's picture
@@ -1210,7 +1210,7 @@ ja = 最後の画面
 it = Ultima schermata
 vi = Màn hình cuối
 ko = 마지막 화면
-ru = Последний экран
+ru = Последний кадр
 
 [sysmenu.card_picture_cover_note]
 note = What Cover does, under the picture beside Card Picture's list. Six short lines at most in a narrow column, about 70 letters
@@ -1224,7 +1224,7 @@ ja = 各ゲームのパッケージを表示します（これまでどおり）
 it = Ogni gioco mostra la copertina, come prima.
 vi = Mỗi thẻ là ảnh bìa của trò chơi, như trước.
 ko = 각 카드에 게임 표지를 표시합니다.
-ru = Каждая карточка — это обложка игры, как и раньше.
+ru = На каждой карточке видна обложка игры.
 
 [sysmenu.card_picture_screen_note]
 note = What Last Screen does, under the picture beside Card Picture's list: the screen where the player stopped, the cover small in its corner; a game with no resume point shows its cover. Six short lines at most, about 70 letters
@@ -1238,7 +1238,7 @@ ja = やめたところの画面。隅に小さくパッケージ。
 it = La schermata dove ti sei fermato, la copertina piccola nell'angolo.
 vi = Màn hình nơi bạn dừng, ảnh bìa nhỏ ở góc.
 ko = 종료한 화면을 표시하고 구석에 표지를 작게 넣습니다.
-ru = Экран, на котором вы остановились, обложка небольшая в своем углу.
+ru = Последний кадр игры с маленькой обложкой в углу.
 
 [sysmenu.pace_exact_note]
 note = What Exact does, under the picture beside Timing's list (sysmenu.pace_exact): the console's own speed, for timers and rhythm games, and now and then one frame shown twice. Six short lines at most in a narrow column, about 70 letters: keep it short, no long words
@@ -1252,7 +1252,7 @@ ja = 実機の速さ。リズムやタイマー向け：ときどき1フレー�
 it = La velocità della console, per ritmo e tempi: a volte un fotogramma si ripete.
 vi = Đúng tốc độ của máy gốc, cho đồng hồ và nhịp điệu: thỉnh thoảng một khung bị lặp.
 ko = 타이머·리듬을 위해 원래 속도를 유지합니다. 가끔 프레임이 반복됩니다.
-ru = Собственная скорость консоли, для таймеров и ритма: время от времени кадр повторяется.
+ru = Исходная скорость консоли. Иногда кадр повторяется.
 
 [sysmenu.sort_by]
 note = A system menu row: the shelf's order
@@ -1266,7 +1266,7 @@ ja = 並べ替え
 it = Ordina per
 vi = Sắp xếp theo
 ko = 정렬 기준
-ru = Сортировать по
+ru = Сортировка
 
 [sysmenu.favorites_first]
 note = A system menu row under Sort By, On or Off: the shelf's favorite games ahead of its other games, each part in the Sort By order
@@ -1280,7 +1280,7 @@ ja = お気に入りを先頭に
 it = Preferiti in cima
 vi = Yêu thích lên đầu
 ko = 즐겨찾기 먼저
-ru = Любимые первыми
+ru = Сначала избранное
 
 
 [sysmenu.rescan]
@@ -1295,7 +1295,7 @@ ja = フォルダを再スキャン
 it = Ripeti scansione cartella
 vi = Quét lại thư mục
 ko = 폴더 다시 검색
-ru = Откладка Rescan
+ru = Обновить папку
 
 # ---- MP4's shelf menu (music, audiobooks, videos) ---------------------------
 
@@ -1353,7 +1353,7 @@ ja = 表示
 it = Mostra
 vi = Hiển thị
 ko = 표시
-ru = Шоу
+ru = Показать
 
 [sysmenu.mp4_all]
 note = Show's value: every kind of the card's files on one shelf, albums, audiobooks and videos mixed
@@ -1381,7 +1381,7 @@ ja = 合計
 it = Totale
 vi = Tổng cộng
 ko = 전체
-ru = Итого
+ru = Всего
 
 [sysmenu.mp4_audiobooks]
 note = Show's value
@@ -1451,7 +1451,7 @@ ja = アーティスト
 it = Artista
 vi = Nghệ sĩ
 ko = 아티스트
-ru = Художник
+ru = Исполнитель
 
 [sysmenu.mp4_shuffle]
 note = MP4's menu row: play every song in a random order
@@ -1465,7 +1465,7 @@ ja = すべてシャッフル
 it = Riproduzione casuale
 vi = Phát ngẫu nhiên tất cả
 ko = 전체 무작위 재생
-ru = Перетасовать все
+ru = Перемешать всё
 
 [sysmenu.mp4_look]
 note = MP4's menu row on the music shelf: how Now Playing draws a song (Cover, Classic, Spectrum...); A opens the list, its picture the look under the cursor playing
@@ -1479,7 +1479,7 @@ ja = プレーヤーの見た目
 it = Aspetto del lettore
 vi = Giao diện trình phát
 ko = 플레이어 모양
-ru = Игрок смотрит
+ru = Вид плеера
 
 [sysmenu.look_cover]
 note = Player Look's first choice and the default: the album's cover large beside the song, as Now Playing always was. Begun with a capital
@@ -1493,7 +1493,7 @@ ja = ジャケット
 it = Copertina
 vi = Ảnh bìa
 ko = 표지
-ru = Покрытие
+ru = Обложка
 
 [sysmenu.look_cover_note]
 note = Under Player Look's picture when Cover is under the cursor: one sentence, wrapped in a narrow column
@@ -1507,7 +1507,7 @@ ja = アルバムのジャケットを大きく、曲をその横に表示しま
 it = La copertina dell'album, grande, accanto al brano.
 vi = Ảnh bìa album, cỡ lớn, bên cạnh bài hát.
 ko = 곡 정보 옆에 앨범 표지를 크게 표시합니다.
-ru = Обложка альбома, большая, рядом с песней.
+ru = Большая обложка рядом с названием песни.
 
 [sysmenu.look_cassette]
 note = A Player Look: a cassette tape, its reels turning with the song through its window. Begun with a capital
@@ -1535,7 +1535,7 @@ ja = 曲に合わせてリールが回るカセット。曲が変わると巻き
 it = Una cassetta con le bobine che girano; si riavvolge a ogni brano.
 vi = Một cuộn băng, trục quay theo bài hát. Bài mới sẽ tua lại băng.
 ko = 곡에 맞춰 릴이 돌아갑니다. 다음 곡에서는 되감습니다.
-ru = Кассета, барабаны которой вращаются вместе с песней, новая песня перематывает ее.
+ru = Катушки вращаются во время песни. Новый трек перематывает ленту.
 
 [sysmenu.look_vinyl]
 note = A Player Look: a vinyl record turning on a turntable, the cover as its label, the tonearm on the song. Begun with a capital
@@ -1549,7 +1549,7 @@ ja = レコード
 it = Vinile
 vi = Đĩa than
 ko = 레코드
-ru = Виниловый
+ru = Винил
 
 [sysmenu.look_vinyl_note]
 note = Under Player Look's picture when Vinyl is under the cursor: a narrow column, at most five short lines
@@ -1563,7 +1563,7 @@ ja = ジャケットの色のレコード。アームが今の曲を指します
 it = Un disco del colore della copertina; il braccio segna il brano.
 vi = Đĩa than theo màu ảnh bìa; cần đĩa chỉ vị trí bài hát.
 ko = 표지 색상의 레코드와 곡 위치를 가리키는 바늘입니다.
-ru = Запись в цвете обложки; рука обозначает песню.
+ru = Пластинка цвета обложки. Положение тонарма показывает прогресс.
 
 [sysmenu.look_classic]
 note = A Player Look: a big clock, bars that move with the sound, and the album's track list (like an old desktop music player). Begun with a capital
@@ -1591,7 +1591,7 @@ ja = 大きな時計、音に合わせて動くバー、アルバムの曲リス
 it = Un grande orologio, barre che seguono il suono e l'elenco dei brani dell'album.
 vi = Đồng hồ lớn, các vạch nhảy theo âm thanh, và danh sách bài của album.
 ko = 큰 시계·음악에 따라 움직이는 막대·트랙 목록입니다.
-ru = Большие часы, бары, которые движутся со звуком, и трек-лист альбома.
+ru = Часы, индикатор уровня звука и список треков альбома.
 
 [sysmenu.look_spectrum]
 note = A Player Look: the sound as 32 bars across the screen (a spectrum analyser), under the cover and the names. Begun with a capital
@@ -1619,7 +1619,7 @@ ja = 音を画面いっぱいの 32 本のバーで表示します。ジャケ�
 it = Il suono in 32 barre su tutto lo schermo, sotto la copertina.
 vi = Âm thanh thành 32 vạch ngang màn hình, dưới ảnh bìa.
 ko = 표지 아래에 소리를 32개 막대로 표시합니다.
-ru = Звук 32 полосы на экране, под крышкой.
+ru = 32 полосы спектра под обложкой.
 
 [sysmenu.mp4_tape]
 note = MP4's menu row on the music shelf, under Player Look: which cassette the Cassette look draws (Pinstripe, Metal, Worn...); live only while the look is Cassette; A opens the list, its picture the tape playing
@@ -1633,7 +1633,7 @@ ja = カセットのスタイル
 it = Stile cassetta
 vi = Kiểu băng
 ko = 테이프 모양
-ru = Стиль ленты
+ru = Стиль кассеты
 
 [sysmenu.tape_pinstripe]
 note = A Tape Style, the default: a black shell, a cream label and five thin red stripes, drawn as pixel art. Begun with a capital
@@ -1647,7 +1647,7 @@ ja = ピンストライプ
 it = Gessato
 vi = Sọc mảnh
 ko = 줄무늬
-ru = Пинстрип
+ru = В полоску
 
 [sysmenu.tape_pinstripe_note]
 note = Under Tape Style's picture when Pinstripe is under the cursor
@@ -1661,7 +1661,7 @@ ja = 黒いシェル、クリーム色のラベル、赤い細いストライプ
 it = Guscio nero, etichetta crema e righe rosse sottili, in pixel art.
 vi = Vỏ đen, nhãn kem và sọc đỏ mảnh, kiểu pixel art.
 ko = 검은 본체·크림색 라벨·빨간 가는 줄의 픽셀 아트입니다.
-ru = Черная оболочка, ярлык крема и красные полоски в пиксельном искусстве.
+ru = Чёрный корпус, кремовая этикетка и красные полоски.
 
 [sysmenu.tape_band]
 note = A Tape Style: a black shell and cream label with a wide band in the album cover's main color, drawn as pixel art. Begun with a capital
@@ -1675,7 +1675,7 @@ ja = ジャケット帯
 it = Fascia copertina
 vi = Dải màu bìa
 ko = 표지색 띠
-ru = Обложка группы
+ru = Цвет обложки
 
 [sysmenu.tape_band_note]
 note = Under Tape Style's picture when Cover Band is under the cursor
@@ -1689,7 +1689,7 @@ ja = 黒いシェルにジャケットの色の帯。ドット絵です。
 it = Guscio nero e una fascia del colore della copertina, in pixel art.
 vi = Vỏ đen và một dải theo màu ảnh bìa, kiểu pixel art.
 ko = 검은 본체와 표지색 띠의 픽셀 아트입니다.
-ru = Черная оболочка и полоса в цвете обложки, в пиксельном искусстве.
+ru = Чёрный корпус с полосой в цвет обложки.
 
 [sysmenu.tape_ferric]
 note = A Tape Style: a cream shell with a sage line and a brown band, as an old ferric (normal bias) tape, drawn as pixel art. Begun with a capital
@@ -1703,7 +1703,7 @@ ja = フェリック
 it = Ferrico
 vi = Ferric
 ko = 노멀 테이프
-ru = Феррик
+ru = Феррит
 
 [sysmenu.tape_ferric_note]
 note = Under Tape Style's picture when Ferric is under the cursor
@@ -1717,7 +1717,7 @@ ja = クリーム色のシェルにセージ色の線と茶色の帯。ドット
 it = Guscio crema, una linea verde salvia e una fascia marrone, in pixel art.
 vi = Vỏ kem, một đường xanh xám và dải nâu, kiểu pixel art.
 ko = 크림색 본체·연녹색 선·갈색 띠의 픽셀 아트입니다.
-ru = Кремовая оболочка, линия мудреца и коричневая полоса, в пиксельном искусстве.
+ru = Кремовый корпус с зелёной и коричневой полосками.
 
 [sysmenu.tape_metal]
 note = A Tape Style: a black shell and a black label printed in gold, as a metal (type IV) tape, drawn as pixel art. Begun with a capital
@@ -1745,7 +1745,7 @@ ja = 黒いシェルに金で印刷した黒いラベル。ドット絵です。
 it = Guscio nero ed etichetta nera stampata in oro, in pixel art.
 vi = Vỏ đen và nhãn đen in chữ vàng, kiểu pixel art.
 ko = 검은 본체와 금색 글씨 라벨의 픽셀 아트입니다.
-ru = Черная оболочка и черная этикетка, напечатанные золотом, в пиксельном искусстве.
+ru = Чёрный корпус с золотыми буквами на чёрной этикетке.
 
 [sysmenu.tape_clear]
 note = A Tape Style: a see-through shell with its reels in full view and a label card along the top, drawn as pixel art. Begun with a capital
@@ -1759,7 +1759,7 @@ ja = クリア
 it = Trasparente
 vi = Trong suốt
 ko = 투명
-ru = Ясно.
+ru = Прозрачная
 
 [sysmenu.tape_clear_note]
 note = Under Tape Style's picture when Clear is under the cursor
@@ -1773,7 +1773,7 @@ ja = リールがすべて見える透明なシェル。ドット絵です。
 it = Guscio trasparente con le bobine in vista, in pixel art.
 vi = Vỏ trong suốt, thấy rõ cả trục băng, kiểu pixel art.
 ko = 릴이 훤히 보이는 투명 본체의 픽셀 아트입니다.
-ru = Прозрачная оболочка, ее барабаны в полный вид, в пиксельном искусстве.
+ru = В прозрачном корпусе видны катушки.
 
 [sysmenu.tape_red]
 note = A Tape Style: a red shell, a cream label and three black stripes, drawn as pixel art. Begun with a capital
@@ -1787,7 +1787,7 @@ ja = レッド
 it = Rosso
 vi = Đỏ
 ko = 빨강
-ru = Красный
+ru = Красная
 
 [sysmenu.tape_red_note]
 note = Under Tape Style's picture when Red is under the cursor
@@ -1801,7 +1801,7 @@ ja = 赤いシェル、クリーム色のラベル、3本の黒いライン。�
 it = Guscio rosso, etichetta crema e tre righe nere, in pixel art.
 vi = Vỏ đỏ, nhãn kem và ba sọc đen, kiểu pixel art.
 ko = 빨간 본체·크림색 라벨·검은 줄 3개의 픽셀 아트입니다.
-ru = Красная оболочка, ярлык крема и три черные полосы в пиксельном искусстве.
+ru = Красный корпус, кремовая этикетка и три чёрные полосы.
 
 [sysmenu.tape_worn]
 note = A Tape Style: a tape played for years, its label yellowed, stained and peeling, drawn as pixel art. Begun with a capital
@@ -1815,7 +1815,7 @@ ja = 使い古し
 it = Consumata
 vi = Cũ kỹ
 ko = 낡은 테이프
-ru = Изношенный
+ru = Потёртая
 
 [sysmenu.tape_worn_note]
 note = Under Tape Style's picture when Worn is under the cursor
@@ -1829,7 +1829,7 @@ ja = 何年も聴いたテープ。黄ばみ、しみ、はがれ。ドット絵
 it = Una cassetta ascoltata per anni: ingiallita, macchiata e scollata, in pixel art.
 vi = Cuộn băng đã nghe nhiều năm: nhãn ngả vàng, ố và bong tróc, kiểu pixel art.
 ko = 오래 사용해 누렇게 변하고 벗겨진 테이프의 픽셀 아트입니다.
-ru = Лента играла в течение многих лет: пожелтевшая, окрашенная и шелушащаяся, в пиксельном искусстве.
+ru = Старая кассета с пожелтевшей и потёртой этикеткой.
 
 [sysmenu.mp4_lock]
 note = MP4's menu row: turn the screen off and keep the music playing
@@ -1843,7 +1843,7 @@ ja = 画面ロック
 it = Blocca schermo
 vi = Khóa màn hình
 ko = 화면 잠금
-ru = Замкнутый экран
+ru = Экран блокировки
 
 [sysmenu.mp4_repeat]
 note = MP4's menu row on the shelves with videos (Videos, All): play videos again. Its values are Off (as before: each once), mp4_repeat_one and mp4_repeat_all
@@ -1857,7 +1857,7 @@ ja = リピート
 it = Ripeti
 vi = Lặp lại
 ko = 반복
-ru = Повторять
+ru = Повтор
 
 [sysmenu.mp4_repeat_one]
 note = Repeat's value: the video playing, again and again (a video: masculine in es, pt-BR, it; feminine in fr). Begun with a capital
@@ -1913,7 +1913,7 @@ ja = 再生中のみ
 it = Solo con musica
 vi = Khi đang phát
 ko = 재생 중
-ru = Во время игры
+ru = При воспроизведении
 
 [sysmenu.mp4_art]
 note = MP4's menu row: fetch album covers. tight: its value may be "needs Wi-Fi"
@@ -1927,7 +1927,7 @@ ja = アルバムアート
 it = Copertine album
 vi = Ảnh album
 ko = 앨범 표지
-ru = Альбом: Art
+ru = Обложка альбома
 
 # ---- MENU > Scraper ---------------------------------------------------------
 
@@ -1949,7 +1949,7 @@ it.one = %d mancante
 it.other = %d mancanti
 vi = Thiếu %d
 ko = 없는 항목 %d개
-ru = Отсутствует — %d
+ru = Не хватает — %d
 
 [sysmenu.not_in_build]
 note = review: a value: this copy of ZyperOS was built without ScreenScraper's key, so the source cannot be used. Begun with a capital.
@@ -1963,7 +1963,7 @@ ja = 利用不可
 it = Non disponibile
 vi = Không có sẵn
 ko = 이 빌드에 없음
-ru = Не в этом здании
+ru = Нет в этой сборке
 
 [sysmenu.sc_linked_as]
 note = The value of the ScreenScraper and RetroAchievements rows in MENU > Connections: the account it is linked to; %s is the user name. tight: beside RetroAchievements, with room left for the name
@@ -1977,7 +1977,7 @@ ja = 連携：%s
 it = Collegato: %s
 vi = Đã liên kết: %s
 ko = %s 연결됨
-ru = Связанный как %s
+ru = Подключено как %s
 
 [sysmenu.sc_link]
 note = A source's value with no account linked, and MENU > Connections' ScreenScraper row's: A links one. Begun with a capital.
@@ -1991,7 +1991,7 @@ ja = 連携する
 it = Collega
 vi = Liên kết
 ko = 연결
-ru = Ссылка
+ru = Привязать
 
 # ---- Scraper > ScreenScraper ------------------------------------------------
 
@@ -2007,7 +2007,7 @@ ja = 進捗の通知
 it = Avvisi sui progressi
 vi = Thông báo tiến độ
 ko = 진행률 알림
-ru = Прогресс Всплывающие окна
+ru = Уведомления о прогрессе
 
 [sysmenu.ss_account]
 note = ScreenScraper's page: the account's row; its value is the user name. RetroAchievements' page too: its value is Sign in, Linked as and the name, or Sign in again
@@ -2021,7 +2021,7 @@ ja = アカウント
 it = Account
 vi = Tài khoản
 ko = 계정
-ru = Счет
+ru = Учётная запись
 
 [sysmenu.ss_account_none]
 note = Account's value with no account linked. Begun with a capital.
@@ -2063,7 +2063,7 @@ ja = 連携済み
 it = Collegato
 vi = Đã liên kết
 ko = 연결됨
-ru = Связанный
+ru = Привязано
 
 [sysmenu.unlink]
 note = A row on the ScreenScraper and SteamGridDB pages: forget the account or key
@@ -2077,7 +2077,7 @@ ja = 連携を解除
 it = Scollega
 vi = Hủy liên kết
 ko = 연결 해제
-ru = Ссылка
+ru = Отвязать
 
 [sysmenu.ss_note_brings]
 note = A note under ScreenScraper's rows: what it fetches
@@ -2091,7 +2091,7 @@ ja = 画像、テキスト、動画プレビュー。
 it = Copertine, testi e anteprime video.
 vi = Ảnh bìa, văn bản và video xem trước.
 ko = 표지·설명·미리보기 영상을 받습니다.
-ru = Обложки, текстовые и видео снимки.
+ru = Обложки, описания и видеоролики.
 
 [sysmenu.ss_note_free]
 note = A note: an account is free on its site
@@ -2119,7 +2119,7 @@ ja = キーを含むビルドが必要です。
 it = Serve una versione con la sua chiave.
 vi = Cần bản dựng có khóa của nó.
 ko = 개발자 키가 포함된 빌드가 필요합니다.
-ru = Нужна сборка с ключом.
+ru = Нужна сборка с ключом сервиса.
 
 # ---- Scraper > Video Snaps --------------------------------------------------
 
@@ -2135,7 +2135,7 @@ ja = ScreenScraper が必要
 it = richiede ScreenScraper
 vi = cần ScreenScraper
 ko = ScreenScraper 필요
-ru = Требуется ScreenScraper
+ru = нужен ScreenScraper
 
 [sysmenu.sn_play]
 note = Video Snaps' row: play the focused game's snap on its shelf
@@ -2149,7 +2149,7 @@ ja = ゲーム一覧で再生
 it = Riproduci nell'elenco
 vi = Phát trong danh sách
 ko = 목록에서 재생
-ru = Играть на полке
+ru = В списке игр
 
 [sysmenu.sn_sound]
 note = Video Snaps' row: how loud a snap plays
@@ -2163,7 +2163,7 @@ ja = サウンド
 it = Audio
 vi = Âm thanh
 ko = 소리
-ru = Звучит
+ru = Звук
 
 [sysmenu.sn_muted]
 note = Sound's value: no sound. Begun with a capital.
@@ -2177,7 +2177,7 @@ ja = ミュート
 it = Muto
 vi = Tắt tiếng
 ko = 음소거
-ru = Приглушенный
+ru = Без звука
 
 [sysmenu.sn_quiet]
 note = Sound's value: low. Begun with a capital.
@@ -2277,7 +2277,7 @@ ja = steamgriddb.com で取得できます。
 it = Ottienila su steamgriddb.com.
 vi = Lấy khóa tại steamgriddb.com.
 ko = steamgriddb.com에서 발급받으세요.
-ru = Получить один на steamgriddb.com.
+ru = Получите ключ на steamgriddb.com.
 
 [sysmenu.sg_note_paste]
 note = A note: the key can be pasted on the File Transfer page instead of typed
@@ -2291,7 +2291,7 @@ ja = ファイル転送でも貼り付けられます。
 it = O incollala in Trasferimento file.
 vi = Hoặc dán vào Truyền tệp.
 ko = 파일 전송 화면에 붙여 넣어도 됩니다.
-ru = Или вставить его в файл передачи.
+ru = Или вставьте его через передачу файлов.
 
 # ---- sizes ------------------------------------------------------------------
 
@@ -2349,7 +2349,7 @@ ja = USB アクセサリー
 it = Accessori USB
 vi = Phụ kiện USB
 ko = USB 주변기기
-ru = USB Аксессуары
+ru = Аксессуары USB
 
 [sysmenu.usb_ask]
 note = USB Accessories' value: the handheld asks "What did you plug in?" each time (the default).
@@ -2391,7 +2391,7 @@ ja = アクセサリーにはすぐ給電します。まだ接続していない
 it = Gli accessori ricevono subito corrente. Un computer non collegato riceve circa 2 secondi di corrente prima di essere rilevato.
 vi = Phụ kiện được cấp điện ngay. Máy tính chưa kết nối sẽ được cấp điện khoảng 2 giây cho đến khi được nhận ra.
 ko = 주변기기에 즉시 전원을 공급합니다. PC도 인식되기 전 약 2초간 전원을 받을 수 있습니다.
-ru = Аксессуары получают питание сразу. Компьютер, который еще не подключен, получает около 2 секунд мощности, пока его не увидят.
+ru = Питание подаётся сразу. Определение компьютера может занять около двух секунд.
 
 [sysmenu.usb_device]
 note = A MENU row at the top while something on the USB port waits for an answer: A asks "What did you plug in?" again for it, so an answer given wrong, or a plug made during a game, can be answered. Title Case in English.
@@ -2405,7 +2405,7 @@ ja = USB 機器
 it = Dispositivo USB
 vi = Thiết bị USB
 ko = USB 장치
-ru = USB Устройство
+ru = Устройство USB
 
 [sysmenu.usb_choose]
 note = USB Device's value: it waits for an answer; A chooses. A value, begun with a capital.

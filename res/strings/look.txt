@@ -364,7 +364,7 @@ ja = レッド
 it = Rosso
 vi = Đỏ
 ko = 빨강
-ru = Красный
+ru = Красная
 
 [look.accent_orange]
 note = An accent's name, Accent's value

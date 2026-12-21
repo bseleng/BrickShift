@@ -1177,7 +1177,7 @@ ja = レッド
 it = Rosso
 vi = Đỏ
 ko = 빨강
-ru = Красный
+ru = Красная
 
 [gamemenu.color_purple]
 note = Handheld Color's value: purple. Plain color words, begun with a capital

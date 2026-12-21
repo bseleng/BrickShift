@@ -12,7 +12,8 @@ jobs:
     steps:
       - run: |
           apt-get update
-          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git python3-pil python3-numpy ffmpeg ca-certificates libraqm0
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git python3-pip python3-numpy ffmpeg ca-certificates libraqm0 libfribidi0
+          python3 -m pip install --only-binary=:all: Pillow==9.0.1
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
@@ -29,6 +30,10 @@ jobs:
           name: ru-strips
           retention-days: 1
           path: |
+            res/boot/first-start/ru/*.png
+            res/boot/first-start/light/ru/*.png
+            plastron/buildroot/package/splash/first-start-ru.bin
+            plastron/buildroot/package/splash/first-start-light-ru.bin
             plastron/buildroot/package/splash/slow/*/ru.bin
             plastron/buildroot/package/splash/closed-missing-ru.bin
             plastron/buildroot/package/splash/smartpro/closed-missing-ru.bin

@@ -562,7 +562,7 @@ ja = 音量
 it = Audio
 vi = Âm lượng
 ko = 소리
-ru = Звучит
+ru = Звук
 
 [controls.brightness]
 note = What F1/F2 (MENU+VOL on the Pixel 2) do.

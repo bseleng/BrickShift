@@ -147,7 +147,7 @@ ja = アカウント
 it = Account
 vi = Tài khoản
 ko = 계정
-ru = Счет
+ru = Учётная запись
 
 [radl.waiting_wifi]
 note = The line over the keys during a download when the network went: it goes on by itself when Wi-Fi is back

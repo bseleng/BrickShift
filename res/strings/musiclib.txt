@@ -13,7 +13,7 @@ ja = アーティスト
 it = Artista
 vi = Nghệ sĩ
 ko = 아티스트
-ru = Художник
+ru = Исполнитель
 
 [musiclib.sort_album]
 note = Sort By's value on the music shelf: by album
