@@ -58,6 +58,8 @@ jobs:
             vendor/LICENSE-flycastrophe.txt
           if-no-files-found: error
   system:
+    outputs:
+      source_sha: ${{ steps.image.outputs.sha256 }}
     needs: [flycastrophe, splash]
     if: github.ref_name != 'brickshift/ui'
     runs-on: ubuntu-24.04-arm
@@ -85,7 +87,8 @@ jobs:
         with:
           name: flycastrophe-arm64
           path: vendor
-      - run: |
+      - id: image
+        run: |
           sha256sum -c brickshift/vendor.sha256
           sh mk/core-stamp.sh check
           df -h .
@@ -93,12 +96,13 @@ jobs:
           bash brickshift/check-image.sh plastron/out/brick-sdcard.img
           xz -T2 -6 -c plastron/out/brick-sdcard.img > BrickShift.img.xz
           xz -t BrickShift.img.xz
+          echo "sha256=$(sha256sum BrickShift.img.xz | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: source-system
           path: BrickShift.img.xz
           compression-level: 0
-          retention-days: 2
+          retention-days: 7
   windows:
     needs: [system, interface, flycastrophe]
     runs-on: windows-latest
@@ -110,9 +114,14 @@ jobs:
         with:
           name: source-system
       - shell: pwsh
+        env:
+          SOURCE_SHA: ${{ needs.system.outputs.source_sha }}
         run: |
+          if ((Get-FileHash BrickShift.img.xz).Hash -ne $env:SOURCE_SHA) {throw "Linux image hash mismatch"}
           ./brickshift/build.ps1 -SourceImage ./BrickShift.img.xz -Tests
           if ($LASTEXITCODE) {throw "build"}
+          python brickshift/synthetic-tests.py
+          if ($LASTEXITCODE) {throw "synthetic migration tests"}
           & "$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe" /nologo /out:smoke.exe brickshift\Smoke.cs
           if ($LASTEXITCODE) {throw "smoke build"}
           ./smoke.exe brickshift/bin/BrickShift.exe cache both prepared.img
@@ -131,11 +140,12 @@ jobs:
             brickshift/bin/BrickShift.exe
             brickshift/bin/SHA256SUMS.txt
           compression-level: 0
-          retention-days: 5
+          if-no-files-found: error
+          retention-days: 14
 
   beta-draft:
     needs: windows
-    if: github.ref == 'refs/heads/brickshift/source' && contains(github.event.head_commit.message, '[draft-0.4.0-beta.1]')
+    if: github.ref == 'refs/heads/brickshift/source' && contains(github.event.head_commit.message, '[draft-0.4.0-beta.2]')
     permissions:
       contents: write
     runs-on: ubuntu-24.04
@@ -147,10 +157,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           sha256sum -c SHA256SUMS.txt
-          name=BrickShift-0.4.0-beta.1-Windows.exe
+          name=BrickShift-0.4.0-beta.2-Windows.exe
           mv BrickShift.exe "$name"
           sha256sum "$name" > SHA256SUMS.txt
-          gh release create brickshift-v0.4.0-beta.1 "$name" SHA256SUMS.txt \
+          gh release create brickshift-v0.4.0-beta.2 "$name" SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease \
-            --title "BrickShift 0.4.0 beta 1 · Windows" --notes "TrimUI Brick TG3040"
+            --title "BrickShift 0.4.0 beta 2 · Windows" --notes "TrimUI Brick TG3040"
 

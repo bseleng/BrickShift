@@ -618,7 +618,7 @@ ja = パッケージ画像
 it = copertina
 vi = ảnh bìa
 ko = 표지
-ru = обложка
+ru = обложки
 
 [downloads.w_video]
 note = One of what a game lacks, in "Missing: video" (downloads.missing_list).
@@ -646,7 +646,7 @@ ja = 名前
 it = nomi
 vi = tên
 ko = 이름
-ru = названия
+ru = названий
 
 [downloads.w_achievements]
 note = One of what a game lacks, in "Missing: achievements" (downloads.missing_list).
@@ -660,7 +660,7 @@ ja = 実績
 it = obiettivi
 vi = thành tích
 ko = 도전 과제
-ru = достижения
+ru = достижений
 
 [downloads.missing_list]
 note = Under a system's games: what the game under the cursor lacks. %s is a list with commas ("cover, names").
@@ -674,7 +674,7 @@ ja = 不足：%s
 it = Manca: %s
 vi = Còn thiếu: %s
 ko = 없음: %s
-ru = Не хватает — %s
+ru = Не хватает %s
 
 [downloads.nothing_yet]
 note = Under a system's games: the game under the cursor has nothing on the card yet.
@@ -688,7 +688,7 @@ ja = まだカードに何もありません
 it = Ancora niente sulla scheda
 vi = Chưa có gì trên thẻ nhớ
 ko = 카드에 아직 없음
-ru = На карте пока ничего нет
+ru = Данных об игре пока нет
 
 [downloads.no_achievements]
 note = Under a system's games: RetroAchievements has no set for the game under the cursor.
@@ -828,7 +828,7 @@ ja = ストレージでも数えています。
 it = Anche Archiviazione li conta.
 vi = Bộ nhớ cũng tính các tệp này.
 ko = 저장 공간 집계에도 포함됩니다.
-ru = Эти файлы также учтены в разделе «Хранение».
+ru = Эти файлы также учитываются в разделе «Память».
 
 [downloads.cover_where]
 note = A message on A on On the Card's Covers: covers are not deleted all at once; one cover is changed on its game's Cover and Video page (media.row).
@@ -870,7 +870,7 @@ ja = すべての動画プレビューを削除しますか？
 it = Eliminare tutte le anteprime video?
 vi = Xóa mọi video xem trước?
 ko = 모든 미리보기 영상을 삭제할까요?
-ru = Удалить все видео?
+ru = Удалить все видеопревью?
 
 [downloads.delete_videos_body]
 note = Under a question that deletes video snaps: %s is the room that comes back ("525 MB").
@@ -884,7 +884,7 @@ ja = %s 空きます。ダウンロードでまた取得できます。
 it = Si liberano %s. Un download può riprenderli.
 vi = Lấy lại %s. Có thể tải lại sau.
 ko = %s 공간이 확보됩니다. 나중에 다시 받을 수 있습니다.
-ru = Освободится %s. Видео можно загрузить снова.
+ru = Освободится %s. Видеопревью можно загрузить снова.
 
 [downloads.delete_sys_videos_ask]
 note = The question on X on a Videos cell of Systems, and on a system's page of Storage, Delete Video Snaps: %s is the system's name ("SNES"). Under storage.delete_snaps as the heading; downloads.delete_videos_body follows it (panel.join).
@@ -898,7 +898,7 @@ ja = %s の動画プレビューを削除しますか？
 it = Eliminare le anteprime video di %s?
 vi = Xóa video xem trước của %s?
 ko = %s 미리보기 영상을 삭제할까요?
-ru = Удалить все видео для %s?
+ru = Удалить все видеопревью для %s?
 
 [downloads.delete_sets_ask]
 note = The question on A on On the Card's Achievements: every downloaded achievement set. Under downloads.delete_sets_heading; downloads.delete_sets_body follows it (panel.join).
@@ -982,7 +982,7 @@ ja = 次のダウンロードは足りない分から始まります
 it = Il prossimo download parte da ciò che manca
 vi = Lần tải sau sẽ bắt đầu từ phần còn thiếu
 ko = 다음에는 없는 항목부터 받습니다
-ru = При следующем запуске загрузятся только недостающие данные
+ru = При следующей загрузке будут получены только недостающие данные
 
 [downloads.done_news]
 note = Zyper's bubble on the shelf, its first line, when a download that went on behind the screens has ended well.
@@ -1166,7 +1166,7 @@ ja = チート
 it = trucchi
 vi = mã gian lận
 ko = 치트
-ru = читы
+ru = читов
 
 [downloads.no_cheats]
 note = Under a system's games: libretro's cheat list has nothing for the game under the cursor.
