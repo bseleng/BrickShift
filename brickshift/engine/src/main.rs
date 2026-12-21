@@ -156,13 +156,19 @@ fn flash(a:&[String])->Result<()> {
         && matches!(c.os.as_deref(),Some("TortOS")|Some("ZyperOS"));
     if mode==install::Action::Update {expect(known,"Unknown update target")?;}
     else {expect(c.os.is_none() && c.device.is_none(),"Use non-destructive update on recognized cards")?;}
-    if mode==install::Action::Update && c.name.eq_ignore_ascii_case("TORTOS"){
+    let update_head=if mode==install::Action::Update {
         let mut reader=OpenOptions::new().read(true).share_mode(3).open(&c.id)?;
         let head=legacy::head(&mut reader)?;
-        drop(reader);
-        expect(legacy::compatible(&head),"This version requires a 256 MiB TortOS 2.x system partition. Nothing was written.")?;
+        if legacy::compatible(&head){Some(head)}else{
+            let root=writer::gpt_partitions(&head).and_then(|v|v.get(1).copied().flatten());
+            expect(root==Some(writer::Partition{kind:0,start:68*2048,sectors:512*2048}),
+                   "Неизвестная разметка системы. Карта не изменена.")?;
+            None
+        }
+    }else{None};
+    if let Some(head)=update_head{
         let games=Path::new(c.volume.as_deref().ok_or("Games volume missing")?);
-        expect(games.join("TortOS").is_dir(),"TortOS data folder missing")?;
+        expect(legacy::recognized(games),"Не найдена установка TortOS или BrickShift на старой разметке")?;
         cards::writable(&c.id,c.size_bytes)?;
         let bytes=legacy::build(source,&head,games)?;
         expect(cards::list().iter().any(|d|identity(d)==a[4]),"Target changed")?;

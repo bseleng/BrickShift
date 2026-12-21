@@ -6,6 +6,13 @@ use super::*;
 const M:usize=1024*1024;
 const CARD:&str="/usr/share/zyperos/card";
 const DATA:&str="/etc/init.d/datapart";
+pub fn recognized(games:&Path)->bool {
+    if games.join("TortOS/VERSION").is_file(){return true;}
+    // zyperos.init renames TortOS to ZyperOS on the first successful migration.
+    let z=games.join("ZyperOS");
+    ["VERSION","systems.cfg","launch.sh"].iter().all(|n|z.join(n).is_file()) &&
+        fs::read_to_string(z.join("BRICKSHIFT")).is_ok_and(|s|s.starts_with("brickshift-"))
+}
 pub fn compatible(head:&[u8])->bool{
     let Some(t)=writer::gpt_partitions(head) else{return false};
     if t.len()!=4 || head[584..592]!=2_u64.to_le_bytes() || head[596..600]!=128_u32.to_le_bytes(){return false;}
