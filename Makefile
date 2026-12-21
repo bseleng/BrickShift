@@ -3608,11 +3608,11 @@ check-coreopts: build-native/coreopts-check
 	@./build-native/coreopts-check
 
 build-native/coreopts-check: tools/coreopts-check.c src/coreopts.c src/coreopts.h src/db.c src/db.h \
-                             src/atomic.c src/strength.c src/device/pixel2_coreopts.c src/device/profile.h FORCE
+                             src/atomic.c src/strength.c src/device/pixel2_coreopts.c src/device/brick_coreopts.c src/device/profile.h FORCE
 	@mkdir -p build-native
 	$(CC) -std=gnu11 -Wall -Wextra -D_GNU_SOURCE -O1 -g -Isrc \
 	      -o $@ tools/coreopts-check.c src/coreopts.c src/db.c src/atomic.c src/strength.c \
-	      src/device/pixel2_coreopts.c -lsqlite3 -lpthread
+	      src/device/pixel2_coreopts.c src/device/brick_coreopts.c -lsqlite3 -lpthread
 
 # Core Settings page helpers (src/coreopt_defs.h): OPTION parse, no baked-in
 # seed, empty whitelist = all, value cycle, cache round-trip, coreopt.<TAG>.key.

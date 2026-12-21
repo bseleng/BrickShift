@@ -14,6 +14,8 @@
 
 #include "../src/coreopts.h"
 
+extern const dev_default dev_coreopts_brick[];
+
 static int fails, checks;
 
 static void ck(int cond, const char *what)
@@ -56,6 +58,13 @@ static void merge(void)
 	                                    "coreopt.PSP.ppsspp_frameskip", "1", NULL };
 
 	printf("the defaults under the player's own:\n");
+	sent(NULL, dev_coreopts_brick, "DC", line, sizeof line);
+	ck(has(line, "reicast_internal_resolution=640x480") &&
+	   has(line, "reicast_delay_frame_swapping=disabled"), "Brick Dreamcast profile");
+	sent(NULL, dev_coreopts_brick, "NAOMI", line, sizeof line);
+	ck(has(line, "reicast_internal_resolution=320x240") &&
+	   !strstr(line, "reicast_delay_frame_swapping") &&
+	   !has(line, "reicast_internal_resolution=640x480"), "Dreamcast settings stay off NAOMI");
 	sent(NULL, dev_coreopts_pixel2, "GB", line, sizeof line);
 	ck(has(line, "mgba_frameskip=auto") && has(line, "snes9x_2010_frameskip=auto") &&
 	   has(line, "genesis_plus_gx_frameskip=auto") && has(line, "pcsx_rearmed_frameskip_type=auto") &&

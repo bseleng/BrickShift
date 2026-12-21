@@ -393,7 +393,7 @@ int shader_step(int k, int d, const char *tag)
  * `shader` for every system, else Off; and their strength the same way
  * (src/strength.h). The screens' own shader with them (screen_shader_load). */
 /* The mode a system plays at while its Display row was never set: Full
- * Screen, DMODES[0], except Dreamcast (keep its reported shape) and the PICO-8
+ * Screen, DMODES[0], except Dreamcast, FBNeo (including portrait games) and the PICO-8
  * shelf while it runs on your PICO-8 plays at Original Shape, the 480 x 480
  * your PICO-8 always drew at before its Display modes came (2026-11-20: a
  * shelf never set keeps the look it had, and only a pick of Full Screen
@@ -404,7 +404,7 @@ int dmode_default(const system_cfg *s)
 {
 	int k;
 
-	if (!strcmp(s->tag, "DC") ||
+	if (!strcmp(s->tag, "DC") || !strcmp(s->tag, "ARCADE") || !strcmp(s->tag, "NEOGEO") ||
 	    (port_menu_display(s->tag) && !strncmp(s->core, RUN_PREFIX, strlen(RUN_PREFIX))))
 		for (k = 0; k < DMODE_COUNT; k++)
 			if (!strcmp(DMODES[k].name, "aspect")) return k;

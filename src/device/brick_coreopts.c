@@ -23,6 +23,7 @@ const dev_default dev_coreopts_brick[] = {
 	 * the player selects a lower resolution for a demanding game. */
 	{ "coreopt..reicast_internal_resolution", "320x240" },
 	{ "coreopt.DC.reicast_internal_resolution", "640x480" },
+	{ "coreopt.DC.reicast_delay_frame_swapping", "disabled" },
 	/* Mupen64Plus-Next, the Nintendo 64's second core: GLideN64 at the
 	 * N64's own 320x240, and no framebuffer emulation (on the Pixel 2 it
 	 * crashed Mesa's panfrost; on any GPU it is the slower way) */
