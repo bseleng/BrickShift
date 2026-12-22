@@ -73,7 +73,7 @@ de = Es gehört Lexaloffle: BrickShift kann es nicht mitbringen.
 ja = Lexaloffle の製品なので、BrickShift からは入れられません。
 it = È di Lexaloffle: BrickShift non può portarlo.
 vi = PICO-8 thuộc về Lexaloffle: BrickShift không thể kèm theo.
-ko = Lexaloffle의 제품으로 ZyperOS에 포함할 수 없습니다.
+ko = Lexaloffle의 제품으로 BrickShift에 포함할 수 없습니다.
 ru = Права принадлежат Lexaloffle. В комплект BrickShift программа не входит.
 
 [pico8.point_how]

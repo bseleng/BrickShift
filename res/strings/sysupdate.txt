@@ -43,7 +43,7 @@ ja = まだリリースキーがないため、アップデートを検証でき
 it = Questa immagine non ha ancora una chiave di rilascio e non può verificare gli aggiornamenti. Usa BrickShift Installer.
 vi = Hệ thống này chưa có khóa phát hành, nên không kiểm tra được bản cập nhật. Hãy dùng BrickShift Installer.
 ko = 배포 검증 키가 없어 업데이트의 진위를 확인할 수 없습니다. BrickShift Installer를 사용하세요.
-ru = В образе нет ключа для проверки подлинности обновления. Используйте установщик BrickShift.
+ru = Нет ключа для проверки обновления. Используйте установщик BrickShift.
 
 [sysupdate.busy]
 note = The page: an update is running; a file sent now would get in its way.

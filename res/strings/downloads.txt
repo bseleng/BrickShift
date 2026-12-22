@@ -982,7 +982,7 @@ ja = 次のダウンロードは足りない分から始まります
 it = Il prossimo download parte da ciò che manca
 vi = Lần tải sau sẽ bắt đầu từ phần còn thiếu
 ko = 다음에는 없는 항목부터 받습니다
-ru = В следующий раз загрузится только недостающее
+ru = Дальше загрузим только недостающее
 
 [downloads.done_news]
 note = Zyper's bubble on the shelf, its first line, when a download that went on behind the screens has ended well.

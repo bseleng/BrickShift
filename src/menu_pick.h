@@ -45,9 +45,8 @@ void menu_pick_side_draw(app *a, int side_x, int top, int side_w, int note_lines
 int menu_pick_note_room(const char *const *notes, int n, int side_w);
 
 /* What a choice does, wrapped to the list's two lines under it (`notes`),
- * as the Display row's own line is; the lines it took. The shots draw it
- * too. */
-int menu_pick_note(const char *note, char out[2][CHV_WRAP_COLS]);
+ * returning a pointer into note for the scrolling second row. */
+const char *menu_pick_note(const char *note, char first[1][CHV_WRAP_COLS]);
 
 /* A choice's words as its list shows them: the row's value as it is, which
  * begins with a capital where it is written (res/strings/GLOSSARY.md), a

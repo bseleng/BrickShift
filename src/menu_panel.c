@@ -1579,7 +1579,7 @@ typedef struct {
 	int sel;                   /* the cursor, as the runner leaves it (sel_out) */
 	unsigned char sound[MENU_CHOICES_MAX + 3];
 	char word[MENU_CHOICES_MAX][64];
-	char note[2][CHV_WRAP_COLS];
+	char note[1][CHV_WRAP_COLS];
 } pick_ctx;
 
 /* A list with a picture column: its hover draws */
@@ -1603,23 +1603,32 @@ static int pick_build(void *ctx, menu_row *rows, int max, const char **heading)
 	 * always two, so the panel holds its size as the cursor moves, left
 	 * as a paragraph is, as the Display row's own (DESIGN.md 11.3) */
 	if (p->notes && !pick_drawn(p) && i + 3 <= max) {
-		int s = p->sel >= 0 && p->sel < p->n ? p->sel : 0, nl;
-
-		nl = menu_pick_note(p->notes[s], p->note);
-		if (nl > 1) ui_fit_drawn(p->notes[s]);    /* drawn in lines, said whole to the host's check */
+		int s = p->sel >= 0 && p->sel < p->n ? p->sel : 0;
+		const char *tail = menu_pick_note(p->notes[s], p->note);
+		if (*tail) ui_fit_drawn(p->notes[s]);
 		rows[i] = MENU_RULE;
 		p->sound[i++] = 0;
-		rows[i] = MENU_BODY(nl > 0 ? p->note[0] : "");
+		rows[i] = MENU_BODY(p->note[0]);
 		p->sound[i++] = 0;
-		rows[i] = MENU_BODY(nl > 1 ? p->note[1] : "");
+		rows[i] = MENU_BODY(tail);
 		p->sound[i++] = 0;
 	}
 	return i;
 }
 
-int menu_pick_note(const char *note, char out[2][CHV_WRAP_COLS])
+const char *menu_pick_note(const char *note, char first[1][CHV_WRAP_COLS])
 {
-	return note ? wrap_text(ui_font(UI_F_MENU), note, SM_NOTE_W, out, 2) : 0;
+	const char *space = " \n\r\t";
+	const char *tail;
+
+	first[0][0] = '\0';
+	if (!note) return "";
+	note += strspn(note, space);
+	if (!wrap_text(ui_font(UI_F_MENU), note, SM_NOTE_W, first, 1)) return "";
+	/* wrap_text copies a UTF-8 prefix. Wrapping twice discarded the
+	 * end of long hints before the second row's marquee saw it. */
+	tail = note + strlen(first[0]);
+	return tail + strspn(tail, space);
 }
 
 static menu_result pick_key(app *a, void *ctx, in_button key, int sel)

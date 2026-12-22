@@ -8,8 +8,7 @@
 #include "inbutton.h"
 
 /* The hotkeys a player sets (DESIGN.md 11.61), pure: no SDL, no
- * database. Every hotkey is SELECT held and one more button (my pick in the
- * Controls lab, 2026-11-19: MENU is never a holder, so MENU stays one press),
+ * database. The holder is SELECT for buttons and MENU for directions,
  * which Diatom's chord.h judges, its keys from RUN hotkeys= and SETHOTKEYS.
  * An action has one chord and a chord does one action: a clash is a swap.
  *
@@ -38,7 +37,7 @@ typedef enum {
 	HK_SAVE, HK_LOAD, HK_FASTER, HK_SLOWER,
 	HK_SHADER, HK_DISPLAY, HK_RESET, HK_QUIT,
 	HK_FFWD,
-	HK_MIC,
+	HK_MIC, HK_REWIND,
 	HK_ACTS
 } hk_act;
 
@@ -51,16 +50,14 @@ extern const hk_act hk_order[HK_ACTS];
 enum { HK_FF_15, HK_FF_2, HK_FF_3, HK_FF_MAX, HK_FF_STEPS };
 #define HK_FF_DEFAULT HK_FF_2
 
-/* The buttons SELECT can be held with, in the order the capture screen reads
- * them: never SELECT (the holder), MENU (one press, the menu) or the d-pad
- * (the game's, and the stick's SELECT rule) */
-enum { HK_A, HK_B, HK_X, HK_Y, HK_L1, HK_R1, HK_L2, HK_R2, HK_START, HK_KEYS };
+/* SELECT holds the original keys. MENU holds the four directions. */
+enum { HK_A, HK_B, HK_X, HK_Y, HK_L1, HK_R1, HK_L2, HK_R2, HK_START, HK_UP, HK_DOWN, HK_LEFT, HK_RIGHT, HK_KEYS };
 
 /* No key: the action is None */
 #define HK_NONE (-1)
 
 typedef struct {
-	signed char key[HK_ACTS];     /* HK_A ... HK_START, or HK_NONE */
+	signed char key[HK_ACTS];     /* HK_A ... HK_RIGHT, or HK_NONE */
 	signed char ff;               /* Fast Forward's speed, HK_FF_* */
 } hk_table;
 

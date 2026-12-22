@@ -1247,7 +1247,7 @@ ja = シェーダー
 it = Shader
 vi = Shader
 ko = 셰이더
-ru = Шейдер
+ru = Шейдер меню
 
 [gamemenu.shader_shimmerless]
 note = The Shader row's value: the Sharp-Shimmerless shader, by its author's name for it, never translated. Pixels stay sharp and even while the picture scrolls.
@@ -1443,7 +1443,7 @@ ja = ホームとメニュー用です。
 it = Per la Home e i menu. Ogni sistema sceglie il suo.
 vi = Cho màn hình chính và menu. Mỗi hệ máy có riêng.
 ko = 홈과 메뉴에 적용합니다. 게임 시스템은 따로 설정합니다.
-ru = Для главного экрана и меню. У каждой системы свой шейдер.
+ru = Для меню и главного экрана. В играх свой шейдер.
 
 [gamemenu.strength_note]
 note = Under the Strength list's picture, the same for every step: what the percentage sets. One short line.
@@ -1884,3 +1884,17 @@ it = %s (dello scaffale)
 vi = %s (theo danh sách)
 ko = %s (목록 설정)
 ru = %s (по умолч.)
+
+[gamemenu.system_shader]
+note = Saved for the entire emulated system.
+en = System Shader
+zh-Hans = 系统着色器
+es = Shader del sistema
+pt-BR = Shader do sistema
+fr = Shader du système
+de = System-Shader
+ja = 機種別シェーダー
+it = Shader di sistema
+vi = Bộ lọc hệ máy
+ko = 시스템 셰이더
+ru = Шейдер системы

@@ -212,7 +212,7 @@ static int sends_rows(menu_row *rows, char *board, size_t bn, char *size, size_t
 			snprintf(board, bn, "%s", g_rl.f.board);
 		rows[n++] = (menu_row){ T(S_REPORT_BOARD), board, false };
 	}
-	rows[n++] = (menu_row){ T(S_ABOUT_VERSION), ZYPEROS_VERSION, false };
+	rows[n++] = (menu_row){ T(S_ABOUT_VERSION), BRICKSHIFT_VERSION, false };
 	if (g_rl.f.restart[0]) rows[n++] = (menu_row){ T(S_LASTBOOT_ROW), g_rl.f.restart, false };
 	if (reportsend_stage() == RS_SENT) {
 		sys_menu_bytes((unsigned long long)reportsend_bytes(), size, sn);

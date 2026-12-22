@@ -240,7 +240,7 @@ static int hotkey_rows(menu_row *out, bool states, bool mic, bool select_note)
 	static const str_id SAID[] = {
 		S_CONTROLS_QUICK_SAVE, S_CONTROLS_QUICK_LOAD, S_CONTROLS_FASTER, S_CONTROLS_SLOWER,
 		S_HOTKEYS_SHADER, S_HOTKEYS_DISPLAY, S_HOTKEYS_RESET, S_GAMEMENU_QUIT,
-		S_HOTKEYS_FFWD, S_HOTKEYS_MIC
+		S_HOTKEYS_FFWD, S_HOTKEYS_MIC, S_HOTKEYS_REWIND
 	};
 	_Static_assert(sizeof SAID / sizeof SAID[0] == HK_ACTS, "a name for every hotkey");
 	static char keys[HK_ACTS][24];
@@ -250,7 +250,7 @@ static int hotkey_rows(menu_row *out, bool states, bool mic, bool select_note)
 	for (j = 0; j < HK_ACTS && n < 6; j++) {
 		const hk_act i = hk_order[j];
 
-		if (!states && (i == HK_SAVE || i == HK_LOAD)) continue;
+		if (!states && (i == HK_SAVE || i == HK_LOAD || i == HK_REWIND)) continue;
 		if (!mic && i == HK_MIC) continue;
 		hk_chord(&g_hotkeys, i, keys[i], sizeof keys[i]);
 		if (!keys[i][0]) continue;

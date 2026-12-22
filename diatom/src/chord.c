@@ -67,15 +67,17 @@ void chord_set_keys(chord *c, const int key[CHORD_ACTS])
 
 static const char *const ACT_NAME[CHORD_ACTS] = {
 	"save", "load", "faster", "slower", "shot", "shader", "display", "reset", "quit", "ffwd",
-	"mic"
+	"mic", "rewind"
 };
 
 /* The buttons a hotkey can be held with: never SELECT, its holder, nor
- * MENU, Diatom's own; never the d-pad, the stick's and the game's */
+ * MENU itself. The four directions are routed to MENU below */
 static const struct { const char *name; int id; } KEY_NAME[] = {
 	{ "a", DIATOM_BTN_A }, { "b", DIATOM_BTN_B }, { "x", DIATOM_BTN_X }, { "y", DIATOM_BTN_Y },
 	{ "l1", DIATOM_BTN_L1 }, { "r1", DIATOM_BTN_R1 }, { "l2", DIATOM_BTN_L2 },
 	{ "r2", DIATOM_BTN_R2 }, { "start", DIATOM_BTN_START },
+	{ "up", DIATOM_BTN_UP }, { "down", DIATOM_BTN_DOWN },
+	{ "left", DIATOM_BTN_LEFT }, { "right", DIATOM_BTN_RIGHT },
 };
 
 static int name_at(const char *s, size_t n, bool act)
@@ -305,6 +307,7 @@ void mchord_reset(mchord *m, uint32_t pad)
 	int i;
 
 	for (i = 0; i < MCHORD_ACTS; i++) m->key[i] = -1;
+	memset(m->game, 0, sizeof m->game);
 	mchord_restart(m, pad);
 }
 
@@ -350,6 +353,20 @@ void mchord_set_keys(mchord *m, const int key[MCHORD_ACTS])
 	m->hidden = 0;
 }
 
+/* Directions stay gameplay input until MENU is held. A global screenshot
+ * or lock binding always takes precedence over a scoped game binding. */
+void mchord_game(mchord *m, const chord *c, uint32_t live)
+{
+	_Static_assert(DIATOM_BTN_UP == 0 && DIATOM_BTN_RIGHT == 3, "direction indices");
+	_Static_assert(CHORD_ACTS + MCHORD_ACTS < 32, "action mask");
+	memset(m->game, 0, sizeof m->game);
+	for (int i = 0; i < MCHORD_ACTS; i++)
+		if (m->key[i] >= 0) live &= ~DIATOM_BIT(m->key[i]);
+	for (int i = 0; i < CHORD_ACTS; i++)
+		if (live & MENU_DIRECTIONS & chord_key_of(c, (chord_act)i))
+			m->game[c->key[i]] = 1u << (MCHORD_ACTS + i);
+}
+
 uint32_t mchord_poll(mchord *m, uint32_t pad, uint32_t pressed, unsigned *acts)
 {
 	/* MENU held now or at the last poll: let go in the same moment as the
@@ -366,6 +383,14 @@ uint32_t mchord_poll(mchord *m, uint32_t pad, uint32_t pressed, unsigned *acts)
 			m->hidden |= k;
 		}
 	}
+	if (menu && (went & MENU_DIRECTIONS))
+		for (i = 0; i < 4; i++) {
+			const uint32_t bit = DIATOM_BIT(i);
+			if (m->game[i] && (went & bit) && !(m->hidden & bit)) {
+				*acts |= m->game[i];
+				m->hidden |= bit;
+			}
+		}
 	/* a button let go is the game's again at its next press */
 	m->hidden &= pad;
 	m->was = pad;

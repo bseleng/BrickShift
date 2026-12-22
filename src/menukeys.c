@@ -19,7 +19,7 @@ void mk_default(mk_table *t)
 
 bool mk_key_ok(int key)
 {
-	return key >= HK_A && key <= HK_R2;
+	return key >= HK_A && key < HK_KEYS && key != HK_START;
 }
 
 int mk_act_on(const mk_table *t, int key)
@@ -76,8 +76,8 @@ static int key_of(const char *s, size_t len)
 {
 	int k;
 
-	for (k = HK_A; k <= HK_R2; k++)
-		if (strlen(hk_key_map(k)) == len && !strncmp(hk_key_map(k), s, len)) return k;
+	for (k = HK_A; k < HK_KEYS; k++)
+		if (mk_key_ok(k) && strlen(hk_key_map(k)) == len && !strncmp(hk_key_map(k), s, len)) return k;
 	return -1;
 }
 

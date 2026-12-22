@@ -178,7 +178,7 @@ de = %s konnte nicht geladen werden: Es braucht %s, das BrickShift nicht hat
 ja = %s を読み込めませんでした（%s が必要ですが、BrickShift にはありません）
 it = Impossibile caricare %s: richiede %s, che BrickShift non ha
 vi = Không tải được %s: cần %s, mà BrickShift không có
-ko = %s 로드 실패: ZyperOS에 없는 %s 라이브러리가 필요합니다
+ko = %s 로드 실패: BrickShift에 없는 %s 라이브러리가 필요합니다
 ru = Не удалось загрузить %s. Отсутствует %s
 
 [launch.core_version]
@@ -192,7 +192,7 @@ de = %s konnte nicht geladen werden: Es braucht %s (%s), das BrickShift nicht ha
 ja = %s を読み込めませんでした（%s（%s）が必要ですが、BrickShift にはありません）
 it = Impossibile caricare %s: richiede %s (%s), che BrickShift non ha
 vi = Không tải được %s: cần %s (%s), mà BrickShift không có
-ko = %s 로드 실패: ZyperOS에 없는 %s (%s)가 필요합니다
+ko = %s 로드 실패: BrickShift에 없는 %s (%s)가 필요합니다
 ru = Не удалось загрузить %s. Отсутствует %s (%s)
 
 [launch.core_symbol]
@@ -206,7 +206,7 @@ de = %s konnte nicht geladen werden: Es ruft %s auf, das BrickShift nicht hat
 ja = %s を読み込めませんでした（%s を呼び出しますが、BrickShift にはありません）
 it = Impossibile caricare %s: chiama %s, che BrickShift non ha
 vi = Không tải được %s: gọi %s, mà BrickShift không có
-ko = %s 로드 실패: ZyperOS에 없는 %s 함수를 사용합니다
+ko = %s 로드 실패: BrickShift에 없는 %s 함수를 사용합니다
 ru = Не удалось загрузить %s. Нет функции %s
 
 [launch.core_failed]

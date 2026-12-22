@@ -252,7 +252,7 @@ ja = Zyper
 it = Zyper
 vi = Zyper
 ko = Zyper
-ru = Zyper
+ru = Талисман в меню
 
 [look.reset]
 note = The Theme page's last row: the accent, tones, folders' color, corners, Highlight and Zyper as ZyperOS ships them

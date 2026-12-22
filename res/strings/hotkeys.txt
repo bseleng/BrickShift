@@ -147,7 +147,7 @@ ru = Нет
 
 [hotkeys.game_note]
 note = The Hotkeys list's footer, under a rule below the rows, while the cursor is on one of the game's hotkeys (Quick Save to Fast Forward; the Screenshot is MENU's): they work in a game, SELECT held with the button. Pairs with hotkeys.menu_note, the footer of MENU's chords. SELECT is the button's printed name, drawn as its key. One line at the menu's size in the widest panel, about 750 units.
-en = In a game, with SELECT held.
+en = SELECT+button, MENU+D-pad
 zh-Hans = 游戏中，按住 SELECT 使用。
 es = En juego, con SELECT pulsado.
 pt-BR = No jogo, com SELECT pressionado.
@@ -157,7 +157,7 @@ ja = ゲーム中、SELECT を押したまま。
 it = In gioco, con SELECT premuto.
 vi = Trong trò chơi, khi giữ SELECT.
 ko = 게임 중 SELECT와 함께 누르세요.
-ru = В игре удерживайте SELECT.
+ru = SELECT+кнопка, MENU+крест
 
 [hotkeys.mic_note]
 note = The Hotkeys list's footer, as hotkeys.game_note, while the cursor is on hotkeys.mic: while its buttons are held, a DS game hears a blow into its microphone; in other games it does nothing. "Held" is the hotkey's keys held down. One line at the menu's size in the widest panel, about 750 units: about as long as English's.
@@ -287,7 +287,7 @@ ru = Ожидание нажатия
 
 [hotkeys.capture_hint]
 note = The capture screen's first line under the keys: hold SELECT, then press one more button. SELECT is the button's printed name, drawn as its key. One line, about 760 units.
-en = Hold SELECT, then press a button.
+en = SELECT+button, MENU+D-pad
 zh-Hans = 按住 SELECT，再按一个键。
 es = Mantén SELECT y pulsa un botón.
 pt-BR = Segure SELECT e aperte um botão.
@@ -297,7 +297,7 @@ ja = SELECT を押したまま、ボタンを押す。
 it = Tieni SELECT e premi un tasto.
 vi = Giữ SELECT, rồi nhấn một nút.
 ko = SELECT를 누른 채 버튼을 누르세요.
-ru = Зажмите SELECT и нажмите кнопку.
+ru = SELECT+кнопка, MENU+крест
 
 [hotkeys.capture_keep]
 note = The capture screen's second line once SELECT and a button are down: letting go keeps them as the hotkey's keys.
@@ -565,3 +565,58 @@ vi = Giữ %s, rồi nhấn một nút.
 ko = %s와 함께 버튼을 누르세요.
 ru = Удерживайте %s и нажмите кнопку.
 
+[hotkeys.rewind]
+note = Hold the assigned chord to go back in time on supported cores.
+en = Rewind
+zh-Hans = 倒带
+es = Rebobinar
+pt-BR = Retroceder
+fr = Rembobiner
+de = Zurückspulen
+ja = 巻き戻し
+it = Riavvolgi
+vi = Tua lại
+ko = 되감기
+ru = Перемотка назад
+
+[hotkeys.rewind_note]
+note = A held hotkey, available on selected cores only.
+en = Hold on supported cores.
+zh-Hans = 仅支持的核心可长按使用。
+es = Mantén pulsado en núcleos compatibles.
+pt-BR = Segure nos núcleos compatíveis.
+fr = Maintenir sur les cœurs compatibles.
+de = Bei passenden Kernen halten.
+ja = 対応コアで長押しします。
+it = Tieni premuto sui core compatibili.
+vi = Giữ trên lõi hỗ trợ.
+ko = 지원 코어에서 길게 누르세요.
+ru = Зажмите для перемотки.
+
+[hotkeys.clear_binding]
+note = X alone clears this game action while capturing.
+en = X clears, B cancels.
+zh-Hans = X 清除，B 取消。
+es = X borra, B cancela.
+pt-BR = X limpa, B cancela.
+fr = X efface, B annule.
+de = X löscht, B bricht ab.
+ja = X で解除、B でキャンセル。
+it = X cancella, B annulla.
+vi = X xóa, B hủy.
+ko = X 해제, B 취소
+ru = X — убрать, B — отмена
+
+[hotkeys.lock_note]
+note = How the lock behaves while playing.
+en = Pauses play and locks buttons.
+zh-Hans = 暂停游戏并锁定按键。
+es = Pausa y bloquea los botones.
+pt-BR = Pausa e bloqueia os botões.
+fr = Pause et verrouillage des touches.
+de = Pausiert und sperrt die Tasten.
+ja = 一時停止してボタンをロック。
+it = Pausa e blocca i tasti.
+vi = Tạm dừng và khóa nút.
+ko = 일시 정지 및 버튼 잠금
+ru = Пауза и защита от нажатий

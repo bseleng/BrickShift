@@ -1299,7 +1299,7 @@ de = BrickShift liest Karten im Format exFAT, FAT32 oder ext4.
 ja = BrickShift が読み取れるのは exFAT、FAT32、ext4 形式のカードです。
 it = BrickShift legge schede formattate in exFAT, FAT32 o ext4.
 vi = BrickShift đọc được thẻ định dạng exFAT, FAT32 hoặc ext4.
-ko = ZyperOS는 exFAT, FAT32, ext4로 포맷된 카드를 읽을 수 있어요.
+ko = BrickShift는 exFAT, FAT32, ext4로 포맷된 카드를 읽을 수 있어요.
 ru = BrickShift поддерживает exFAT, FAT32 и ext4.
 
 [storage.card2_failed_sub]

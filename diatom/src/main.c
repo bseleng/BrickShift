@@ -24,6 +24,7 @@
 
 #include "cheats.h"
 #include "cheevos.h"
+#include "bs_history.h"
 #include "chord.h"
 #include "diatom.h"
 #include "emumeter.h"
@@ -129,6 +130,8 @@ static void levels_forget(void);
 static void apply_display(int mode, diatom_filter filter);
 static void load_refused(void);
 
+static bs_history g_history;
+static bool g_replay;
 static diatom_core     *g_core;   /* resident, never unloaded */
 static bool             g_paused; /* the in-game menu is open (menu_pause) */
 static diatom_policy    g_policy;
@@ -1207,6 +1210,15 @@ void diatom_on_audio_batch_store(const int16_t *data, size_t frames)
 		}
 	}
 	if (g_audio_fast) return;    /* the frame loop pushes silence instead */
+	if (g_replay) {
+		static const int16_t silent[1024] = {0};
+		while (frames) {
+			size_t n = frames > 512 ? 512 : frames;
+			diatom_audio_push(silent, n);
+			frames -= n;
+		}
+		return;
+	}
 	diatom_audio_note_input(data, frames);
 	if (g_audio_warmup) return;
 	diatom_audio_push(data, frames);
@@ -2595,7 +2607,7 @@ static bool state_plane_msg(const diatom_msg *m)
 	case DIATOM_MSG_CHANNELS:    channels_emit();  return true;
 	case DIATOM_MSG_SETCHANNELS: channels_set(m);  return true;
 	case DIATOM_MSG_DISC:    disc_emit();  return true;
-	case DIATOM_MSG_SETDISC: disc_set(m);  return true;
+	case DIATOM_MSG_SETDISC: bs_clear(&g_history); disc_set(m);  return true;
 	case DIATOM_MSG_SCREENS:    screens_emit();      return true;
 	case DIATOM_MSG_SETSCREENS: screens_set(m);      return true;
 	case DIATOM_MSG_STYLUS:     stylus_emit();       return true;
@@ -2657,6 +2669,7 @@ static bool state_plane_msg(const diatom_msg *m)
 	}
 	case DIATOM_MSG_CHEEVOS: diatom_cheevos_emit(); return true;
 	case DIATOM_MSG_SETCHEATS:
+		bs_clear(&g_history);
 		/* A switch in the in-game menu: the codes on from now. A file
 		 * that will not read changes nothing, and says so. */
 		if (diatom_cheats_read(m->path) < 0) {
@@ -2667,6 +2680,7 @@ static bool state_plane_msg(const diatom_msg *m)
 		diatom_proto_send("CHEATS\tcount=%d", diatom_cheats_count());
 		return true;
 	case DIATOM_MSG_SETCHEEVOS:
+		bs_clear(&g_history);
 		if (m->console) diatom_cheevos_set_console((unsigned)m->console);
 		diatom_cheevos_load(m->path);
 		diatom_cheevos_emit();
@@ -2704,7 +2718,7 @@ static void bg_report(bool wait, bool apply)
 		diatom_proto_send(ok ? "SAVED\tpath=%s" : "ERROR\tcode=save_failed\tmsg=%s", path);
 		break;
 	case DIATOM_BG_LOAD:
-		if (apply && ok) diatom_rumble_forget();
+		if (apply && ok) { bs_clear(&g_history); diatom_rumble_forget(); }
 		/* A state may carry the core's codes away: handed again */
 		if (apply && ok) diatom_cheats_apply(g_core);
 		if (apply)
@@ -2748,6 +2762,7 @@ static bool game_msg(const diatom_msg *m)
 			return true;
 		}
 		if (diatom_state_load(g_core, m->path)) {
+			bs_clear(&g_history);
 			diatom_rumble_forget();
 			diatom_cheats_apply(g_core);
 			diatom_proto_send("LOADED\tpath=%s", m->path);
@@ -2756,6 +2771,7 @@ static bool game_msg(const diatom_msg *m)
 		}
 		return true;
 	case DIATOM_MSG_RESET:
+		bs_clear(&g_history);
 		/* The menu's Reset row, or a launcher's reset while the game runs.
 		 * From the menu the game stays paused - the launcher still owns the
 		 * display and sends RESUME when it is done. */
@@ -2781,6 +2797,7 @@ static bool game_msg(const diatom_msg *m)
 		g_idle_said = false;
 		return true;
 	case DIATOM_MSG_SETOPT:
+		bs_clear(&g_history);
 		diatom_proto_send(diatom_options_set(m->key, m->value)
 		                  ? "OPTSET\tkey=%s" : "ERROR\tcode=bad_option\tmsg=%s",
 		                  m->key);
@@ -2937,14 +2954,19 @@ static uint32_t sel_poll(uint32_t pad, uint32_t pressed, uint32_t *give)
 	view = chord_view(&g_sel, pad, g_sel_pad, pressed, g_sel_live);
 	o = chord_turn(&g_sel, view, g_sel_was, diatom_port_now_us() / 1000, g_sel_live);
 	mc_before = g_mc_acts;
-	/* Held from its chord until its key is let go: the microphone hears a
-	 * blow for that long, and the core reads it later in this frame */
-	diatom_mic_hold(chord_holding(&g_sel, CHORD_MIC));
 	/* The hold is MENU: its chords see the key as where the handheld has
 	 * one, and so does the port's brightness (MENU+VOL) */
 	const uint32_t menu_pad = pad | (o.menu_held ? DIATOM_BIT(DIATOM_BTN_MENU) : 0);
 	const uint32_t mine = mchord_poll(&g_mc, menu_pad, pressed, &g_mc_acts);
 
+	const uint32_t dirs = mine & MENU_DIRECTIONS;
+	unsigned held_acts = 0;
+	if (menu_pad & DIATOM_BIT(DIATOM_BTN_MENU))
+		for (int i = 0; dirs && i < 4; i++)
+			if (dirs & DIATOM_BIT(i)) held_acts |= g_mc.game[i] >> MCHORD_ACTS;
+	diatom_mic_hold(chord_holding(&g_sel, CHORD_MIC) || (held_acts & (1u << CHORD_MIC)));
+	g_history.held = (chord_holding(&g_sel, CHORD_REWIND) && (pad & DIATOM_BIT(DIATOM_BTN_SELECT))) ||
+	                 (held_acts & (1u << CHORD_REWIND));
 	g_sel_was = view;
 	g_sel_pad = pad;
 	g_sel_acts |= o.acts;
@@ -2989,6 +3011,10 @@ static void sel_live_update(void)
 		g_sel_live &= ~(chord_key_of(&g_sel, CHORD_SAVE) | chord_key_of(&g_sel, CHORD_LOAD));
 	g_sel_mic = diatom_mic_listening();
 	if (!g_sel_mic) g_sel_live &= ~chord_key_of(&g_sel, CHORD_MIC);
+	if (!g_sel_states || !g_history.allowed || g_history.failed)
+		g_sel_live &= ~chord_key_of(&g_sel, CHORD_REWIND);
+	mchord_game(&g_mc, &g_sel, g_sel_live);
+	g_sel_live &= ~MENU_DIRECTIONS;
 }
 
 /* A fresh start for SELECT: at a game's start and as the menu resumes it,
@@ -3010,6 +3036,7 @@ static void sel_reset(uint32_t pad)
 	g_sel_took = 0;
 	diatom_mic_hold(false);
 	mchord_restart(&g_mc, pad);
+	g_history.held = false;
 	g_mc_acts = 0;
 	diatom_env_poll_hook(sel_poll);
 }
@@ -3062,6 +3089,11 @@ static void hotkeys_set(const char *spec, bool say)
 		ok = chord_keys_parse(spec, key);
 	}
 	if (ok) {
+		if (g_hk_keyed && key[CHORD_REWIND] != g_hk_key[CHORD_REWIND]) {
+			bs_clear(&g_history);
+			g_history.failed = false;
+			g_history.slow = 0;
+		}
 		memcpy(g_hk_key, key, sizeof key);
 		g_hk_keyed = true;
 		chord_set_keys(&g_sel, g_hk_key);
@@ -3285,6 +3317,9 @@ static int run_session_inner(const diatom_session *sn)
 	/* Per-game state that must not carry over from the previous session. */
 	g_speed_ix = 0;
 	g_ffwd_set = -1;
+	bs_clear(&g_history);
+	g_history = (bs_history){0};
+	g_replay = false;
 	g_sel_states = true;
 	hotkeys_set(sn->hotkeys, false);
 	menukeys_set(sn->menukeys);
@@ -3662,6 +3697,8 @@ static int run_session_inner(const diatom_session *sn)
 	 * or load, so under SELECT its R1 and L1 are its own. Asked after the
 	 * warmup, when a core whose machine runs on a thread (flycast2021) has a
 	 * state to size; once a game, since some cores size it by writing one. */
+	g_history.allowed = bs_supported(sn->core) && !diatom_hw_active() &&
+	                    g_core->serialize && g_core->unserialize;
 	if (!g_core->serialize_size || !g_core->serialize_size()) {
 		g_sel_states = false;
 		sel_live_update();
@@ -3673,6 +3710,7 @@ static int run_session_inner(const diatom_session *sn)
 	 * back from it is coming back from the menu's: a key still held is not
 	 * a press, and the sound the device played out meanwhile is filled
 	 * again before the first frame (as the frame loop's resume, below). */
+	sel_live_update();
 	if (sn->paused && diatom_proto_active()) {
 		if (!start_paused(sn)) {
 			stop = true;
@@ -3863,6 +3901,33 @@ static int run_session_inner(const diatom_session *sn)
 			diatom_env_frame_shown(shown);
 			last_shown = shown;
 
+			/* The only history work when unbound is the branch. Stay on
+			 * the emulation thread, between frames, as quick loads do. */
+			if (g_history.allowed && g_sel_states && !g_history.failed &&
+			    g_hk_key[CHORD_REWIND] >= 0 && g_speed_ix == 0) {
+				bool capture = !g_history.held && g_history.ticks + 1 >= BS_HISTORY_STEP;
+				uint64_t start = capture ? diatom_port_now_us() : 0;
+				g_replay = bs_step(&g_history, g_core->serialize_size, g_core->serialize,
+				                   g_core->unserialize, diatom_cheevos_progress_size,
+				                   diatom_cheevos_progress_save, diatom_cheevos_progress_restore);
+				if (capture) {
+					/* Back off if three consecutive saves cost over a quarter frame. */
+					g_history.slow = diatom_port_now_us() - start > frame_us / 4 ?
+					                 g_history.slow + 1 : 0;
+					if (g_history.slow >= 3) {
+						bs_clear(&g_history);
+						g_history.failed = true;
+					}
+				}
+				if (g_history.failed) {
+					diatom_port_log(DIATOM_LOG_WARN, "rewind: disabled, state rejected or too costly");
+					sel_live_update();
+				}
+				if (g_replay && !g_history.ticks) {
+					diatom_rumble_forget();
+					diatom_cheats_apply(g_core);
+				}
+			}
 			diatom_env_frame_begin();
 			g_frame_pic = false;
 			g_core->run();
@@ -3890,7 +3955,8 @@ static int run_session_inner(const diatom_session *sn)
 			 * the previous frame, so they have to be evaluated once per frame,
 			 * here, and not over a socket at 10Hz. Every frame the game runs,
 			 * fast or not. */
-			diatom_cheevos_frame();
+			if (!g_replay) diatom_cheevos_frame();
+			g_replay = false;
 
 			/* A running average, an eighth new, of each kind. The first one
 			 * measured seeds both, so the first fast turn has a figure. */
@@ -4106,7 +4172,7 @@ static int run_session_inner(const diatom_session *sn)
 		 * here, once a turn, before the DS's L2 and R2 below, so a shoulder
 		 * a chord took does not also switch a screen. */
 		{
-			unsigned acts = g_sel_acts;
+			unsigned acts = g_sel_acts | (g_mc_acts >> MCHORD_ACTS);
 			int step = ((acts >> CHORD_FASTER) & 1) - ((acts >> CHORD_SLOWER) & 1);
 			const int ffwd_set = g_ffwd_set;
 
@@ -4149,6 +4215,7 @@ static int run_session_inner(const diatom_session *sn)
 					            diatom_port_now_us() - step_t0,
 					            paused_us - step_pause0, frame_us,
 					            diatom_audio_dropped() - step_drop0, &step_sleep);
+					bs_clear(&g_history);
 					g_speed_ix = to;
 					{
 						char x[8];
@@ -4568,6 +4635,8 @@ static int run_session_inner(const diatom_session *sn)
 	 * quick load is not handed to a game that is over. */
 	bg_report(true, false);
 	diatom_env_poll_hook(NULL);
+	bs_clear(&g_history);
+	g_replay = false;
 	diatom_env_link_hold(NULL);
 	g_hold_sn = NULL;
 	g_link_hold_stop = false;

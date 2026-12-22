@@ -47,7 +47,7 @@ de = BrickShift kann die Spiele dieses Systems noch nicht für RetroAchievements
 ja = BrickShift はまだこのシステムのゲームを RetroAchievements 用に識別できません。
 it = BrickShift non sa ancora riconoscere i giochi di questo sistema per RetroAchievements.
 vi = BrickShift chưa nhận diện được trò chơi của hệ máy này cho RetroAchievements.
-ko = ZyperOS는 아직 이 시스템의 게임을 RetroAchievements용으로 식별할 수 없습니다.
+ko = BrickShift는 아직 이 시스템의 게임을 RetroAchievements용으로 식별할 수 없습니다.
 ru = BrickShift пока не распознаёт игры этой системы для RetroAchievements.
 
 [achtab.not_file]

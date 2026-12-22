@@ -83,4 +83,4 @@ ja = ナイトモードの時間だけダーク。
 it = Scuro nelle ore della Modalità notte, chiaro di giorno.
 vi = Tối trong giờ của Chế độ ban đêm, sáng vào thời gian còn lại.
 ko = 야간 모드 시간에는 어둡게, 그 외에는 밝게 표시합니다.
-ru = В часы ночного режима включается тёмная тема, в остальное время — светлая.
+ru = В ночном режиме тема тёмная, днём — светлая.

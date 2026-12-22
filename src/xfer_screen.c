@@ -624,7 +624,7 @@ xfer_logs_kit *xfer_logs_gather(void)
 			if (!strncmp(l, "version ", 8)) snprintf(sysver, sizeof sysver, "%.*s", (int)strcspn(l + 8, "\n"), l + 8);
 		fclose(f);
 	}
-	ABOUT("ZyperOS %s\n", ZYPEROS_VERSION);
+	ABOUT("BrickShift %s (ZyperOS %s)\n", BRICKSHIFT_VERSION, ZYPEROS_VERSION);
 	ABOUT("Device: %s (%s)\n", plat_profile()->name, plat_profile()->id);
 	ABOUT("System: %s\n", sysver);
 	ABOUT("Packed %s, up %.0f minutes\n", stamp, up / 60);

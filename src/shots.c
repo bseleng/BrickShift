@@ -946,7 +946,7 @@ static void shot_list_draw(app *a, const char *heading, const menu_choice *ch, i
 {
 	menu_row pr[MENU_CHOICES_MAX + 3];
 	static char pw[MENU_CHOICES_MAX][64];
-	static char pn[2][CHV_WRAP_COLS];
+	static char pn[1][CHV_WRAP_COLS];
 	const int at = shot_pick_index(ch);
 	int k, np = ch->n, kept = ch->none ? -1 : ch->cur;
 
@@ -971,13 +971,13 @@ static void shot_list_draw(app *a, const char *heading, const menu_choice *ch, i
 	const bool drawn = ch->hover && ch->hover->draw;
 
 	if (ch->notes && !drawn) {   /* what the choice under the cursor does */
-		int nl = menu_pick_note(ch->notes[at], pn);
+		const char *tail = menu_pick_note(ch->notes[at], pn);
 
 		/* drawn in lines, said whole to the host's check, as menu_pick says it */
-		if (nl > 1) ui_fit_drawn(ch->notes[at]);
+		if (*tail) ui_fit_drawn(ch->notes[at]);
 		pr[np++] = MENU_RULE;
-		pr[np++] = MENU_BODY(nl > 0 ? pn[0] : "");
-		pr[np++] = MENU_BODY(nl > 1 ? pn[1] : "");
+		pr[np++] = MENU_BODY(pn[0]);
+		pr[np++] = MENU_BODY(tail);
 	}
 	g_menu_epoch++;   /* another menu: a list opens at rest on its choice, as menu_run marks it */
 	g_menu_tabs = NULL;   /* a list of its own: the row's name, no tabs */

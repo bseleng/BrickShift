@@ -261,7 +261,7 @@ static void zyperos_menu_offline(void)
 
 	printf("ZyperOS menu, radio off:\n");
 	ck(n == PM_ROWS, "every row is filled");
-	ck(!strcmp(heading, "ZyperOS"), "heading");
+	ck(!strcmp(heading, "BrickShift"), "heading");
 	ck(!strcmp(val(&rows[PM_WIFI]), "Off"), "Wi-Fi reads Off, its switch's value");
 	ck(!strcmp(val(&rows[PM_XFER]), "Needs Wi-Fi"), "OTH says why it is dead");
 	ck(!rows[PM_XFER].live, "OTH is not selectable offline");
@@ -1169,7 +1169,7 @@ static void system_menu(void)
 	/* Shader right under Display, no caption between (what a mode does is
 	 * said in its list, beside a picture of it) */
 	ck(sm_at(&u, SM_SHADER) == sm_at(&u, SM_BORDER) + 1 &&
-	   !strcmp(rows[sm_at(&u, SM_SHADER)].label, "Shader") &&
+	   !strcmp(rows[sm_at(&u, SM_SHADER)].label, "System Shader") &&
 	   !strcmp(val(&rows[sm_at(&u, SM_SHADER)]), "Off") && rows[sm_at(&u, SM_SHADER)].live,
 	   "Shader right after Display and its Border, Off when nothing is said, a stop");
 	ck(b.sound[sm_at(&u, SM_SHADER)] == MENU_SND_RING, "and it steps round, on A too");
@@ -1833,7 +1833,7 @@ static void radio_less(void)
 	   "no account rows: an account nobody can reach can only fail");
 	ck(!has_label(rows, n, "Achievements"), "and no Achievements row");
 	ck(has_label(rows, n, "Audio Output") && has_label(rows, n, "Play Time") &&
-	   has_label(rows, n, "Controls") && has_label(rows, n, "About ZyperOS") &&
+	   has_label(rows, n, "Controls") && has_label(rows, n, "About BrickShift") &&
 	   has_label(rows, n, "Date & Time"),
 	   "the rest is all there, Date & Time with it");
 	ck(!has_label(rows, n, "Card Style") && has_label(rows, n, "Appearance"),
@@ -2579,7 +2579,7 @@ static void ingame_rows(void)
 {
 	static const char *const game[] = { "Continue", "Save", "Load", "Quick Slot", "Player 2",
 	                                    "Core Settings", "Achievements", "Reset", "Quit" };
-	static const char *const dsp[] = { "Display", "Shader", "Screens", "Swap Screens", "Stylus",
+	static const char *const dsp[] = { "Display", "System Shader", "Screens", "Swap Screens", "Stylus",
 	                                   "On-Screen Stats" };
 	gm_ui u = { 0 };
 	gm_bufs b;
@@ -2656,7 +2656,7 @@ static void ingame_rows(void)
 	/* Display: a DS game adds the screens' three, in this order */
 	n = gm_rows(&u, GT_DISPLAY, rows, &b);
 	printf("in-game menu, Display tab:\n");
-	ck(n == 3 && !strcmp(rows[0].label, "Display") && !strcmp(rows[1].label, "Shader") &&
+	ck(n == 3 && !strcmp(rows[0].label, "Display") && !strcmp(rows[1].label, "System Shader") &&
 	   !strcmp(rows[2].label, "On-Screen Stats"),
 	   "a game that is not a DS one: Display, Shader and On-Screen Stats");
 	/* On-Screen Stats, the tab's last row (src/hudmenu.h): On or Off, left
@@ -2803,7 +2803,7 @@ static void ingame_rows(void)
 	ck(!strcmp(rows[0].label, "Display") && rows[0].value && !strcmp(rows[0].value, "Actual Size"),
 	   "Display, its value the mode it draws");
 	ck(!(b.sound[0] & MENU_SND_RING), "Left and Right step nothing on it (no ring)");
-	ck(!strcmp(rows[1].label, "Shader") && rows[1].value && !strcmp(rows[1].value, "Off") &&
+	ck(!strcmp(rows[1].label, "System Shader") && rows[1].value && !strcmp(rows[1].value, "Off") &&
 	   (b.sound[1] & MENU_SND_RING), "Shader, Off, stepping round as over a game");
 	ck(reachable(rows, n, got, GM_MAX_ROWS) == 2, "every row a stop");
 	ck(gm_tab_rows(&u, GT_CONTROLS, ids) == 0 && gm_tab_rows(&u, GT_ACHIEVEMENTS, ids) == 0,

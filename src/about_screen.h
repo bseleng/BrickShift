@@ -28,7 +28,7 @@
 #define ABOUT_WALKED 4
 
 /* the credits, the handhelds' heading and names, and the footer */
-#define ABOUT_THANKS_ROWS 32
+#define ABOUT_THANKS_ROWS 34
 /* the handhelds' lines, a helper's going on under their name (handheld_rows) */
 #define ABOUT_HAND_LINES 16
 

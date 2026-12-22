@@ -11,10 +11,10 @@
  * its word for Diatom are that button's, one copy for the capture screens,
  * MENU's chords and the RUN line */
 static const in_button KEY_IN[HK_KEYS] = {
-	IN_ACCEPT, IN_BACK, IN_X, IN_Y, IN_L1, IN_R1, IN_L2, IN_R2, IN_START
+	IN_ACCEPT, IN_BACK, IN_X, IN_Y, IN_L1, IN_R1, IN_L2, IN_R2, IN_START, IN_UP, IN_DOWN, IN_LEFT, IN_RIGHT
 };
 static const char *const ACT_NAME[HK_ACTS] = {
-	"save", "load", "faster", "slower", "shader", "display", "reset", "quit", "ffwd", "mic"
+	"save", "load", "faster", "slower", "shader", "display", "reset", "quit", "ffwd", "mic", "rewind"
 };
 static const char *const FF_WORD[HK_FF_STEPS] = { "1.5", "2", "3", "max" };
 static const int FF_HALF[HK_FF_STEPS] = { 3, 4, 6, 0 };
@@ -24,7 +24,7 @@ static const int FF_HALF[HK_FF_STEPS] = { 3, 4, 6, 0 };
 #define SHOT_PAIR "shot"
 
 const hk_act hk_order[HK_ACTS] = {
-	HK_SAVE, HK_LOAD, HK_FASTER, HK_SLOWER, HK_FFWD,
+	HK_SAVE, HK_LOAD, HK_FASTER, HK_SLOWER, HK_FFWD, HK_REWIND,
 	HK_SHADER, HK_DISPLAY, HK_RESET, HK_QUIT, HK_MIC
 };
 
@@ -240,5 +240,5 @@ void hk_chord(const hk_table *t, hk_act a, char *out, size_t n)
 {
 	if (!n) return;
 	if ((unsigned)a >= HK_ACTS || t->key[a] < 0) out[0] = '\0';
-	else snprintf(out, n, "SELECT+%s", hk_key_name(t->key[a]));
+	else snprintf(out, n, "%s+%s", t->key[a] >= HK_UP ? "MENU" : "SELECT", hk_key_name(t->key[a]));
 }

@@ -24,8 +24,8 @@
  * locks over (game_lock). Over a program of its own portkeys judges them,
  * and for the lock stops the program and starts the launcher to lock over it
  * (src/portmenu.h's PORT_MENU_LOCK_ARG, mk_lock_port). Never START,
- * which is Home with MENU (MENU+START held, tools/zyhome.c), nor SELECT,
- * the d-pad or a volume key (MENU+volume is the Pixel 2's brightness). The
+ * which is Home with MENU (MENU+START held, tools/zyhome.c), nor SELECT
+ * or a volume key (MENU+volume is the Pixel 2's brightness). The
  * buttons are src/hotkeys.h's, by the same names. */
 #include "hotkeys.h"
 
@@ -39,14 +39,14 @@ extern const unsigned MK_HOLD_MS[MK_HOLDS];
 #define MK_HOLD_DEFAULT 2000
 
 typedef struct {
-	signed char key[MK_ACTS];     /* HK_A ... HK_R2 */
+	signed char key[MK_ACTS];     /* HK_A ... HK_RIGHT except START */
 	unsigned    hold_ms;          /* one of MK_HOLD_MS */
 } mk_table;
 
 /* ZyperOS's own: MENU+L1 a screenshot, MENU+L2 the lock, 2 s to unlock */
 void mk_default(mk_table *t);
 
-/* Whether `key` (HK_*) may go with MENU: A, B, X, Y and the four shoulders */
+/* Whether `key` (HK_*) may go with MENU: A, B, X, Y, the shoulders and the d-pad */
 bool mk_key_ok(int key);
 
 /* The action `key` is on, or -1 */

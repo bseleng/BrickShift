@@ -34,6 +34,15 @@ static void rules(void)
 
 	printf("the rules\n");
 	hk_default(&t);
+	ck(t.key[HK_REWIND] == HK_NONE, "rewind starts unbound");
+	hk_set(&t, HK_REWIND, HK_LEFT);
+	hk_store(&t, s, sizeof s);
+	ck(hk_load(s, &u) && hk_equal(&t, &u), "MENU direction survives storage");
+	hk_chord(&u, HK_REWIND, s, sizeof s);
+	ck(!strcmp(s, "MENU+LEFT"), "the direction is held with MENU");
+	hk_run(&u, s, sizeof s);
+	ck(strstr(s, "rewind:left") != NULL, "Diatom receives the rewind key");
+	hk_default(&t);
 	ck(t.key[HK_SAVE] == HK_R1 && t.key[HK_LOAD] == HK_L1 && t.key[HK_FASTER] == HK_R2 &&
 	   t.key[HK_SLOWER] == HK_L2 && t.key[HK_MIC] == HK_Y && t.key[HK_RESET] == HK_NONE &&
 	   t.key[HK_QUIT] == HK_NONE,
@@ -221,7 +230,9 @@ static void menukeys(void)
 	ck(!strcmp(c, "MENU+L2"), "the lock's chord as the page writes it");
 	ck(mk_act_on(&t, HK_L1) == MK_SHOT && mk_act_on(&t, HK_R1) < 0, "the action a key is on");
 	ck(!mk_key_ok(HK_START) && !mk_key_ok(HK_NONE) && mk_key_ok(HK_A) && mk_key_ok(HK_R2),
-	   "never START (MENU+START is Home): the faces and the shoulders only");
+	   "never START (MENU+START is Home)");
+	ck(mk_load("1;shot:up,lock:right", &back) && back.key[MK_SHOT] == HK_UP &&
+	   back.key[MK_LOCK] == HK_RIGHT, "directions for global actions");
 	mk_store(&t, s, sizeof s);
 	ck(!s[0], "MENU's own keeps nothing");
 	mk_swap(&t, MK_SHOT, HK_L2);

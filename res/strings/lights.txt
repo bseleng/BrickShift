@@ -101,7 +101,7 @@ ko = 모두 켜짐
 ru = Всё включено
 
 [lights.some_on]
-note = MENU > LED Lights' value: how many parts are on, 1 to 4 (es, pt-BR, fr: las luces, as luzes, les lumières). tight: 15 bytes at most. English has one form for both.
+note = MENU > LED Lights' value: number of enabled parts (es, pt-BR, fr: las luces, as luzes, les lumières). tight: 63 bytes at most. English has one form for both.
 en.one = %d on
 en.other = %d on
 zh-Hans = %d 项开启

@@ -1350,7 +1350,8 @@ int menu_build(app *a, screen_id screen, int sys,
 		u.power_hold = powerhold_mode();
 		u.saver     = g_saver_s;
 		{
-			static char lv[16];
+			/* Formatted UTF-8 count, including the translated word and punctuation. */
+			static char lv[64];
 			u.lights = u.no_lights ? NULL : side_lights_value(plat_side_lights(), plat_side_light_parts(), lv, sizeof lv);
 		}
 		{

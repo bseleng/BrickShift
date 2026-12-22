@@ -123,7 +123,7 @@ const char *sys_menu_tab_name(pm_tab t)
 	case PT_ABOUT:       return T(S_SYSMENU_TAB_ABOUT);
 	case PT_TABS:        break;
 	}
-	return "ZyperOS";
+	return "BrickShift";
 }
 
 int sys_menu_tab_rows(const sys_ui *u, pm_tab t, pm_row *out)
@@ -644,7 +644,7 @@ int sys_menu_build(const sys_ui *u, menu_row *out, menu_bufs *b,
 		full[SM_BORDER_COLOR] = (menu_row){ T(S_GAMEMENU_BORDER_COLOR), u->border_color, u->border_color != NULL };
 		/* How the picture is drawn at its last step, Off or a shader: this
 		 * system's, as Display Mode is (src/app.h SHADERS) */
-		full[SM_SHADER]  = (menu_row){ T(S_GAMEMENU_SHADER),
+		full[SM_SHADER]  = (menu_row){ T(S_GAMEMENU_SYSTEM_SHADER),
 		                              u->shader ? u->shader : T(S_MENU_OFF_TITLE), true };
 		/* How strongly, when it is an old screen (src/strength.h) */
 		full[SM_STRENGTH] = (menu_row){ T(S_GAMEMENU_STRENGTH),
@@ -696,7 +696,7 @@ int sys_menu_build(const sys_ui *u, menu_row *out, menu_bufs *b,
 	 * old heading: for measuring the panel and for tools/menu-check.c. */
 	bool all = u->tab < 0 || u->tab >= PT_TABS;
 
-	*heading = all ? "ZyperOS" : sys_menu_tab_name((pm_tab)u->tab);
+	*heading = all ? "BrickShift" : sys_menu_tab_name((pm_tab)u->tab);
 	/* The network's name, not its address. A settings row should say what the
 	 * setting IS; the address is a fact about the machine and lives on the
 	 * About page with the other ones. */

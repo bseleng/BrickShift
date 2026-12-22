@@ -57,6 +57,8 @@ typedef struct {
 	str_id      what_s;
 } about_thanks;
 static const about_thanks ABOUT_THANKS[] = {
+	{ "Tarik Caramanico", 0, "ZyperOS " ZYPEROS_VERSION, 0 },
+	{ "Flycastrophe", 0, "Dreamcast", 0 },
 	{ "Eric Reinsmidt", 0, "TortOS, Diatom", 0 },
 	{ "plastron", 0, NULL, S_ABOUT_THANKS_PLASTRON },
 	{ NULL, 0, NULL, S_ABOUT_THANKS_KERNEL },   /* the handheld's (about_pages) */
@@ -66,7 +68,7 @@ static const about_thanks ABOUT_THANKS[] = {
 	{ "plorpOS", 0, "DSperate, FAKE-08", 0 },
 	{ "OpenBOR Team", 0, "OpenBOR", 0 },
 	{ NULL, S_ABOUT_THANKS_MENU_MUSIC, "OpenGameArt", 0 },
-	{ "Lexend", 0, NULL, S_ABOUT_THANKS_LEXEND },
+	{ "Lexend, Noto Sans", 0, NULL, S_ABOUT_THANKS_LEXEND },
 	{ "SDL, Mesa", 0, NULL, S_ABOUT_THANKS_SDL },
 	{ "FFmpeg, SQLite", 0, NULL, S_ABOUT_THANKS_FFMPEG },
 	{ "minimp3, stb_vorbis", 0, NULL, S_ABOUT_THANKS_MINIMP3 },
@@ -329,7 +331,7 @@ void about_refresh(about_view *v, unsigned now)
 		snprintf(v->batt, sizeof v->batt, T(S_ABOUT_BATTERY_CHARGING), pct);
 	else
 		snprintf(v->batt, sizeof v->batt, "%d%%", pct);
-	snprintf(v->ver, sizeof v->ver, "%s", ZYPEROS_VERSION);
+	snprintf(v->ver, sizeof v->ver, "%s", BRICKSHIFT_VERSION);
 	snprintf(v->up, sizeof v->up, T(S_ABOUT_UPTIME), now / 3600000, (now / 60000) % 60);
 	v->system[0] = (menu_row){ T(S_ABOUT_VERSION), v->ver, false };
 	v->system[1] = (menu_row){ T(S_ABOUT_ADDRESS), v->addr, false };

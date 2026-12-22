@@ -78,7 +78,7 @@ typedef struct {
 static const str_id ACT_LABEL[] = {
 	S_HOTKEYS_QUICK_SAVE, S_HOTKEYS_QUICK_LOAD, S_CONTROLS_FASTER, S_CONTROLS_SLOWER,
 	S_HOTKEYS_SHADER, S_HOTKEYS_DISPLAY, S_HOTKEYS_RESET, S_GAMEMENU_QUIT,
-	S_HOTKEYS_FFWD, S_HOTKEYS_MIC
+	S_HOTKEYS_FFWD, S_HOTKEYS_MIC, S_HOTKEYS_REWIND
 };
 _Static_assert(sizeof ACT_LABEL / sizeof ACT_LABEL[0] == HK_ACTS, "a name for every hotkey");
 
@@ -141,9 +141,11 @@ static const char *scope_said(hk_page *p)
  * under the list.) */
 static str_id foot_id(int id)
 {
+	if (id == HK_REWIND) return S_HOTKEYS_REWIND_NOTE;
 	if (id == HK_MIC) return S_HOTKEYS_MIC_NOTE;
 	if (id >= 0 && id < HK_ACTS) return S_HOTKEYS_GAME_NOTE;
-	if (id == HKR_MK_SHOT || id == HKR_MK_LOCK) return S_HOTKEYS_MENU_NOTE;
+	if (id == HKR_MK_LOCK) return S_HOTKEYS_LOCK_NOTE;
+	if (id == HKR_MK_SHOT) return S_HOTKEYS_MENU_NOTE;
 	if (id == HKR_MK_HOLD) return S_HOTKEYS_HOLD_NOTE;
 	if (id == HKR_MK_BUTTON) return S_HOTKEYS_MENU_BUTTON_NOTE;
 	return S_COUNT;
@@ -383,7 +385,8 @@ static void capture_draw_as(app *a, hk_page *p, const char *heading, float k)
 	/* MENU's as the handheld prints it: FN on the R36S */
 	if (g_cap.menu) snprintf(hint, sizeof hint, T(S_HOTKEYS_MENU_CAPTURE_HINT), dev_menu_word(plat_profile()));
 	rows[0] = MENU_NOTE(g_cap.menu ? hint : T(S_HOTKEYS_CAPTURE_HINT));
-	rows[1] = MENU_NOTE(T(g_cap.key >= 0 ? S_HOTKEYS_CAPTURE_KEEP : S_HOTKEYS_CAPTURE_BACK));
+	rows[1] = MENU_NOTE(T(g_cap.key >= 0 ? S_HOTKEYS_CAPTURE_KEEP :
+	                      g_cap.menu ? S_HOTKEYS_CAPTURE_BACK : S_HOTKEYS_CLEAR_BINDING));
 	/* the widest panel, the lab's 800, so the line under the keys stays
 	 * whole in every language */
 	st.fixed_w = menu_most_w();
@@ -513,13 +516,26 @@ static int capture(app *a, hk_page *p, hk_act act)
 	/* SELECT is the hotkeys' holder here, however long it is held: where
 	 * SELECT held is the MENU Button, it is not MENU on this screen */
 	if (mb_held(mk_menu_button())) plat_menu_as(IN_NONE);
+	mk_capture(true);
 	while (!done && !want_quit && a->running) {
 		plat_input_poll(&a->in);
 		ui_sounds_follow();
 		if (a->in.quit_requested) { a->running = false; break; }
 		if (a->in.pressed[IN_POWER] || idle_due(a)) { power(a, p); break; }
 		if (a->in.pressed[IN_MENU]) break;
-		if (!g_cap.sel) {
+		if (a->in.held[IN_MENU] || g_cap.menu || mk_caught() >= HK_UP) {
+			if (!g_cap.menu) g_cap.key = HK_NONE;
+			g_cap.menu = g_cap.sel = true;
+			if (mk_caught() >= HK_UP) g_cap.key = mk_caught();
+			if (!a->in.held[IN_MENU]) {
+				key = g_cap.key;
+				done = true;
+			}
+		} else if (!g_cap.sel) {
+			if (a->in.pressed[IN_X] && !a->in.down[IN_SELECT]) {
+				key = -2; /* clear just this binding */
+				break;
+			}
 			if (a->in.down[IN_SELECT]) {
 				g_cap.sel = true;
 				uisound_play(DS_SOUND_MOVE);
@@ -528,7 +544,7 @@ static int capture(app *a, hk_page *p, hk_act act)
 				break;
 			}
 		} else {
-			for (i = 0; i < HK_KEYS; i++)
+			for (i = 0; i < HK_UP; i++)
 				if (a->in.pressed[hk_button(i)]) {
 					g_cap.key = i;
 					uisound_play(DS_SOUND_ACCEPT);
@@ -550,6 +566,7 @@ static int capture(app *a, hk_page *p, hk_act act)
 		plat_present();
 		ui_frame_rest(8);
 	}
+	mk_capture(false);
 	panel_close(a, lv, !a->running);
 	plat_input_flush();
 	memset(&a->in, 0, sizeof a->in);
@@ -562,7 +579,7 @@ static bool ask_swap(app *a, hk_page *p, const hk_table *t, hk_act act, int key,
 {
 	char q[320], chord[24], was[24];
 
-	snprintf(chord, sizeof chord, "SELECT+%s", hk_key_name(key));
+	snprintf(chord, sizeof chord, "%s+%s", key >= HK_UP ? dev_menu_word(plat_profile()) : "SELECT", hk_key_name(key));
 	hk_chord(t, act, was, sizeof was);
 	cq_text(CQ_HOTKEYS_SWAP, q, sizeof q, chord, T(ACT_LABEL[act]), T(ACT_LABEL[other]),
 	        was[0] ? was : T(S_HOTKEYS_NONE));
@@ -645,7 +662,8 @@ static menu_result key(app *a, void *ctx, in_button k, int sel)
 		hk_table t, back;
 		int got = capture(a, p, (hk_act)id), other;
 
-		if (got < 0 || !a->running) return MENU_STAY;
+		if (got == -1 || !a->running) return MENU_STAY;
+		if (got == -2) got = HK_NONE;
 		shown(p, &t, &back, NULL);
 		if (t.key[id] == got) return MENU_STAY;
 		other = hk_act_on(&t, got, id);

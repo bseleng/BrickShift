@@ -244,6 +244,11 @@ void p8_keys_save(const system_cfg *s, const char *file, const char *shots)
 	/* The table in force for the cart, as a Diatom game is sent it: This
 	 * Game's, PICO-8's, Every Game's or ZyperOS's own */
 	hks_get(HKS_GAME, s->tag, file, &hk);
+	/* PICO-8 runs outside Diatom. Do not send unsupported actions or
+	 * reinterpret MENU + direction as SELECT + direction there. */
+	hk.key[HK_REWIND] = HK_NONE;
+	for (int i = 0; i < HK_ACTS; i++)
+		if (hk.key[i] >= HK_UP) hk.key[i] = HK_NONE;
 	hk_run(&hk, run, sizeof run);
 	snprintf(text, sizeof text, "hotkeys\t%s\nshots\t%s\n", run, shots);
 	if (!write_whole(plat_flag(PORT_KEYS_FILE), text))

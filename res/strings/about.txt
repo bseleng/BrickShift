@@ -269,32 +269,32 @@ ko = 패널
 ru = Матрица экрана
 
 [about.the_name]
-note = The heading of About's third page: the story of the name, about.story.
-en = The name
-zh-Hans = 名字的由来
-es = El nombre
-pt-BR = O nome
-fr = Le nom
-de = Der Name
-ja = 名前の由来
-it = Il nome
-vi = Về cái tên
-ko = 이름의 유래
-ru = История названия
+note = About page three, the fork and its origin.
+en = About BrickShift
+zh-Hans = BrickShift
+es = BrickShift
+pt-BR = BrickShift
+fr = BrickShift
+de = BrickShift
+ja = BrickShift
+it = BrickShift
+vi = BrickShift
+ko = BrickShift
+ru = О проекте BrickShift
 
 [about.story]
-note = About, page 3, beside a photo of Zyper: my words about my dog Zyper, who died, after whom ZyperOS is named. Warm and plain; review: my own words, pt-BR above all. "zippy" and "hyper" are the two English words in the name: keep them in English and say what they mean. Signed "Tarik".
-en = ZyperOS is named after Zyper, my dog, who passed away. He was quick, light on his feet and full of energy, and that is what this system tries to be.\n\nThe name is also two words in one: zippy and hyper. Games start the moment you press A, and the menus never make you wait.\n\nTarik
-zh-Hans = ZyperOS 以我已经离开的狗狗 Zyper 命名。它敏捷、轻快、精力十足，这正是这个系统想成为的样子。\n\n这个名字也是两个英文单词的合体：zippy（敏捷）和 hyper（活力十足）。按下 A，游戏立刻开始；菜单也从不让你等待。\n\nTarik
-es = ZyperOS lleva el nombre de Zyper, mi perro, que ya no está. Era rápido, ágil y lleno de energía, y eso es lo que este sistema intenta ser.\n\nEl nombre también une dos palabras en inglés: zippy (veloz) y hyper (enérgico). Los juegos empiezan en cuanto pulsas A, y los menús nunca te hacen esperar.\n\nTarik
-pt-BR = O ZyperOS leva o nome do Zyper, meu cachorro, que já se foi. Ele era rápido, leve e cheio de energia, e é isso que este sistema tenta ser.\n\nO nome também junta duas palavras em inglês: zippy (ágil) e hyper (elétrico). Os jogos começam no instante em que você aperta A, e os menus nunca fazem você esperar.\n\nTarik
-fr = ZyperOS porte le nom de Zyper, mon chien, qui nous a quittés. Il était vif, léger et plein d'énergie, et c'est ce que ce système essaie d'être.\n\nLe nom réunit aussi deux mots anglais\u00a0: zippy (rapide) et hyper. Les jeux démarrent dès que vous appuyez sur A, et les menus ne vous font jamais attendre.\n\nTarik
-de = ZyperOS ist nach Zyper benannt, meinem Hund, der nicht mehr bei uns ist. Er war schnell, leichtfüßig und voller Energie, und genau das möchte dieses System sein.\n\nIm Namen stecken außerdem zwei englische Wörter: zippy (flink) und hyper (aufgedreht). Spiele starten, sobald du A drückst, und die Menüs lassen dich nie warten.\n\nTarik
-ja = ZyperOS の名前は、亡くなった私の愛犬 Zyper からとりました。すばしっこくて身軽で、元気いっぱいの子でした。このシステムが目指しているのも、そんな姿です。\n\nこの名前は、zippy（きびきびした）と hyper（元気いっぱい）という 2 つの英単語を合わせたものでもあります。A を押した瞬間にゲームが始まり、メニューで待たされることもありません。\n\nTarik
-it = ZyperOS prende il nome da Zyper, il mio cane, che non c'è più. Era veloce, agile e pieno di energia, ed è proprio ciò che questo sistema cerca di essere.\n\nIl nome unisce anche due parole inglesi: zippy (scattante) e hyper (pieno di energia). I giochi partono appena premi A, e i menu non ti fanno mai aspettare.\n\nTarik
-vi = ZyperOS mang tên Zyper, chú chó của tôi, giờ đã ra đi. Zyper nhanh nhẹn, nhẹ chân và tràn đầy năng lượng, và đó là điều hệ thống này muốn trở thành.\n\nCái tên cũng là hai từ tiếng Anh ghép làm một: zippy (nhanh nhẹn) và hyper (hăng hái). Trò chơi bắt đầu ngay khi bạn nhấn A, và menu không bao giờ bắt bạn chờ.\n\nTarik
-ko = ZyperOS는 세상을 떠난 제 반려견 Zyper의 이름을 따왔습니다. 빠르고 발걸음이 가벼우며 활기찼던 그 아이처럼, 이 시스템도 그런 모습을 지향합니다.\n\n이 이름에는 zippy와 hyper라는 두 단어도 담겨 있습니다. A를 누르는 순간 게임이 시작되고 메뉴에서도 기다릴 필요가 없습니다.\n\nTarik
-ru = Я назвал ZyperOS в память о моём псе Зайпере. Он был быстрым, лёгким на подъём и полным энергии. Такой мне хотелось сделать и эту систему.\n\nВ названии соединились два слова — zippy и hyper. Нажимаешь A, и игра тут же запускается. В меню тоже не приходится ждать.\n\nТарик
+note = The fork, its additions and the origin of the upstream mascot.
+en = BrickShift is a fork of ZyperOS for TrimUI Brick.\n\nIt adds a Russian interface with Cyrillic lettering and Flycastrophe as the default Dreamcast core. The Windows installer imports your BIOS files locally.
+zh-Hans = BrickShift 是面向 TrimUI Brick 的 ZyperOS 分支。\n\n新增了俄语界面和西里尔字母字体，Dreamcast 默认使用 Flycastrophe 核心。
+es = BrickShift es una variante de ZyperOS para TrimUI Brick.\n\nIncluye una interfaz en ruso con letras cirílicas y usa Flycastrophe por defecto para Dreamcast.
+pt-BR = BrickShift é uma versão de ZyperOS para TrimUI Brick.\n\nInclui uma interface em russo com fontes cirílicas e usa Flycastrophe como núcleo padrão para Dreamcast.
+fr = BrickShift est une variante de ZyperOS pour TrimUI Brick.\n\nElle ajoute une interface en russe avec des polices cyrilliques et utilise Flycastrophe par défaut pour la Dreamcast.
+de = BrickShift ist ein Fork von ZyperOS für den TrimUI Brick.\n\nNeu sind die russische Oberfläche mit kyrillischen Schriften und Flycastrophe als Standardkern für Dreamcast.
+ja = BrickShift は TrimUI Brick 用に ZyperOS をベースに開発したシステムです。\n\nロシア語の画面表示とキリル文字のフォントを追加し、ドリームキャストの標準コアに Flycastrophe を採用しました。
+it = BrickShift è una variante di ZyperOS per TrimUI Brick.\n\nAggiunge un’interfaccia in russo con caratteri cirillici e usa Flycastrophe come core predefinito per Dreamcast.
+vi = BrickShift là một nhánh của ZyperOS dành cho TrimUI Brick.\n\nHệ thống có giao diện tiếng Nga với phông chữ Kirin và dùng Flycastrophe làm lõi mặc định cho Dreamcast.
+ko = BrickShift는 TrimUI Brick용 ZyperOS 포크입니다.\n\n키릴 문자 글꼴과 러시아어 인터페이스를 추가하고 드림캐스트 기본 코어로 Flycastrophe를 사용합니다.
+ru = BrickShift — форк ZyperOS для TrimUI Brick.\n\nМы перевели меню и подсказки на русский и адаптировали шрифты для кириллицы.\n\nИгры Dreamcast по умолчанию запускаются через Flycastrophe. В установщике для Windows можно добавить Flycast2021 для совместимости.
 
 [about.thanks]
 note = The heading of About's last page, which scrolls: the projects ZyperOS is built on, a row each, the name and what of theirs it runs; then the people who help with other handhelds.
@@ -522,21 +522,21 @@ ru = Спасибо!
 
 [about.support_thanks]
 note = About's fifth page, beside the Discord's QR code: my thank-you, warm and plain, one sentence, no colon.
-en = Thank you for playing, testing and sharing ZyperOS.
-zh-Hans = 谢谢你游玩、测试和分享 ZyperOS。
-es = Gracias por jugar, probar y compartir ZyperOS.
-pt-BR = Obrigado por jogar, testar e compartilhar o ZyperOS.
-fr = Merci de jouer à ZyperOS, de le tester et de le partager.
-de = Danke, dass du ZyperOS spielst, testest und weitererzählst.
-ja = ZyperOS を遊んで、試して、広めてくれてありがとうございます。
-it = Grazie per giocare, provare e condividere ZyperOS.
-vi = Cảm ơn bạn đã chơi, thử nghiệm và chia sẻ ZyperOS.
-ko = ZyperOS를 플레이하고 테스트하며 알려 주셔서 감사합니다.
-ru = Спасибо, что играете, тестируете ZyperOS и рассказываете о ней другим.
+en = Thanks for playing on BrickShift! This QR code opens the ZyperOS community.
+zh-Hans = 谢谢你游玩、测试和分享 BrickShift。
+es = Gracias por jugar, probar y compartir BrickShift.
+pt-BR = Obrigado por jogar, testar e compartilhar o BrickShift.
+fr = Merci de jouer à BrickShift, de le tester et de le partager.
+de = Danke, dass du BrickShift spielst, testest und weitererzählst.
+ja = BrickShift を遊んで、試して、広めてくれてありがとうございます。
+it = Grazie per giocare, provare e condividere BrickShift.
+vi = Cảm ơn bạn đã chơi, thử nghiệm và chia sẻ BrickShift.
+ko = BrickShift를 플레이하고 테스트하며 알려 주셔서 감사합니다.
+ru = Спасибо, что играете на BrickShift! По QR-коду можно перейти в сообщество ZyperOS.
 
 [about.support_discord]
 note = About's fifth page: the name of the Discord's QR code, over its address (discord.gg/Ust8sE22Tm, kept as it is). An invitation, short; Title Case in English.
-en = Join the Discord
+en = Discord · ZyperOS
 zh-Hans = 加入 Discord
 es = Únete al Discord
 pt-BR = Entre no Discord
@@ -546,7 +546,7 @@ ja = Discord に参加
 it = Unisciti al Discord
 vi = Tham gia Discord
 ko = Discord 참여
-ru = Присоединиться к Discord
+ru = Discord · ZyperOS
 
 [about.support_tip_heading]
 note = The heading of About's sixth and last page: a tip to help me keep ZyperOS going, beside the tip page's QR code. Title Case in English.
@@ -564,7 +564,7 @@ ru = Поддержать ZyperOS
 
 [about.support_tip_note]
 note = About's last page, beside the tip page's QR code (zyperos.com/tip). My own words, warm and plain, never pushy, no colon: a tip is optional, paid once, and unlocks no features, as the site says.
-en = If you'd like to help me keep it going, a one-time tip is welcome. It's optional and unlocks nothing.
+en = Tips go to the creator of ZyperOS. All BrickShift features are free.
 zh-Hans = 如果你想帮我把它继续做下去，欢迎一次性打赏。完全自愿，也不会解锁任何东西。
 es = Si quieres ayudarme a mantenerlo, una propina única es bienvenida. Es opcional y no desbloquea nada.
 pt-BR = Se quiser me ajudar a manter o projeto, uma contribuição única é bem-vinda. É opcional e não libera nada.
@@ -574,7 +574,7 @@ ja = 続けていくのを応援してもらえるなら、1 回きりのチッ�
 it = Se vuoi aiutarmi a portarlo avanti, una mancia una tantum è benvenuta. È facoltativa e non sblocca nulla.
 vi = Nếu bạn muốn giúp tôi duy trì dự án, một lần ủng hộ nhỏ luôn được trân trọng. Không bắt buộc và không mở khóa gì cả.
 ko = 개발을 응원하고 싶다면 일회성 후원을 할 수 있습니다. 선택 사항이며 추가 기능을 제공하지는 않습니다.
-ru = Если хотите помочь мне развивать проект, можно сделать разовое пожертвование. Это добровольно. Все функции доступны бесплатно.
+ru = Пожертвование получит автор ZyperOS. Все функции BrickShift доступны бесплатно.
 
 [about.support_tip]
 note = About's last page: the name of the tip page's QR code, over its address (zyperos.com/tip, kept as it is). Short; Title Case in English.

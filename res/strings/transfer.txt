@@ -155,7 +155,7 @@ de = die eigenen Ordner von BrickShift bleiben
 ja = BrickShift のフォルダは削除できません
 it = le cartelle di BrickShift restano
 vi = thư mục riêng của BrickShift được giữ nguyên
-ko = ZyperOS의 기본 폴더는 유지됩니다
+ko = BrickShift의 기본 폴더는 유지됩니다
 ru = системные папки BrickShift защищены
 
 [transfer.why_console]
@@ -183,7 +183,7 @@ de = der Spieleordner der Karte bleibt, wo er ist, damit BrickShift seine Spiele
 ja = カードのゲームフォルダは、BrickShift がゲームを見つけられるようにそのまま残ります
 it = la cartella dei giochi della scheda resta dov'è, così BrickShift trova i suoi giochi
 vi = thư mục trò chơi của thẻ phải ở nguyên chỗ, để BrickShift tìm thấy trò chơi
-ko = ZyperOS가 게임을 찾을 수 있도록 카드의 게임 폴더는 원래 위치에 둡니다
+ko = BrickShift가 게임을 찾을 수 있도록 카드의 게임 폴더는 원래 위치에 둡니다
 ru = папка игр должна оставаться на месте, иначе BrickShift не найдёт игры
 
 [transfer.why_empty]
