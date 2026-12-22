@@ -13,8 +13,46 @@ static bool pack(uint8_t *p, uint32_t n) { memcpy(p, &score, n); return true; }
 static void unpack(const uint8_t *p, uint32_t n) { memcpy(&score, p, n); }
 static bool tick(bs_history *h) { return bs_step(h, state_size, save, load, progress_size, pack, unpack); }
 
+static void adaptive_gba(void)
+{
+	assert(bs_gba_mode("/cores/mgba_libretro.so", 240, 160));
+	assert(bs_gba_mode("gpsp", 240, 160));
+	assert(!bs_gba_mode("mgba", 160, 144));
+	assert(!bs_gba_mode("snes9x", 240, 160));
+	bs_history h = { .allowed = true, .gba = true };
+	/* The GBA trace averaged 4.82 ms at 60.23 Hz. */
+	for (frame = 1; frame <= 42; ++frame) {
+		bool due = bs_due(&h);
+		unsigned before = h.count;
+		assert(!tick(&h));
+		assert(due == (h.count != before));
+		if (due) bs_measure(&h, 4820, 16603);
+		assert(h.sparse == (frame >= 18) && !h.failed);
+	}
+	assert(h.count == 5 && bs_spacing(&h) == 12);
+	h.held = true;
+	for (unsigned i = 0; i < 10; ++i) {
+		assert(!bs_due(&h) && tick(&h));
+		assert(frame == (i < 4 ? 42u : i < 8 ? 30u : 18u));
+	}
+	h.held = false;
+	assert(bs_power_raised(&h) && h.count == 3 && bs_spacing(&h) == 6);
+	for (int i = 0; i < 6; ++i) bs_measure(&h, 9000, 16603);
+	assert(h.failed && h.overloaded && !h.bytes);
+	assert(bs_power_raised(&h) && !h.failed);
+	for (int i = 0; i < 6; ++i) bs_measure(&h, 2000, 16603);
+	assert(!h.failed && !h.sparse);
+	h.failed = true;
+	assert(!bs_power_raised(&h) && h.failed);
+	h = (bs_history){ .allowed = true };
+	for (int i = 0; i < 3; ++i) bs_measure(&h, 4820, 16603);
+	assert(h.failed && !h.sparse && !bs_power_raised(&h));
+	puts("PASS adaptive GBA, mixed replay, power recovery, hard failures and legacy guard");
+}
+
 int main(void)
 {
+	adaptive_gba();
 	bs_history h = {0};
 	assert(!bs_supported("flycastrophe_libretro.so") && !bs_supported("fbneo_libretro.so"));
 	assert(bs_supported("/cores/snes9x2010_libretro.so") && bs_supported("mgba_libretro.so"));

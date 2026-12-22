@@ -8,7 +8,7 @@ using System.Net;
 using System.Threading.Tasks;
 using System.Reflection;
 [assembly: AssemblyTitle("BrickShift")]
-[assembly: AssemblyVersion("0.4.0.4")]
+[assembly: AssemblyVersion("0.4.0.5")]
 namespace BrickShift {
 internal class Window : Form {
     readonly ComboBox drives = new ComboBox(), profile=new ComboBox();
@@ -38,11 +38,11 @@ internal class Window : Form {
         Box(b,x,y,w,42);
     }
     internal Window() {
-        Text="BrickShift 0.4.0 beta 4   /   TrimUI Brick"; StartPosition=FormStartPosition.CenterScreen;
+        Text="BrickShift 0.4.0 beta 5   /   TrimUI Brick"; StartPosition=FormStartPosition.CenterScreen;
         AutoScaleDimensions=new SizeF(96,96); AutoScaleMode=AutoScaleMode.Dpi;
         ClientSize=new Size(650,634); FormBorderStyle=FormBorderStyle.FixedDialog; MaximizeBox=false;
         BackColor=ink; ForeColor=Color.White; Font=new Font("Segoe UI",10);
-        TextAt("BRICKSHIFT    /    TRIMUI BRICK   TG3040                      0.4.0   BETA 4",22,10,mint);
+        TextAt("BRICKSHIFT    /    TRIMUI BRICK   TG3040                      0.4.0   BETA 5",22,10,mint);
         TextAt("Установка системы",54,22,Color.White);
         ButtonAt("Игры и обложки…",418,52,204,()=>Run(8)); Controls[Controls.Count-1].BringToFront();
         TextAt("01    Карта microSD",115,11,mint);

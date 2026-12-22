@@ -3083,7 +3083,7 @@ static void hotkeys_set(const char *spec, bool say)
 	if (ok) {
 		if (g_hk_keyed && key[CHORD_REWIND] != g_hk_key[CHORD_REWIND]) {
 			bs_clear(&g_history);
-			g_history.failed = false;
+			g_history.failed = g_history.overloaded = g_history.sparse = false;
 			g_history.slow = 0;
 		}
 		memcpy(g_hk_key, key, sizeof key);
@@ -3117,6 +3117,10 @@ static void power_trouble(const char *why, uint64_t now)
 	g_power_level--;
 	diatom_port_power(g_power_level);
 	g_power_calm_us = now + 1000000;
+	if (bs_power_raised(&g_history)) {
+		sel_live_update();
+		printf("diatom: rewind: GBA power raised, measuring every %u frames\n", BS_HISTORY_STEP);
+	}
 	printf("diatom: power up to %s after %s\n",
 	       g_power_level == DIATOM_POWER_FULL ? "full" : "medium", why);
 }
@@ -3691,6 +3695,7 @@ static int run_session_inner(const diatom_session *sn)
 	 * or load, so under SELECT its R1 and L1 are its own. Asked after the
 	 * warmup, when a core whose machine runs on a thread (flycast2021) has a
 	 * state to size; once a game, since some cores size it by writing one. */
+	g_history.gba = bs_gba_mode(sn->core, av.geometry.base_width, av.geometry.base_height);
 	g_history.allowed = bs_supported(sn->core) && !diatom_hw_active() &&
 	                    g_core->serialize && g_core->unserialize;
 	if (!g_core->serialize_size || !g_core->serialize_size()) {
@@ -3899,26 +3904,27 @@ static int run_session_inner(const diatom_session *sn)
 			 * the emulation thread, between frames, as quick loads do. */
 			if (g_history.allowed && g_sel_states && !g_history.failed &&
 			    g_hk_key[CHORD_REWIND] >= 0 && g_speed_ix == 0) {
-				bool capture = !g_history.held && g_history.ticks + 1 >= BS_HISTORY_STEP;
+				bool capture = bs_due(&g_history);
 				uint64_t start = capture ? diatom_port_now_us() : 0;
 				g_replay = bs_step(&g_history, g_core->serialize_size, g_core->serialize,
 				                   g_core->unserialize, diatom_cheevos_progress_size,
 				                   diatom_cheevos_progress_save, diatom_cheevos_progress_restore);
 				if (capture) {
-					/* Back off if three consecutive saves cost over a quarter frame. */
+					/* Count real captures only, including a rejected save. */
 					uint64_t cost = diatom_port_now_us() - start;
 					bs_captures++;
 					bs_save_us += cost;
 					if (cost > bs_max_us) bs_max_us = cost;
-					g_history.slow = cost > frame_us / 4 ?
-					                 g_history.slow + 1 : 0;
-					if (g_history.slow >= 3) {
-						bs_clear(&g_history);
-						g_history.failed = true;
-					}
+					bool sparse = g_history.sparse;
+					bs_measure(&g_history, cost, frame_us);
+					if (!sparse && g_history.sparse)
+						printf("diatom: rewind: GBA capture interval %u frames, last %.2f ms\n",
+						       bs_spacing(&g_history), cost / 1000.0);
 				}
 				if (g_history.failed) {
-					diatom_port_log(DIATOM_LOG_WARN, "rewind: disabled, state rejected or too costly");
+					diatom_port_log(DIATOM_LOG_WARN, g_history.overloaded ?
+						"rewind: disabled, capture budget exceeded" :
+						"rewind: disabled, state allocation or serialization failed");
 					sel_live_update();
 				}
 				if (g_replay) bs_replays++;
