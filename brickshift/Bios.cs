@@ -112,7 +112,7 @@ internal static class Bios {
     }
     const string Repo="libretro-thumbnails/Sega_-_Dreamcast";
     public class Catalog {public Entry[] tree {get;set;}}
-    public class Entry {public string path {get;set;}public string sha {get;set;}public int size {get;set;}}
+    public class Entry {public string mode {get;set;}public string path {get;set;}public string sha {get;set;}public int size {get;set;}}
     internal sealed class Artwork {
         internal string PathName;
         internal byte[] Bytes;
@@ -154,6 +154,19 @@ internal static class Bios {
         string key=ArtKey(name);
         return key.Contains("(usa")?0:key.Contains("(world")?1:key.Contains("(europe")?2:3;
     }
+    static readonly Dictionary<string,Catalog> catalogues=new Dictionary<string,Catalog>();
+    static Catalog LoadCatalogue(WebClient web,string repo){
+        lock(catalogues){
+            Catalog index;
+            if(catalogues.TryGetValue(repo,out index))return index;
+            web.Headers[HttpRequestHeader.UserAgent]="BrickShift";
+            var json=new JavaScriptSerializer {MaxJsonLength=16*1024*1024};
+            index=json.Deserialize<Catalog>(web.DownloadString("https://api.github.com/repos/"+repo+"/git/trees/master:Named_Boxarts"));
+            if(index==null || index.tree==null)throw new InvalidDataException("Не удалось прочитать каталог "+repo);
+            catalogues.Add(repo,index);
+            return index;
+        }
+    }
     sealed class Request {
         internal string Url,Target;
         internal Entry Item;
@@ -171,11 +184,11 @@ internal static class Bios {
                 ?"libretro-thumbnails/Nintendo_-_Family_Computer_Disk_System":Repository(g.Game.SystemName))){
                 string repo=group.Key;
                 progress("Поиск обложек · "+group.First().Game.SystemName);
-                var json=new JavaScriptSerializer {MaxJsonLength=16*1024*1024};
-                web.Headers[HttpRequestHeader.UserAgent]="BrickShift";
-                var index=json.Deserialize<Catalog>(web.DownloadString("https://api.github.com/repos/"+repo+"/git/trees/master:Named_Boxarts"));
-                if(index==null || index.tree==null)throw new InvalidDataException("Не удалось прочитать каталог "+repo);
-                var entries=index.tree.Where(e=>e.size>8 && e.size<=8388608 && e.path.EndsWith(".png",StringComparison.OrdinalIgnoreCase)).ToList();
+                var index=LoadCatalogue(web,repo);
+                // 120000 entries are links, not images. Prefer a verified regular
+                // PNG for the same title across regions and revisions.
+                var entries=index.tree.Where(e=>e.mode=="100644" && e.size>8 && e.size<=8388608 &&
+                    e.path.EndsWith(".png",StringComparison.OrdinalIgnoreCase)).ToList();
                 var exact=entries.ToLookup(e=>ArtKey(e.path));
                 var titles=entries.OrderBy(e=>Rank(e.path)).ToLookup(e=>TitleKey(ArtKey(e.path)));
                 foreach(var g in group){
