@@ -101,8 +101,9 @@ static void fastforward(void)
 	hk_default(&t);
 	ck(t.key[HK_FFWD] == HK_NONE && t.ff == HK_FF_2 && !strcmp(hk_ff_word(t.ff), "2") &&
 	   hk_ff_half(t.ff) == 4, "None from the start, its speed 2x");
-	ck(hk_order[3] == HK_SLOWER && hk_order[4] == HK_FFWD && hk_order[5] == HK_SHADER,
-	   "listed after Slower, beside the speed's steps");
+	ck(hk_order[3] == HK_SLOWER && hk_order[4] == HK_FFWD &&
+	   hk_order[5] == HK_REWIND && hk_order[6] == HK_SHADER,
+	   "Fast Forward and Rewind follow Slower, before Shader");
 	ck(hk_ff_half(HK_FF_15) == 3 && hk_ff_half(HK_FF_3) == 6 && hk_ff_half(HK_FF_MAX) == 0 &&
 	   !strcmp(hk_ff_word(HK_FF_MAX), "max"), "1.5x, 3x and Max as SPEED says them");
 	hk_set(&t, HK_FFWD, HK_X);
