@@ -177,7 +177,7 @@ internal class Window : Form {
                         throw new IOException("Выберите карту BrickShift и повторите поиск карт.");
                     status.Text="Чтение списка игр и обложек…";
                     var games=await Task.Run(()=>GameLibrary.Scan(m.volume));
-                    using(var dialog=new GameLibrary(games)) dialog.ShowDialog(this);
+                    using(var dialog=new GameLibrary(games,async ()=>Array.Exists(await fw.List(),d=>d.token==m.token))) dialog.ShowDialog(this);
                     Hint();return;
                 }
                 if(mode==6){

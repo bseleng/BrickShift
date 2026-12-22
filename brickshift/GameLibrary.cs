@@ -2,6 +2,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Drawing;
 using System.Collections.Generic;
 using System.Windows.Forms;
@@ -67,7 +68,7 @@ internal sealed class GameLibrary : Form {
             }
         } catch(Exception) {caption.Text+="\nНе удалось прочитать обложку";}
     }
-    internal GameLibrary(List<Game> games) {
+    internal GameLibrary(List<Game> games,Func<Task<bool>> same) {
         Text="BrickShift   /   Игры и обложки";
         StartPosition=FormStartPosition.CenterParent;
         AutoScaleDimensions=new SizeF(96,96);AutoScaleMode=AutoScaleMode.Dpi;
@@ -115,6 +116,36 @@ internal sealed class GameLibrary : Form {
             if(list.Items.Count>0)list.Items[0].Selected=true;
         };
         systems.SelectedIndexChanged+=filter;missing.CheckedChanged+=filter;query.TextChanged+=filter;
+        var download=new Button {Text="Скачать обложки",FlatStyle=FlatStyle.Flat,ForeColor=Color.FromArgb(105,235,184)};
+        Controls.Add(download);download.SetBounds(598,484,264,38);
+        count.Width=555;
+        bool busy=false;
+        FormClosing+=delegate(object sender,FormClosingEventArgs e){if(busy)e.Cancel=true;};
+        download.Click+=async delegate{
+            if(busy)return;
+            var targets=list.Items.Cast<ListViewItem>().Select(item=>(Game)item.Tag)
+                .Where(g=>!g.HasArt && Bios.Repository(g.SystemName)!=null).ToList();
+            if(targets.Count==0){
+                MessageBox.Show(this,"Нет недостающих обложек для поддерживаемых систем в этом списке.",Text);
+                return;
+            }
+            if(MessageBox.Show(this,"Искать обложки в Libretro для файлов из списка ("+targets.Count+
+                ")? GitHub увидит имена запрошенных обложек. Допускаются другие регионы той же игры. Имеющиеся PNG сохранятся. За один раз загружается до 64 МБ.",Text,MessageBoxButtons.OKCancel)!=DialogResult.OK)return;
+            busy=true;download.Enabled=query.Enabled=systems.Enabled=missing.Enabled=list.Enabled=open.Enabled=false;
+            try {
+                IProgress<string> progress=new Progress<string>(v=>{if(busy)count.Text=v;});
+                var batch=await Task.Run(()=>Bios.Fetch(targets,progress.Report));
+                if(!await same())throw new IOException("Карта изменилась. Откройте библиотеку заново.");
+                int added=await Task.Run(()=>Bios.SaveCovers(batch));
+                MessageBox.Show(this,"Добавлено обложек — "+added+". Остальные можно проверить через фильтр «Без обложки».",Text);
+            } catch(Exception ex){MessageBox.Show(this,ex.Message,Text,MessageBoxButtons.OK,MessageBoxIcon.Warning);}
+            finally {
+                busy=false;
+                foreach(var g in targets)g.HasArt=File.Exists(g.Cover);
+                download.Enabled=query.Enabled=systems.Enabled=missing.Enabled=list.Enabled=true;
+                filter(this,EventArgs.Empty);
+            }
+        };
         Shown+=filter;FormClosed+=delegate{Preview(null);};
     }
 }

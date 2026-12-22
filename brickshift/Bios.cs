@@ -113,33 +113,118 @@ internal static class Bios {
     const string Repo="libretro-thumbnails/Sega_-_Dreamcast";
     public class Catalog {public Entry[] tree {get;set;}}
     public class Entry {public string path {get;set;}public string sha {get;set;}public int size {get;set;}}
-    internal static int Covers(string card){
-        var dir=Path.Combine(card,"Roms","Dreamcast");
-        if(!Directory.Exists(dir) || Link(dir))return 0;
-        var names=Directory.EnumerateFiles(dir).Where(f=>new[]{".chd",".gdi",".cdi",".m3u",".cue"}.Contains(Path.GetExtension(f).ToLowerInvariant()))
-            .Select(f=>Path.GetFileNameWithoutExtension(f)+".png").Distinct(StringComparer.OrdinalIgnoreCase)
-            .Where(n=>!File.Exists(Path.Combine(dir,".media",n))).ToList();
-        if(names.Count==0)return 0;
+    internal sealed class Artwork {
+        internal string PathName;
+        internal byte[] Bytes;
+    }
+    internal static string Repository(string system){
+        switch(system){
+            case "Dreamcast":return Repo;
+            case "Master System":return "libretro-thumbnails/Sega_-_Master_System_-_Mark_III";
+            case "Game Gear":return "libretro-thumbnails/Sega_-_Game_Gear";
+            case "Neo Geo Pocket Color":return "libretro-thumbnails/SNK_-_Neo_Geo_Pocket_Color";
+            case "PlayStation":return "libretro-thumbnails/Sony_-_PlayStation";
+            case "Genesis":return "libretro-thumbnails/Sega_-_Mega_Drive_-_Genesis";
+            case "Game Boy Advance":return "libretro-thumbnails/Nintendo_-_Game_Boy_Advance";
+            case "Game Boy":return "libretro-thumbnails/Nintendo_-_Game_Boy";
+            case "Game Boy Color":return "libretro-thumbnails/Nintendo_-_Game_Boy_Color";
+            case "SNES":return "libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System";
+            case "NES":return "libretro-thumbnails/Nintendo_-_Nintendo_Entertainment_System";
+            default:return null;
+        }
+    }
+    static string Inner(GameLibrary.Game game){
+        if(!game.FileName.EndsWith(".zip",StringComparison.OrdinalIgnoreCase))return null;
+        try{
+            using(var f=File.OpenRead(game.FileName))
+            using(var zip=new System.IO.Compression.ZipArchive(f,System.IO.Compression.ZipArchiveMode.Read)){
+                var rom=zip.Entries.Where(x=>new[]{".gba",".gb",".gbc",".nes",".fds",".sfc",".smc",".md",".gen",".sms",".gg",".ngp",".ngc",".bin"}
+                    .Contains(Path.GetExtension(x.Name).ToLowerInvariant())).Take(2).ToArray();
+                return rom.Length==1?rom[0].Name:null;
+            }
+        } catch(InvalidDataException){return null;}
+    }
+    static string ArtKey(string filename){
+        return Path.GetFileNameWithoutExtension(filename).Replace('&','_').Trim().ToLowerInvariant();
+    }
+    static string TitleKey(string key){
+        return System.Text.RegularExpressions.Regex.Replace(key,@" \((?:usa|europe|japan|world|asia|australia|canada|korea|brazil|france|germany|spain|uk|en|rev |v\d|sgb enhanced|gb compatible)[^)]*\)","").Trim();
+    }
+    static int Rank(string name){
+        string key=ArtKey(name);
+        return key.Contains("(usa")?0:key.Contains("(world")?1:key.Contains("(europe")?2:3;
+    }
+    sealed class Request {
+        internal string Url,Target;
+        internal Entry Item;
+    }
+    internal static List<Artwork> Fetch(IEnumerable<GameLibrary.Game> games,Action<string> progress){
+        var batch=new List<Artwork>();
+        var requests=new List<Request>();
+        long total=0;
+        var pending=games.Where(g=>!g.HasArt && Repository(g.SystemName)!=null)
+            .GroupBy(g=>g.Cover,StringComparer.OrdinalIgnoreCase).Select(g=>g.First())
+            .Select(g=>new {Game=g,Rom=Inner(g)});
         using(var web=new WebClient()){
-            web.Headers[HttpRequestHeader.UserAgent]="BrickShift";
             web.Encoding=System.Text.Encoding.UTF8;
-            var index=new JavaScriptSerializer().Deserialize<Catalog>(web.DownloadString("https://api.github.com/repos/"+Repo+"/git/trees/master:Named_Boxarts"));
-            int count=0;
-            foreach(string name in names){
-                string match=name.Replace('&','_');
-                var e=index.tree.FirstOrDefault(x=>String.Equals(x.path,match,StringComparison.OrdinalIgnoreCase));
-                if(e==null || e.size<=8 || e.size>8388608)continue;
-                byte[] data=web.DownloadData("https://raw.githubusercontent.com/"+Repo+"/master/Named_Boxarts/"+Uri.EscapeDataString(e.path));
-                if(data.Length!=e.size || !data.Take(8).SequenceEqual(new byte[]{137,80,78,71,13,10,26,10}))throw new InvalidDataException(name);
+            foreach(var group in pending.GroupBy(g=>g.Rom!=null && g.Rom.EndsWith(".fds",StringComparison.OrdinalIgnoreCase)
+                ?"libretro-thumbnails/Nintendo_-_Family_Computer_Disk_System":Repository(g.Game.SystemName))){
+                string repo=group.Key;
+                progress("Поиск обложек · "+group.First().Game.SystemName);
+                var json=new JavaScriptSerializer {MaxJsonLength=16*1024*1024};
+                web.Headers[HttpRequestHeader.UserAgent]="BrickShift";
+                var index=json.Deserialize<Catalog>(web.DownloadString("https://api.github.com/repos/"+repo+"/git/trees/master:Named_Boxarts"));
+                if(index==null || index.tree==null)throw new InvalidDataException("Не удалось прочитать каталог "+repo);
+                var entries=index.tree.Where(e=>e.size>8 && e.size<=8388608 && e.path.EndsWith(".png",StringComparison.OrdinalIgnoreCase)).ToList();
+                var exact=entries.ToLookup(e=>ArtKey(e.path));
+                var titles=entries.OrderBy(e=>Rank(e.path)).ToLookup(e=>TitleKey(ArtKey(e.path)));
+                foreach(var g in group){
+                    string raw=ArtKey(g.Game.Cover);
+                    string inside=g.Rom==null?raw:ArtKey(g.Rom);
+                    var e=exact[inside].FirstOrDefault()??exact[raw].FirstOrDefault()
+                        ??titles[TitleKey(inside)].FirstOrDefault()??titles[TitleKey(raw)].FirstOrDefault();
+                    if(e==null || total+e.size>64*1024*1024)continue;
+                    requests.Add(new Request{Target=g.Game.Cover,Item=e,
+                        Url="https://raw.githubusercontent.com/"+repo+"/master/Named_Boxarts/"+Uri.EscapeDataString(e.path)});
+                    total+=e.size;
+                }
+            }
+        }
+        int failed=0;
+        Parallel.ForEach(requests,new ParallelOptions{MaxDegreeOfParallelism=6},r=>{
+            var e=r.Item;
+            byte[] data=null;
+            for(int attempt=0;attempt<2 && data==null;attempt++){
+                try{using(var client=new WebClient())data=client.DownloadData(r.Url);}
+                catch(WebException){if(attempt==0)System.Threading.Thread.Sleep(500);}
+            }
+            if(data!=null && data.Length==e.size && data.Take(8).SequenceEqual(new byte[]{137,80,78,71,13,10,26,10})){
                 using(var sha=SHA1.Create()){
                     var header=System.Text.Encoding.ASCII.GetBytes("blob "+data.Length+"\0");
                     if(BitConverter.ToString(sha.ComputeHash(header.Concat(data).ToArray())).Replace("-","").ToLowerInvariant()!=e.sha)
-                        throw new InvalidDataException(name);
+                        data=null;
                 }
-                Add(dir,Path.Combine(".media",name),data);count++;
+            }else data=null;
+            lock(batch){
+                if(data!=null)batch.Add(new Artwork{PathName=r.Target,Bytes=data});
+                else failed++;
+                progress(String.Format("Обложки   {0} из {1}    Ошибок   {2}",batch.Count+failed,requests.Count,failed));
             }
-            return count;
+        });
+        if(failed>0 && batch.Count==0)throw new IOException("Не удалось загрузить и проверить PNG. Повторите попытку позже.");
+        return batch;
+    }
+    internal static int SaveCovers(IEnumerable<Artwork> batch){
+        int count=0;
+        foreach(var art in batch){
+            if(File.Exists(art.PathName))continue;
+            Add(Path.GetDirectoryName(art.PathName),Path.GetFileName(art.PathName),art.Bytes);
+            count++;
         }
+        return count;
+    }
+    internal static int Covers(string card){
+        return SaveCovers(Fetch(GameLibrary.Scan(card).Where(g=>g.SystemName=="Dreamcast"),s=>{}));
     }
 }
 }
