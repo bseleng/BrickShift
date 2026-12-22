@@ -39,7 +39,7 @@ static void rules(void)
 	hk_store(&t, s, sizeof s);
 	ck(hk_load(s, &u) && hk_equal(&t, &u), "MENU direction survives storage");
 	hk_chord(&u, HK_REWIND, s, sizeof s);
-	ck(!strcmp(s, "MENU+LEFT"), "the direction is held with MENU");
+	ck(!strcmp(s, "SELECT+LEFT"), "the direction is held with SELECT");
 	hk_run(&u, s, sizeof s);
 	ck(strstr(s, "rewind:left") != NULL, "Diatom receives the rewind key");
 	hk_default(&t);

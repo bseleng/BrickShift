@@ -523,15 +523,7 @@ static int capture(app *a, hk_page *p, hk_act act)
 		if (a->in.quit_requested) { a->running = false; break; }
 		if (a->in.pressed[IN_POWER] || idle_due(a)) { power(a, p); break; }
 		if (a->in.pressed[IN_MENU]) break;
-		if (a->in.held[IN_MENU] || g_cap.menu || mk_caught() >= HK_UP) {
-			if (!g_cap.menu) g_cap.key = HK_NONE;
-			g_cap.menu = g_cap.sel = true;
-			if (mk_caught() >= HK_UP) g_cap.key = mk_caught();
-			if (!a->in.held[IN_MENU]) {
-				key = g_cap.key;
-				done = true;
-			}
-		} else if (!g_cap.sel) {
+		if (!g_cap.sel) {
 			if (a->in.pressed[IN_X] && !a->in.down[IN_SELECT]) {
 				key = -2; /* clear just this binding */
 				break;
@@ -544,7 +536,7 @@ static int capture(app *a, hk_page *p, hk_act act)
 				break;
 			}
 		} else {
-			for (i = 0; i < HK_UP; i++)
+			for (i = 0; i < HK_KEYS; i++)
 				if (a->in.pressed[hk_button(i)]) {
 					g_cap.key = i;
 					uisound_play(DS_SOUND_ACCEPT);
@@ -579,7 +571,7 @@ static bool ask_swap(app *a, hk_page *p, const hk_table *t, hk_act act, int key,
 {
 	char q[320], chord[24], was[24];
 
-	snprintf(chord, sizeof chord, "%s+%s", key >= HK_UP ? dev_menu_word(plat_profile()) : "SELECT", hk_key_name(key));
+	snprintf(chord, sizeof chord, "SELECT+%s", hk_key_name(key));
 	hk_chord(t, act, was, sizeof was);
 	cq_text(CQ_HOTKEYS_SWAP, q, sizeof q, chord, T(ACT_LABEL[act]), T(ACT_LABEL[other]),
 	        was[0] ? was : T(S_HOTKEYS_NONE));

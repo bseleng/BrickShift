@@ -207,12 +207,7 @@ typedef struct {
 	int      key[MCHORD_ACTS];   /* DIATOM_BTN_*, -1 for none */
 	uint32_t was;                /* the pad at the last poll */
 	uint32_t hidden;             /* buttons a chord took, until let go */
-	unsigned game[4];            /* D-pad bindings, shifted above MENU's global acts */
 } mchord;
-
-#define MENU_DIRECTIONS (DIATOM_BIT(DIATOM_BTN_UP) | DIATOM_BIT(DIATOM_BTN_DOWN) | \
-                         DIATOM_BIT(DIATOM_BTN_LEFT) | DIATOM_BIT(DIATOM_BTN_RIGHT))
-void mchord_game(mchord *m, const chord *c, uint32_t live);
 
 /* No keys, the pad as it is (a button held is no press) */
 void mchord_reset(mchord *m, uint32_t pad);

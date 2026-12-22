@@ -2959,14 +2959,8 @@ static uint32_t sel_poll(uint32_t pad, uint32_t pressed, uint32_t *give)
 	const uint32_t menu_pad = pad | (o.menu_held ? DIATOM_BIT(DIATOM_BTN_MENU) : 0);
 	const uint32_t mine = mchord_poll(&g_mc, menu_pad, pressed, &g_mc_acts);
 
-	const uint32_t dirs = mine & MENU_DIRECTIONS;
-	unsigned held_acts = 0;
-	if (menu_pad & DIATOM_BIT(DIATOM_BTN_MENU))
-		for (int i = 0; dirs && i < 4; i++)
-			if (dirs & DIATOM_BIT(i)) held_acts |= g_mc.game[i] >> MCHORD_ACTS;
-	diatom_mic_hold(chord_holding(&g_sel, CHORD_MIC) || (held_acts & (1u << CHORD_MIC)));
-	g_history.held = (chord_holding(&g_sel, CHORD_REWIND) && (pad & DIATOM_BIT(DIATOM_BTN_SELECT))) ||
-	                 (held_acts & (1u << CHORD_REWIND));
+	diatom_mic_hold(chord_holding(&g_sel, CHORD_MIC));
+	g_history.held = chord_holding(&g_sel, CHORD_REWIND) && (pad & DIATOM_BIT(DIATOM_BTN_SELECT));
 	g_sel_was = view;
 	g_sel_pad = pad;
 	g_sel_acts |= o.acts;
@@ -3013,8 +3007,6 @@ static void sel_live_update(void)
 	if (!g_sel_mic) g_sel_live &= ~chord_key_of(&g_sel, CHORD_MIC);
 	if (!g_sel_states || !g_history.allowed || g_history.failed)
 		g_sel_live &= ~chord_key_of(&g_sel, CHORD_REWIND);
-	mchord_game(&g_mc, &g_sel, g_sel_live);
-	g_sel_live &= ~MENU_DIRECTIONS;
 }
 
 /* A fresh start for SELECT: at a game's start and as the menu resumes it,
@@ -3319,6 +3311,8 @@ static int run_session_inner(const diatom_session *sn)
 	g_ffwd_set = -1;
 	bs_clear(&g_history);
 	g_history = (bs_history){0};
+	unsigned bs_captures = 0, bs_replays = 0;
+	uint64_t bs_save_us = 0, bs_max_us = 0;
 	g_replay = false;
 	g_sel_states = true;
 	hotkeys_set(sn->hotkeys, false);
@@ -3912,7 +3906,11 @@ static int run_session_inner(const diatom_session *sn)
 				                   diatom_cheevos_progress_save, diatom_cheevos_progress_restore);
 				if (capture) {
 					/* Back off if three consecutive saves cost over a quarter frame. */
-					g_history.slow = diatom_port_now_us() - start > frame_us / 4 ?
+					uint64_t cost = diatom_port_now_us() - start;
+					bs_captures++;
+					bs_save_us += cost;
+					if (cost > bs_max_us) bs_max_us = cost;
+					g_history.slow = cost > frame_us / 4 ?
 					                 g_history.slow + 1 : 0;
 					if (g_history.slow >= 3) {
 						bs_clear(&g_history);
@@ -3923,6 +3921,7 @@ static int run_session_inner(const diatom_session *sn)
 					diatom_port_log(DIATOM_LOG_WARN, "rewind: disabled, state rejected or too costly");
 					sel_live_update();
 				}
+				if (g_replay) bs_replays++;
 				if (g_replay && !g_history.ticks) {
 					diatom_rumble_forget();
 					diatom_cheats_apply(g_core);
@@ -4172,7 +4171,7 @@ static int run_session_inner(const diatom_session *sn)
 		 * here, once a turn, before the DS's L2 and R2 below, so a shoulder
 		 * a chord took does not also switch a screen. */
 		{
-			unsigned acts = g_sel_acts | (g_mc_acts >> MCHORD_ACTS);
+			unsigned acts = g_sel_acts;
 			int step = ((acts >> CHORD_FASTER) & 1) - ((acts >> CHORD_SLOWER) & 1);
 			const int ffwd_set = g_ffwd_set;
 
@@ -4721,6 +4720,9 @@ static int run_session_inner(const diatom_session *sn)
 		if (g_border_made)
 			printf("diatom: border blur made %ld time(s), %.2f ms each on average\n",
 			       g_border_made, (double)g_border_us / (double)g_border_made / 1000.0);
+		if (bs_captures)
+			printf("diatom: rewind: %u capture attempts, %.2f ms avg, %.2f ms max, %u replay frames\n",
+			       bs_captures, bs_save_us / (1000.0 * bs_captures), bs_max_us / 1000.0, bs_replays);
 		printf("diatom: audio dropped %llu frame(s)\n",
 		       (unsigned long long)diatom_audio_dropped());
 		if (diatom_audio_held_pushes())

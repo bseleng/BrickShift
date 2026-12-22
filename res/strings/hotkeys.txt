@@ -147,7 +147,7 @@ ru = Нет
 
 [hotkeys.game_note]
 note = The Hotkeys list's footer, under a rule below the rows, while the cursor is on one of the game's hotkeys (Quick Save to Fast Forward; the Screenshot is MENU's): they work in a game, SELECT held with the button. Pairs with hotkeys.menu_note, the footer of MENU's chords. SELECT is the button's printed name, drawn as its key. One line at the menu's size in the widest panel, about 750 units.
-en = SELECT+button, MENU+D-pad
+en = SELECT + button or D-pad
 zh-Hans = 游戏中，按住 SELECT 使用。
 es = En juego, con SELECT pulsado.
 pt-BR = No jogo, com SELECT pressionado.
@@ -157,7 +157,7 @@ ja = ゲーム中、SELECT を押したまま。
 it = In gioco, con SELECT premuto.
 vi = Trong trò chơi, khi giữ SELECT.
 ko = 게임 중 SELECT와 함께 누르세요.
-ru = SELECT+кнопка, MENU+крест
+ru = SELECT + кнопка или крестовина
 
 [hotkeys.mic_note]
 note = The Hotkeys list's footer, as hotkeys.game_note, while the cursor is on hotkeys.mic: while its buttons are held, a DS game hears a blow into its microphone; in other games it does nothing. "Held" is the hotkey's keys held down. One line at the menu's size in the widest panel, about 750 units: about as long as English's.
@@ -287,7 +287,7 @@ ru = Ожидание нажатия
 
 [hotkeys.capture_hint]
 note = The capture screen's first line under the keys: hold SELECT, then press one more button. SELECT is the button's printed name, drawn as its key. One line, about 760 units.
-en = SELECT+button, MENU+D-pad
+en = SELECT + button or D-pad
 zh-Hans = 按住 SELECT，再按一个键。
 es = Mantén SELECT y pulsa un botón.
 pt-BR = Segure SELECT e aperte um botão.
@@ -297,7 +297,7 @@ ja = SELECT を押したまま、ボタンを押す。
 it = Tieni SELECT e premi un tasto.
 vi = Giữ SELECT, rồi nhấn một nút.
 ko = SELECT를 누른 채 버튼을 누르세요.
-ru = SELECT+кнопка, MENU+крест
+ru = SELECT + кнопка или крестовина
 
 [hotkeys.capture_keep]
 note = The capture screen's second line once SELECT and a button are down: letting go keeps them as the hotkey's keys.

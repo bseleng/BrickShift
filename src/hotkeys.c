@@ -240,5 +240,5 @@ void hk_chord(const hk_table *t, hk_act a, char *out, size_t n)
 {
 	if (!n) return;
 	if ((unsigned)a >= HK_ACTS || t->key[a] < 0) out[0] = '\0';
-	else snprintf(out, n, "%s+%s", t->key[a] >= HK_UP ? "MENU" : "SELECT", hk_key_name(t->key[a]));
+	else snprintf(out, n, "SELECT+%s", hk_key_name(t->key[a]));
 }
