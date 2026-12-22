@@ -150,6 +150,11 @@ internal static class Bios {
     static string TitleKey(string key){
         return System.Text.RegularExpressions.Regex.Replace(key,@" \((?:usa|europe|japan|world|asia|australia|canada|korea|brazil|france|germany|spain|uk|en|rev |v\d|sgb enhanced|gb compatible)[^)]*\)","").Trim();
     }
+    static string LooseTitle(string name){
+        var key=TitleKey(name);
+        key=System.Text.RegularExpressions.Regex.Replace(key,@" \(disc [0-9]+\)$","");
+        return key.Replace(" - "," ").Replace(" ","").Replace("'","").Replace(".","");
+    }
     static int Rank(string name){
         string key=ArtKey(name);
         return key.Contains("(usa")?0:key.Contains("(world")?1:key.Contains("(europe")?2:3;
@@ -190,12 +195,15 @@ internal static class Bios {
                 var entries=index.tree.Where(e=>e.mode=="100644" && e.size>8 && e.size<=8388608 &&
                     e.path.EndsWith(".png",StringComparison.OrdinalIgnoreCase)).ToList();
                 var exact=entries.ToLookup(e=>ArtKey(e.path));
-                var titles=entries.OrderBy(e=>Rank(e.path)).ToLookup(e=>TitleKey(ArtKey(e.path)));
+                var sorted=entries.OrderBy(e=>Rank(e.path)).ToList();
+                var titles=sorted.ToLookup(e=>TitleKey(ArtKey(e.path)));
+                var loose=sorted.ToLookup(e=>LooseTitle(ArtKey(e.path)));
                 foreach(var g in group){
                     string raw=ArtKey(g.Game.Cover);
                     string inside=g.Rom==null?raw:ArtKey(g.Rom);
                     var e=exact[inside].FirstOrDefault()??exact[raw].FirstOrDefault()
-                        ??titles[TitleKey(inside)].FirstOrDefault()??titles[TitleKey(raw)].FirstOrDefault();
+                        ??titles[TitleKey(inside)].FirstOrDefault()??titles[TitleKey(raw)].FirstOrDefault()
+                        ??loose[LooseTitle(inside)].FirstOrDefault()??loose[LooseTitle(raw)].FirstOrDefault();
                     if(e==null || total+e.size>64*1024*1024)continue;
                     requests.Add(new Request{Target=g.Game.Cover,Item=e,
                         Url="https://raw.githubusercontent.com/"+repo+"/master/Named_Boxarts/"+Uri.EscapeDataString(e.path)});
