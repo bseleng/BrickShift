@@ -486,7 +486,7 @@ void ask_guard_start(app *a, usbpower_guard *g);
 /* ---- what src/about_screen.c calls of the launcher's; each is described where it
  * is defined ---- */
 /* User-facing fork release. ZYPEROS_VERSION remains the upstream ABI/cache version. */
-#define BRICKSHIFT_VERSION "0.4.0 beta 5"
+#define BRICKSHIFT_VERSION "0.5.0"
 #ifndef ZYPEROS_VERSION
 #define ZYPEROS_VERSION "0.0"       /* set by the makefiles from Makefile's VERSION */
 #endif

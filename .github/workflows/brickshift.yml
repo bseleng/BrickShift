@@ -138,7 +138,7 @@ jobs:
           ((Get-FileHash brickshift/bin/BrickShift.exe).Hash.ToLowerInvariant() + "  BrickShift.exe") | Set-Content brickshift/bin/SHA256SUMS.txt -Encoding ascii
       - uses: actions/upload-artifact@v4
         with:
-          name: BrickShift-0.4.0-dev
+          name: BrickShift-0.5.0
           path: |
             brickshift/bin/BrickShift.exe
             brickshift/bin/SHA256SUMS.txt
@@ -146,24 +146,24 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-  beta-draft:
+  release-draft:
     needs: windows
-    if: github.ref == 'refs/heads/brickshift/source' && contains(github.event.head_commit.message, '[draft-0.4.0-beta.2]')
+    if: github.ref == 'refs/heads/brickshift/source' && contains(github.event.head_commit.message, '[draft-0.5.0]')
     permissions:
       contents: write
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: BrickShift-0.4.0-dev
+          name: BrickShift-0.5.0
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
           sha256sum -c SHA256SUMS.txt
-          name=BrickShift-0.4.0-beta.2-Windows.exe
+          name=BrickShift-0.5.0-Windows.exe
           mv BrickShift.exe "$name"
           sha256sum "$name" > SHA256SUMS.txt
-          gh release create brickshift-v0.4.0-beta.2 "$name" SHA256SUMS.txt \
-            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease \
-            --title "BrickShift 0.4.0 beta 2 · Windows" --notes "TrimUI Brick TG3040"
+          gh release create brickshift-v0.5.0 "$name" SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft \
+            --title "BrickShift 0.5.0 · Windows" --notes "TrimUI Brick TG3040"
 

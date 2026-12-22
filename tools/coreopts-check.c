@@ -54,10 +54,19 @@ static int has(const char *line, const char *kv)
 static void merge(void)
 {
 	static char line[8192];
+	static const char *const pad[] = { "coreopt.32X.picodrive_input1", "3 button pad", NULL };
 	static const char *const mine[] = { "coreopt..mgba_frameskip", "disabled",
 	                                    "coreopt.PSP.ppsspp_frameskip", "1", NULL };
 
 	printf("the defaults under the player's own:\n");
+	sent(NULL, dev_coreopts_brick, "32X", line, sizeof line);
+	ck(has(line, "picodrive_input1=6 button pad") && !strstr(line, "picodrive_input2="),
+	   "32X defaults to six buttons on port one only");
+	sent(pad, dev_coreopts_brick, "32X", line, sizeof line);
+	ck(has(line, "picodrive_input1=3 button pad") && !has(line, "picodrive_input1=6 button pad"),
+	   "32X respects the player's controller choice");
+	sent(NULL, dev_coreopts_brick, "SEGACD", line, sizeof line);
+	ck(!strstr(line, "picodrive_input1="), "32X controller default stays off Sega CD");
 	sent(NULL, dev_coreopts_brick, "DC", line, sizeof line);
 	ck(has(line, "reicast_internal_resolution=640x480") &&
 	   has(line, "reicast_delay_frame_swapping=disabled"), "Brick Dreamcast profile");

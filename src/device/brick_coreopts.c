@@ -19,6 +19,9 @@
 #include "profile.h"
 
 const dev_default dev_coreopts_brick[] = {
+	/* PicoDrive defaults to three buttons. Use all six on the 32X's
+	 * first port, leaving Sega CD and the second port alone. */
+	{ "coreopt.32X.picodrive_input1", "6 button pad" },
 	/* Keep the arcade cores at 320x240. Dreamcast renders at VGA unless
 	 * the player selects a lower resolution for a demanding game. */
 	{ "coreopt..reicast_internal_resolution", "320x240" },

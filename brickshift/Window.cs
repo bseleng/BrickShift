@@ -8,7 +8,7 @@ using System.Net;
 using System.Threading.Tasks;
 using System.Reflection;
 [assembly: AssemblyTitle("BrickShift")]
-[assembly: AssemblyVersion("0.4.0.5")]
+[assembly: AssemblyVersion("0.5.0.0")]
 namespace BrickShift {
 internal class Window : Form {
     readonly ComboBox drives = new ComboBox(), profile=new ComboBox();
@@ -38,11 +38,11 @@ internal class Window : Form {
         Box(b,x,y,w,42);
     }
     internal Window() {
-        Text="BrickShift 0.4.0 beta 5   /   TrimUI Brick"; StartPosition=FormStartPosition.CenterScreen;
+        Text="BrickShift 0.5.0   /   TrimUI Brick"; StartPosition=FormStartPosition.CenterScreen;
         AutoScaleDimensions=new SizeF(96,96); AutoScaleMode=AutoScaleMode.Dpi;
         ClientSize=new Size(650,634); FormBorderStyle=FormBorderStyle.FixedDialog; MaximizeBox=false;
         BackColor=ink; ForeColor=Color.White; Font=new Font("Segoe UI",10);
-        TextAt("BRICKSHIFT    /    TRIMUI BRICK   TG3040                      0.4.0   BETA 5",22,10,mint);
+        TextAt("BRICKSHIFT    /    TRIMUI BRICK   TG3040                      0.5.0",22,10,mint);
         TextAt("Установка системы",54,22,Color.White);
         ButtonAt("Игры и обложки…",418,52,204,()=>Run(8)); Controls[Controls.Count-1].BringToFront();
         TextAt("01    Карта microSD",115,11,mint);
@@ -111,7 +111,7 @@ internal class Window : Form {
             }
         }
     }
-    static string Cache { get {return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"BrickShift","0.4.0");} }
+    static string Cache { get {return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"BrickShift","0.5.0");} }
     internal static string DreamcastLayout(string root) {
         string dir=Path.Combine(root,"ZyperOS"),path=Path.Combine(dir,"systems.cfg");
         if(!File.Exists(Path.Combine(dir,"BRICKSHIFT")) || !File.Exists(path) ||
@@ -202,7 +202,7 @@ internal class Window : Form {
                 }
                 string kind=new[]{"speed","both","stock"}[profile.SelectedIndex];
                 string file=null;
-                if(mode==2)using(var d=new SaveFileDialog {FileName="BrickShift-0.4.0-"+kind+".img",Filter="Образ microSD|*.img"}){
+                if(mode==2)using(var d=new SaveFileDialog {FileName="BrickShift-0.5.0-"+kind+".img",Filter="Образ microSD|*.img"}){
                     if(d.ShowDialog(this)!=DialogResult.OK)return;
                     if(File.Exists(d.FileName) || new DriveInfo(Path.GetPathRoot(d.FileName)).DriveType!=DriveType.Fixed)
                         throw new IOException("Выберите новое имя на локальном диске ПК.");
